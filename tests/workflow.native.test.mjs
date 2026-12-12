@@ -207,3 +207,23 @@ test('CF03-V10: reentrant Subject is a counterexample to FIFO broadcast semantic
   assert.deepEqual(trace,['A1','A2','B2','B1']);
   assert.notDeepEqual(trace,['A1','B1','A2','B2']);
 });
+
+test('CF03-V04/V07: source completion flushes a pending query and supersedes an active inner',()=>{
+  virtual(({hot,cold,expectObservable,expectSubscriptions})=>{
+    const source=hot('-a-----b|'),a=cold('--x-----y|'),b=cold('--z|');
+    expectObservable(sharedSearch(source,v=>v==='a'?a:b,3)).toBe('------x---z|');
+    expectSubscriptions(source.subscriptions).toBe('^-------!');
+    expectSubscriptions(a.subscriptions).toBe('----^---!');
+    expectSubscriptions(b.subscriptions).toBe('--------^--!');
+  });
+});
+test('CF03-V05/V06: terminal error is addressed to both overlapping consumers; only one upstream connection',()=>{
+  virtual(({hot,cold,expectObservable,expectSubscriptions})=>{
+    const source=hot('-a-------|'),inner=cold('--#',undefined,'inner');
+    const workflow=sharedSearch(source,()=>inner,3);
+    expectObservable(workflow).toBe('------#',undefined,'inner');
+    expectObservable(workflow,'--^').toBe('------#',undefined,'inner');
+    expectSubscriptions(source.subscriptions).toBe('^-----!');
+    expectSubscriptions(inner.subscriptions).toBe('----^-!');
+  });
+});

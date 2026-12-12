@@ -9,8 +9,8 @@ Formal Way commit 9034dadb805bf0a6e45801e05f2d83cf7290eca3, M03 blob fccbc8e84fb
 ## Authored verification
 
 - Strict TypeScript for the model and native realization; pinned RxJS 7.8.2 / TypeScript 5.8.3; locked install.
-- 10 new model test groups: literal initialization, timing/identity, main trace, completion, failures, sharing, reset, ordering, contract coverage and bounded event exploration (depth six). The explorer uses an independent resource ledger to replay actions and verify correspondence to stable state plus safety conditions.
-- 15 new native test groups: lazy/shared connection, burst, main trace and cross-model witness, completion, source/inner/projection errors, overlapping consumers, no replay and distinct memory, reset, tie ordering, initialization/reverse cancellation, ownership placement and reentry counterexample.
+- 11 new model test groups: literal initialization, timing/identity, main trace, completion, failures, sharing, reset, ordering, contract coverage, completion flush while an older inner is active (including obsolete same-generation signals), and bounded event exploration (depth six). The explorer uses an independent resource ledger to replay actions and verify correspondence to stable state plus safety conditions.
+- 17 new native test groups: lazy/shared connection, burst, main trace and cross-model witness, completion, source/inner/projection errors, overlapping consumers, no replay and distinct memory, reset, tie ordering, initialization/reverse cancellation, ownership placement and reentry counterexample, completion flush superseding active work, and a terminal error delivered to both overlapping consumers.
 - Regression: all 54 previous CF-01/CF-02 test groups.
 - The selected live-search cross-model comparison uses independent literal timed notifications and named source/inner intervals, not the native implementation as its own oracle.
 

@@ -183,3 +183,14 @@ test('CF03-V09: bounded event-prefix exploration with independent resource ledge
   assert.equal(transitions,prefixes-1);assert.ok(prefixes>1000);
   console.log('CF-03 explored '+prefixes+' bounded trace prefixes, '+transitions+' transitions');
 });
+
+test('CF03-V04/V07: completion flush supersedes active inner; stale same-generation signals cannot affect replacement',()=>{
+  const r=run([connect(0),input(1,1,'a'),due(4,1,2),result(6,1,3,'x'),input(7,1,'b'),outerEnd(8,1),
+    result(9,1,3,'obsolete'),innerError(9,1,3),end(9,1,3),due(10,1,4),
+    result(10,1,5,'z'),end(11,1,5)]);
+  assert.deepEqual(r.trace.filter(a=>a.at===8).map(a=>a.kind),['source-close','timer-clear','inner-close','inner-open']);
+  assert.deepEqual(select(r.trace,'inner-open').map(a=>[a.at,a.token,a.query]),[[4,3,'a'],[8,5,'b']]);
+  assert.deepEqual(select(r.trace,'inner-close').map(a=>[a.at,a.token]),[[8,3],[11,5]]);
+  assert.deepEqual(outputs(r.trace).map(a=>[a.at,a.kind,a.value]),[[6,'next','x'],[10,'next','z'],[11,'complete',undefined]]);
+  assert.equal(r.state.session,null);
+});
