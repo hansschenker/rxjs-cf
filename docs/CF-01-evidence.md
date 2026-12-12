@@ -1,6 +1,6 @@
 # CF-01 — Verification evidence
 
-**Date:** 2026-12-12 · **Target:** RxJS 7.8.2 · **Status:** local and CI reference-model checks and native RxJS checks passed; conceptual review pending.
+**Date:** 2026-12-12 · **Target:** RxJS 7.8.2 · **Status:** local and CI reference-model checks and native RxJS checks passed; conceptual acceptance recorded on 2026-12-12.
 
 ## Executed evidence
 
@@ -37,4 +37,4 @@ The CI workflow installs version-pinned direct dependencies without a committed 
 
 The target repository `hansschenker/rxjs-cf` was confirmed to exist but was initially empty. GitHub's contents write API returned HTTP 403 `Resource not accessible by integration` when attempting its initial README commit. After Hans Schenker restored write access on 2026-12-12, README initialization succeeded at commit [2e00899](https://github.com/hansschenker/rxjs-cf/commit/2e008991bad0ee622c9e1fd22c280c9d0e10ba9b). The complete 12-file project was published at [aa7e82e](https://github.com/hansschenker/rxjs-cf/commit/aa7e82ec963a57a40838915ddc3261f42e799fd9). A documentation-only clarification at d375b05 distinguishes the shared initialized producer from its two branch subscriptions. The source, model, tests and configuration blobs match the prepared project. A local rerun of `npm run test:model` on the prepared project again passed all seven test groups and explored 88,896 trace prefixes. The prior ADR-011 and Knowledge Web registration already exist.
 
-The conceptual contract is submitted for review, not declared accepted. No existing RIM schema, strategy registry or CSE runtime was changed. The candidate consistency policy is a cross-cutting requirement rather than an adopted operator family. Review scope, assumptions, vocabulary and the illustrative realization before adoption.
+Hans Schenker reviewed the work and accepted CF-01 for its declared conceptual scope on 2026-12-12, authorizing CF-02. No existing RIM schema, strategy registry or CSE runtime was changed. The candidate consistency policy is a cross-cutting requirement rather than an adopted operator family. Review scope, assumptions, vocabulary and the illustrative realization before adoption.

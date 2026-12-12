@@ -1,14 +1,20 @@
 {
   "name": "rxjs-cf",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs",
-    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs",
+    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs tests/composition.model.test.mjs",
+    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs",
     "test": "npm run test:model && npm run test:native"
   },
-  "dependencies": { "rxjs": "7.8.2" },
-  "devDependencies": { "typescript": "5.8.3" },
-  "engines": { "node": ">=22" }
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

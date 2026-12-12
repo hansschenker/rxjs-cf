@@ -1,0 +1,545 @@
+{
+  "id": "CF-02",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "candidate-not-adopted",
+  "provenance": {
+    "repo": "hansschenker/rxjs-topology-policy",
+    "commit": "ee19e524babefb0451f79b04ab3c65cea3c84c42",
+    "blob": "f400936afc9218b3afc513c7285080db9bbf12e5",
+    "file": "algebra.json",
+    "upstreamCI": "https://github.com/hansschenker/rxjs-topology-policy/actions/runs/47344492018",
+    "scope": "Crosswalk and conservative CF guards, not an independent authoritative operator-law definition."
+  },
+  "observations": {
+    "V": "ordered next values only",
+    "N": "timed next/error/complete observations",
+    "L": "N plus intervals of named external source and inner subscriptions, excluding internal graph identity",
+    "E": "L plus declared ordered user-callback/effect trace"
+  },
+  "observationOrder": [
+    "V",
+    "N",
+    "L",
+    "E"
+  ],
+  "conditions": {
+    "typed-ports": "Input/output types and semantic port roles are compatible.",
+    "same-environment": "Compare under the same source descriptions, external stimuli, connections, configuration and observer schedule, under stated environment assumptions.",
+    "same-boundary": "The named observation boundary, relevant external resources and required observation projection remain the same.",
+    "causal-contract": "Any required CF-01 correlation, coherence, admission, progress and cancellation obligations are preserved; if not relevant, record why.",
+    "logical-time": "Time comparison is logical/virtual with fixed scheduler assumptions, not equality of physical wall-clock execution costs.",
+    "non-reentrant": "The admitted execution profile excludes arbitrary synchronous nested delivery and external observation of internal microsteps.",
+    "no-internal-identity": "No observation of private/intermediate Observable or Subscriber identity or graph internals.",
+    "pure-identity": "Identity is the pure description function x => x, not an extra subscription or effect.",
+    "fixed-description-order": "Same ordinary unary description functions, same instances, same application order; grouping introduces no new construction/evaluation.",
+    "pure-unary": "Callbacks are pure total unary value-only functions; no index, this, clock, mutable external state, effects or reentrant behavior.",
+    "short-circuit": "Predicates have Boolean results, and the fused predicate uses ordered short-circuit conjunction.",
+    "safe-counts": "Both counts are nonnegative safe integers.",
+    "safe-sum": "The sum is representable as a nonnegative safe integer.",
+    "seeded-reducer": "Same explicit seed and pure total reducer with corresponding index convention; no external mutation or observation of intermediate accumulators.",
+    "nonempty-success": "The admitted source is nonempty and completes successfully.",
+    "protocol-wellformed": "Source follows the Observable notification protocol and nothing observes or transforms the intermediate encoding.",
+    "unbounded-admission": "The merge policy has unbounded concurrency and admits all projected inners immediately.",
+    "pure-cold-projection": "Pure total value-only referentially transparent selector returns equivalent independently connected cold descriptions; no legacy result selector.",
+    "finite-cold-inputs": "Finite independent cold sources, same order, no scheduler argument and no construction mutation.",
+    "captured-constant": "The same constant/reference is captured at construction; no extra evaluation to obtain it.",
+    "pinned-native": "Exact RxJS 7.8.2 overloads and implementation, same arguments and no legacy result selector.",
+    "same-higher-order-input": "Same higher-order input, inner descriptions and connection context.",
+    "operator-kind": "All compiled results are ordinary unary operator-kind descriptions with compatible ports, not producers, sinks, routes or connectables.",
+    "ordered-adapter": "Use the authoritative ordered policy adapter without optimization, new source connection or reordering."
+  },
+  "commonConditions": [
+    "typed-ports",
+    "same-environment",
+    "same-boundary",
+    "causal-contract",
+    "logical-time",
+    "non-reentrant",
+    "no-internal-identity"
+  ],
+  "laws": [
+    {
+      "id": "A01",
+      "upstreamId": "A01",
+      "title": "Identity",
+      "equation": "id ; p ≡ p ≡ p ; id",
+      "maxLevel": "L",
+      "mode": "structural",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pure-identity",
+        "fixed-description-order"
+      ],
+      "upstreamAssumptions": "Well-typed pure identity on ordinary Observable-to-Observable functions; exclude intermediate graph identity.",
+      "counterexamples": [
+        "CF02-X01"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A02",
+      "upstreamId": "A02",
+      "title": "Associativity of description composition",
+      "equation": "(p ; q) ; r ≡ p ; (q ; r)",
+      "maxLevel": "E",
+      "mode": "structural",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "fixed-description-order"
+      ],
+      "upstreamAssumptions": "Type-compatible ordinary unary functions; fixed function instances and application order; no evaluation introduced by grouping.",
+      "counterexamples": [
+        "CF02-X01",
+        "C12"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A03",
+      "upstreamId": "A03",
+      "title": "Map identity",
+      "equation": "map(id) ≡ id",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pure-unary"
+      ],
+      "upstreamAssumptions": "Pure total unary identity; compare source and destination signals, not intermediate Subscriber identity.",
+      "counterexamples": [
+        "CF02-X02"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A04",
+      "upstreamId": "A04",
+      "title": "Map fusion",
+      "equation": "map(f) ; map(g) ≡ map(g ∘ f)",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pure-unary"
+      ],
+      "upstreamAssumptions": "Pure total value-only projections; do not depend on index, this, wall time, external state, or reentrant effects.",
+      "counterexamples": [
+        "CF02-X02",
+        "C05"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A05",
+      "upstreamId": "A05",
+      "title": "Filter fusion",
+      "equation": "filter(p) ; filter(q) ≡ filter(x => p(x) && q(x))",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pure-unary",
+        "short-circuit"
+      ],
+      "upstreamAssumptions": "Pure total value-only predicates; short-circuit &&; no dependence on filtered index or mutable state.",
+      "counterexamples": [
+        "C03",
+        "CF02-X03"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A06",
+      "upstreamId": "A06",
+      "title": "Prefix bound",
+      "equation": "take(n) ; take(m) ≡ take(min(n,m))",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "safe-counts"
+      ],
+      "upstreamAssumptions": "n,m nonnegative safe integers; compare source-to-sink, not intermediate connections; no external inspection of internal subscriber graph.",
+      "counterexamples": [
+        "CF02-X04",
+        "C11"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A07",
+      "upstreamId": "A07",
+      "title": "Prefix suppression",
+      "equation": "skip(n) ; skip(m) ≡ skip(n+m)",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "safe-counts",
+        "safe-sum"
+      ],
+      "upstreamAssumptions": "n,m nonnegative safe integers and safe sum; no external inspection of internal subscriber graph.",
+      "counterexamples": [
+        "CF02-X05"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A08",
+      "upstreamId": "A08",
+      "title": "Seeded final fold",
+      "equation": "scan(f,s) ; last() ≡ reduce(f,s)",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "seeded-reducer",
+        "nonempty-success"
+      ],
+      "upstreamAssumptions": "Nonempty successfully completing source; pure total reducer with same index convention; only compare output notifications and original source connection.",
+      "counterexamples": [
+        "C04"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A09",
+      "upstreamId": "A09",
+      "title": "Protocol round-trip",
+      "equation": "materialize() ; dematerialize() ≡ id",
+      "maxLevel": "N",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "protocol-wellformed"
+      ],
+      "upstreamAssumptions": "Well-formed Observable protocol; no intervention between encode/decode; compare external notifications, not internal terminal encoding or teardown ordering.",
+      "counterexamples": [
+        "C09"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A10",
+      "upstreamId": "A10",
+      "title": "Unbounded merge derivation",
+      "equation": "mergeMap(f) ≡ map(f) ; mergeAll()",
+      "maxLevel": "N",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "unbounded-admission",
+        "pure-cold-projection"
+      ],
+      "upstreamAssumptions": "Unbounded concurrency, pure total referentially transparent projection returning equivalent cold descriptions; no synchronous reentrant source emissions; no legacy result selector.",
+      "counterexamples": [
+        "C01",
+        "C02"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A11",
+      "upstreamId": "A11",
+      "title": "Concat associativity",
+      "equation": "concat(concat(a,b),c) ≡ concat(a,concat(b,c))",
+      "maxLevel": "L",
+      "mode": "candidate-rewrite",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "finite-cold-inputs"
+      ],
+      "upstreamAssumptions": "Finite cold independent sources; no scheduler parameter, reentrant actions, or observation of intermediate graph; no mutation from description construction.",
+      "counterexamples": [
+        "CF02-X06"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A12",
+      "upstreamId": "A12",
+      "title": "Constant projection specialization",
+      "equation": "mapTo(k) ≡ map(() => k)",
+      "maxLevel": "L",
+      "mode": "native-specialization",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "captured-constant"
+      ],
+      "upstreamAssumptions": "Constant value is captured at description construction; compare next and terminal signals, not function identity.",
+      "counterexamples": [
+        "CF02-X07"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A13",
+      "upstreamId": "A13",
+      "title": "Concat admission specialization",
+      "equation": "concatMap(f) ≡ mergeMap(f,1)",
+      "maxLevel": "E",
+      "mode": "native-specialization",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pinned-native"
+      ],
+      "upstreamAssumptions": "Same projection, no legacy result selector; RxJS 7.8.2 defines concatMap via mergeMap with concurrency 1.",
+      "counterexamples": [
+        "C01",
+        "C08"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A14",
+      "upstreamId": "A14",
+      "title": "Concat inner specialization",
+      "equation": "concatAll() ≡ mergeAll(1)",
+      "maxLevel": "E",
+      "mode": "native-specialization",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "pinned-native",
+        "same-higher-order-input"
+      ],
+      "upstreamAssumptions": "Same higher-order input and RxJS 7.8.2 implementations.",
+      "counterexamples": [
+        "C08"
+      ],
+      "evidence": "upstream and local native regression"
+    },
+    {
+      "id": "A15",
+      "upstreamId": "A15",
+      "title": "Policy compilation homomorphism (by construction)",
+      "equation": "compile(p ; q) = compose(compile(p),compile(q))",
+      "maxLevel": "E",
+      "mode": "construction-only",
+      "required": [
+        "typed-ports",
+        "same-environment",
+        "same-boundary",
+        "causal-contract",
+        "logical-time",
+        "non-reentrant",
+        "no-internal-identity",
+        "operator-kind",
+        "ordered-adapter",
+        "fixed-description-order"
+      ],
+      "upstreamAssumptions": "Only operator-kind compiled results with compatible ports. Compose means ordered description application, not optimization or new source connection.",
+      "counterexamples": [
+        "CF02-X01",
+        "CF02-X08"
+      ],
+      "evidence": "upstream exact adapter regression; local structural witness only"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": "C01",
+      "title": "Fused concat vs eager map",
+      "reason": "Queued outer values invoke f at different times.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C02",
+      "title": "Fused exhaust vs eager map",
+      "reason": "Rejected outer work never invokes f in exhaustMap.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C03",
+      "title": "Indexed filter fusion",
+      "reason": "q's index in the second filter counts only values admitted by p.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C04",
+      "title": "Empty final fold",
+      "reason": "An empty source yields EmptyError for last; seeded reduce emits its seed.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C05",
+      "title": "Moving sharing across projection",
+      "reason": "Projection effects execute once per upstream value vs once per consumer.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C06",
+      "title": "Scheduling targets",
+      "reason": "The former delays opening upstream; the latter schedules downstream notifications.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C07",
+      "title": "Boundary completion",
+      "reason": "The closing notifier's completion reopens windows but does not close buffers.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C08",
+      "title": "Flattening policies",
+      "reason": "Overlap causes cancellation versus queuing.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C09",
+      "title": "Protocol encoding is not an inspection",
+      "reason": "Terminal error becomes an ordinary notification value and completion after encoding.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C10",
+      "title": "Retry and repeat",
+      "reason": "Different terminal triggers and count meanings.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C11",
+      "title": "Zero-count vs empty error",
+      "reason": "take(0) completes without connection; first may error after empty completion.",
+      "scope": "upstream regression replay"
+    },
+    {
+      "id": "C12",
+      "title": "Noncommutative composition",
+      "reason": "The predicate observes different values.",
+      "scope": "upstream regression replay"
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "CF02-X01",
+      "title": "Wrong topology or incompatible types",
+      "reason": "TypeScript rejects incompatible intermediate types; construction-only guard blocks non-operator outputs."
+    },
+    {
+      "id": "CF02-X02",
+      "title": "Index-sensitive projection",
+      "reason": "An index-dependent callback is not a pure unary identity or an ordinary value-only projection; omitting its index changes the result."
+    },
+    {
+      "id": "CF02-X03",
+      "title": "Eager predicate evaluation",
+      "reason": "Replacing short-circuit conjunction by eager evaluation calls q on rejected inputs, which may throw or perform effects."
+    },
+    {
+      "id": "CF02-X04",
+      "title": "Unsafe prefix movement",
+      "reason": "filter and take do not commute; the order determines which values count toward termination."
+    },
+    {
+      "id": "CF02-X05",
+      "title": "Unsafe count arithmetic",
+      "reason": "Outside the safe-integer domain a numeric sum may not represent the intended mathematical count; guard rejects unsupported count assumptions."
+    },
+    {
+      "id": "CF02-X06",
+      "title": "Concat order or environment change",
+      "reason": "Associativity does not imply permutation, nor does it imply arbitrary regrouping of effectful description creation."
+    },
+    {
+      "id": "CF02-X07",
+      "title": "Late evaluation is not captured constant",
+      "reason": "A mutable variable read per value is different from a value captured at construction."
+    },
+    {
+      "id": "CF02-X08",
+      "title": "Causal boundary change",
+      "reason": "A value-level rewrite cannot silently change a same-revision boundary; CF-01 obligations must be explicitly preserved."
+    }
+  ],
+  "referenceAlgebra": {
+    "id": "CF02-T01",
+    "domain": "deterministic pure finite-word transducers, immutable state, compatible alphabets, ordered non-reentrant finite processing",
+    "law": "cascade identity and associativity up to rebracketing product states",
+    "notClaimed": "general RxJS graph equivalence"
+  }
+}

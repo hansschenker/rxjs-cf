@@ -8,7 +8,10 @@
     "scope": "price-revisions",
     "generation": "one-connection",
     "revision": "strictly-increasing-nonnegative-safe-integer",
-    "requiredRoles": ["a", "b"],
+    "requiredRoles": [
+      "a",
+      "b"
+    ],
     "relation": "same-revision",
     "provenance": "trusted-at-origin"
   },
@@ -24,7 +27,34 @@
   "supersession": "close-old-inner-observation-not-necessarily-external-work",
   "explicitCancellation": "close-without-terminal-notification",
   "sharing": "independent-connections-unless-explicitly-shared",
-  "assumptions": ["non-reentrant-delivery", "trusted-provenance", "fresh-per-revision-branch-factories", "no-required-independent-branch-effects", "no-implicit-timeout"],
-  "unsupported": ["general-keyed-join", "publish-every-revision", "distributed-transactions", "arbitrary-reentrant-graph", "automatic-causal-discovery"],
-  "obligations": ["CF01-V01", "CF01-V02", "CF01-V03", "CF01-V04", "CF01-V05", "CF01-V06", "CF01-V07", "CF01-V08"]
+  "assumptions": [
+    "non-reentrant-delivery",
+    "trusted-provenance",
+    "fresh-per-revision-branch-factories",
+    "no-required-independent-branch-effects",
+    "no-implicit-timeout"
+  ],
+  "unsupported": [
+    "general-keyed-join",
+    "publish-every-revision",
+    "distributed-transactions",
+    "arbitrary-reentrant-graph",
+    "automatic-causal-discovery"
+  ],
+  "obligations": [
+    "CF01-V01",
+    "CF01-V02",
+    "CF01-V03",
+    "CF01-V04",
+    "CF01-V05",
+    "CF01-V06",
+    "CF01-V07",
+    "CF01-V08"
+  ],
+  "review": {
+    "conceptualGate": "accepted-scoped",
+    "date": "2026-12-12",
+    "reviewer": "Hans Schenker",
+    "architectureAdoption": "candidate-not-adopted"
+  }
 }

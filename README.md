@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Status:** CF-01 authored; scoped model and native RxJS checks passed in CI; conceptual review pending. No acceptance gate is closed automatically.
+**Status:** CF-01 accepted within its declared scope; CF-02 authored, verification and conceptual review pending. **1/6 conceptual acceptance gates closed.**
 
 ## Mission
 
@@ -13,8 +13,8 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 
 | ID | Foundation | State |
 |---|---|---|
-| CF-01 | [Causality and Consistency](docs/CF-01.md) | Model + native checks passed; review pending |
-| CF-02 | Reactive Composition Algebra | Planned |
+| CF-01 | [Causality and Consistency](docs/CF-01.md) | Accepted (scoped model and native checks passed) |
+| CF-02 | [Reactive Composition Algebra](docs/CF-02.md) | Authored; verification and review pending |
 | CF-03 | Global Workflow Semantics | Planned |
 | CF-04 | Feedback and Control Theory | Planned |
 | CF-05 | Semantic Equivalence | Planned |
@@ -30,7 +30,17 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 - [Pure reference model](src/consistency.ts) and [model tests](tests/model.test.mjs)
 - [RxJS realization witnesses](src/rxjs-examples.ts) and [native tests](tests/native.test.mjs)
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm install`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are version-pinned in package.json. The initial local dependency-resolution blocker was resolved in [GitHub Actions](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); no lockfile is committed. See the evidence report for the verified revision and scope.
+## CF-02 artifacts
+
+- [Conceptual specification](docs/CF-02.md)
+- [Machine-readable law and guard crosswalk](docs/CF-02-contract.json)
+- [Typed composition and law assessment](src/composition.ts), [type constraints](src/composition.types.ts)
+- [Reference model tests](tests/composition.model.test.mjs), [native regressions](tests/composition.native.test.mjs)
+- [Evidence and limitations](docs/CF-02-evidence.md)
+
+## Verification
+
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs both milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237).
 
 ## Related repositories
 

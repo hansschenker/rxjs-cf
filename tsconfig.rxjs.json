@@ -1,1 +1,10 @@
-{"extends":"./tsconfig.json","compilerOptions":{"outDir":"dist-native"},"include":["src/rxjs-examples.ts"]}
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-native"
+  },
+  "include": [
+    "src/rxjs-examples.ts",
+    "src/composition.ts"
+  ]
+}
