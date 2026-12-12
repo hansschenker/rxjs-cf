@@ -47,21 +47,21 @@ const contractErrors=(c:Contract):string[]=>{
     errors.push('Nonempty unique requirements with descriptions required');
   if(!Array.isArray(c.cases)||!c.cases.length||!unique(c.cases.map(s=>s.id)))return [...errors,'Nonempty unique case IDs required'];
   const mapped=new Set<string>(),ids=new Set<string>();
-  for(const s of c.cases){
+  for(const s of c.cases as readonly Case[]){
     const bad=(message:string)=>errors.push(s.id+': '+message);
     if(!s.scope||!label(s.scope.id)||s.scope.scenario!==s.id||!level(s.scope.level)||!integer(s.scope.horizon)){
       bad('Invalid scenario scope');continue;
     }
     if(!Array.isArray(s.assumptions)||!s.assumptions.length||!unique(s.assumptions))bad('Nonempty unique assumption IDs required');
     if(!Array.isArray(s.obligations)||!s.obligations.length){bad('No obligations');continue;}
-    for(const o of s.obligations){
+    for(const o of s.obligations as readonly Obligation[]){
       if(!label(o.id)||ids.has(o.id))bad('Duplicate/invalid obligation ID: '+o.id);ids.add(o.id);
       if(!c.rules.some(r=>r.id===o.rule))bad('Unknown rule '+o.rule);else mapped.add(o.rule);
       const min:Level=o.kind==='allowed-traces'?o.level:o.kind==='connections'?'L':o.kind==='effect-count'||o.kind==='response'?'E':'N';
       if(!level(min)||rank[min]>rank[s.scope.level])bad('Insufficient declared observation level: '+o.id);
       switch(o.kind){
         case 'allowed-traces':
-          if(!Array.isArray(o.allowed)||!o.allowed.length||o.allowed.some(t=>projectTrace({...s.scope,level:o.level},t).kind!=='projected'))
+          if(!Array.isArray(o.allowed)||!o.allowed.length||o.allowed.some((t:Trace)=>projectTrace({...s.scope,level:o.level},t).kind!=='projected'))
             bad('Nonempty valid allowed observations required: '+o.id);
           break;
         case 'next-count':case 'effect-count':
@@ -78,7 +78,7 @@ const contractErrors=(c:Contract):string[]=>{
             (o.expected.kind!=='complete'&&(o.expected.kind!=='error'||!label(o.expected.error))))))bad('Invalid terminal obligation: '+o.id);
           break;
         case 'connections':
-          if(!label(o.role)||!Array.isArray(o.expected)||o.expected.some(x=>x.role!==o.role)||
+          if(!label(o.role)||!Array.isArray(o.expected)||o.expected.some((x:Connection)=>x.role!==o.role)||
             projectTrace({...s.scope,level:'L'},{scopeId:s.scope.id,scenario:s.id,horizon:s.scope.horizon,capturedThrough:'L',completeCapture:true,events:[],connections:o.expected}).kind!=='projected')
             bad('Invalid expected connection intervals: '+o.id);
           break;
