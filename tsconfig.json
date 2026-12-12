@@ -13,6 +13,7 @@
     "src/composition.ts",
     "src/composition.types.ts",
     "src/workflow.ts",
-    "src/feedback.ts"
+    "src/feedback.ts",
+    "src/equivalence.ts"
   ]
 }

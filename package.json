@@ -1,11 +1,11 @@
 {
   "name": "rxjs-cf",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs tests/composition.model.test.mjs tests/workflow.model.test.mjs tests/feedback.model.test.mjs",
-    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs tests/workflow.native.test.mjs tests/feedback.native.test.mjs",
+    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs tests/composition.model.test.mjs tests/workflow.model.test.mjs tests/feedback.model.test.mjs tests/equivalence.model.test.mjs",
+    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs tests/workflow.native.test.mjs tests/feedback.native.test.mjs tests/equivalence.native.test.mjs",
     "test": "npm run test:model && npm run test:native"
   },
   "dependencies": {

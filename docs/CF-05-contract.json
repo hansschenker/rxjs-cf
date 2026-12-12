@@ -1,0 +1,74 @@
+{
+  "id": "CF-05",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "candidate-not-adopted",
+  "provenance": {
+    "cf02": {
+      "commit": "a9481f11c7a21c53ab836bb832e50efa342e2bc5",
+      "path": "docs/CF-02-contract.json"
+    },
+    "algebra": {
+      "repository": "hansschenker/rxjs-topology-policy",
+      "commit": "ee19e524babefb0451f79b04ab3c65cea3c84c42",
+      "path": "ALGEBRA.md"
+    },
+    "formalWay": {
+      "repository": "hansschenker/rxjs-formal-way",
+      "commit": "9034dadb805bf0a6e45801e05f2d83cf7290eca3",
+      "path": "docs/COMPOSITION-AND-OWNERSHIP.md"
+    }
+  },
+  "observationOrder": [
+    "V",
+    "N",
+    "L",
+    "E"
+  ],
+  "levels": {
+    "V": "addressed ordered next values; time and terminals ignored",
+    "N": "addressed timed next/error/complete in delivery order",
+    "L": "N plus named external connection intervals by role and occurrence; no internal teardown micro-order",
+    "E": "L plus named effects/callbacks and their delivery order relative to selected notifications"
+  },
+  "scope": {
+    "id": "fixed comparison contract and named interface",
+    "scenario": "same declared input/environment/scheduler/context",
+    "horizon": "finite common logical observation horizon inclusive",
+    "capture": "asserted full capture through horizon at requested level; not necessarily natural termination",
+    "normalization": "finite scalar values, explicit error codes, normalized named occurrence IDs; no arbitrary object equality"
+  },
+  "causality": {
+    "kind": "cross-cutting selected named boundary and roles",
+    "requirement": "each next at that boundary supplies the selected role revisions; missing provenance is inconclusive",
+    "limit": "comparison preserves declared provenance, does not independently prove it or prove coherence"
+  },
+  "relations": {
+    "trace": "match-in-scope or mismatch with first distinguishing lane/index; incomplete or invalid capture is inconclusive",
+    "behaviorSets": "equality or inclusion of recorded projected behavior sets; duplicate projections collapsed; no absent trace becomes a universal counterexample without adequate coverage",
+    "refinement": "implementation observations subset of specification under same environment and projection; CF-06 adds independent obligations and coverage",
+    "contextual": "substitution only under declared compatible contexts preserving required observations and obligations; standalone equality at a weak projection is not congruence"
+  },
+  "obligations": [
+    "CF05-V01",
+    "CF05-V02",
+    "CF05-V03",
+    "CF05-V04",
+    "CF05-V05",
+    "CF05-V06",
+    "CF05-V07",
+    "CF05-V08",
+    "CF05-V09",
+    "CF05-V10"
+  ],
+  "excluded": [
+    "universal contextual equivalence decision procedure",
+    "automatic optimizer",
+    "arbitrary JavaScript value equality",
+    "infinite trace proof",
+    "authentication of trace evidence",
+    "automatic inference of required effects or causes",
+    "general reentrant equivalence",
+    "automatic CSE schema adoption"
+  ]
+}

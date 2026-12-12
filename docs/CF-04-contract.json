@@ -109,5 +109,12 @@
     "general reentrant dispatch",
     "delayed retry and resetOnSuccess in model",
     "automatic CSE schema adoption"
-  ]
+  ],
+  "review": {
+    "conceptualGate": "accepted-scoped",
+    "date": "2026-12-12",
+    "reviewer": "Hans Schenker",
+    "basis": "authorization to proceed to CF-05",
+    "architectureAdoption": "candidate-not-adopted"
+  }
 }

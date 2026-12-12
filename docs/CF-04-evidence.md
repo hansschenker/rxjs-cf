@@ -1,6 +1,6 @@
 # CF-04 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; conceptual review pending.
+**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; scoped conceptual acceptance recorded on 2026-12-12.
 
 ## Scope
 
@@ -53,4 +53,4 @@ Package version 0.4.0, same locked dependencies. No new dependency.
 
 ## Review
 
-Proceeding to CF-04 was authorized by Hans Schenker on 2026-12-12; consistent with the established sequential CF review practice this records CF-03 scoped acceptance. CF-04 is submitted for conceptual review with passing CI evidence. The reference model is a simulation and not a hardware controller. Candidate contract fields remain outside adopted CSE schema/runtime scope.
+Proceeding to CF-04 was authorized by Hans Schenker on 2026-12-12; consistent with the established sequential CF review practice this records CF-03 scoped acceptance. Hans Schenker authorized CF-05 on 2026-12-12; this is recorded as scoped CF-04 acceptance under the sequential review practice. The reference model is a simulation and not a hardware controller. Candidate contract fields remain outside adopted CSE schema/runtime scope.
