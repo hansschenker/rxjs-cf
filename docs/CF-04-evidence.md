@@ -1,6 +1,6 @@
 # CF-04 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** authored; CI pending.
+**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; conceptual review pending.
 
 ## Scope
 
@@ -15,7 +15,32 @@ This milestone implements two dependency-free reference profiles (sampled intege
 
 Native simulation calls the same pure transition as the reference model, so comparison checks wiring, not independent plant semantics. Separate literal expected traces and a conditional arithmetic argument are included. The scripted subscription comparisons additionally use an independent count/terminal oracle. Bounded exploration is not universal termination or arbitrary feedback-graph verification. The model ledger records logical connection actions, not exact native teardown micro-order.
 
-All counts above describe authored tests until CI results are recorded.
+The following CI record confirms execution of these tests.
+
+## Executed verification — 2026-12-12
+
+[GitHub Actions run 48952539335](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) completed successfully on [ca2933f](https://github.com/hansschenker/rxjs-cf/commit/ca2933fce02e88409c840655581351c82095fb73). The job logs were inspected: locked installation, RxJS 7.8.2 and TypeScript 5.8.3, strict model/native compilation, and both Node test suites passed.
+
+| Check | Observed result |
+|---|---:|
+| Cumulative model groups | 38 passed, 0 failed |
+| Cumulative native groups | 68 passed, 0 failed |
+| Total CF-01–CF-04 | 106 passed, 0 failed |
+| Prior CF-01–CF-03 regressions | 82 passed |
+| New CF-04 model/native groups | 12 / 12 |
+| All integer band transitions (zero lag) | 42 |
+| Finite recovery starting states | 108 |
+| Recovery frontier transitions | 60,192 |
+| Subscription-feedback bounded trace prefixes | 55,182 |
+| Subscription-feedback transition checks | 55,174 |
+| Native recurrence wiring cases | 1,452 |
+| Native numeric subscription-feedback cases | 128 |
+
+The exploration and comparison counts are printed in CI logs. The 42 band cases cover all 7 integer temperatures, 2 prior commands and 3 disturbances. Recovery checks every initial integer temperature outside [17,23] in [-10,50] for both commands, exploring and deduplicating the state frontier through the initial distance bound. The subscription explorer starts from eight finite policy/count combinations (retry or repeat, counts 0–3) and explores its generated event prefixes through depth five. The native recurrence suite checks words of length 0–4 over {-1,0,1}, three starting temperatures, two modes and two actuator lags. Its oracle reuses the pure transition; independent literal traces and the mathematical invariant/progress argument are separate evidence. The numeric retry/repeat suite additionally compares a separate budget/terminal oracle on 128 scripted cases.
+
+The one-sample delay witness reaches 24 from 20 under zero disturbance and prior heating on, while the zero-lag sequence returns to 20. This counterexample invalidates the zero-lag band guarantee under the changed assumption; it is not proof of general delayed-system instability. Native retry delay and notifier cases are characterization witnesses outside the pure numeric reference profile.
+
+No failed check was observed. This evidence update changes documentation only. No new dependency or canonical CSE schema is adopted.
 
 ## Reproduce
 
@@ -28,4 +53,4 @@ Package version 0.4.0, same locked dependencies. No new dependency.
 
 ## Review
 
-Proceeding to CF-04 was authorized by Hans Schenker on 2026-12-12; consistent with the established sequential CF review practice this records CF-03 scoped acceptance. CF-04 awaits review after verification. The reference model is a simulation and not a hardware controller. Candidate contract fields remain outside adopted CSE schema/runtime scope.
+Proceeding to CF-04 was authorized by Hans Schenker on 2026-12-12; consistent with the established sequential CF review practice this records CF-03 scoped acceptance. CF-04 is submitted for conceptual review with passing CI evidence. The reference model is a simulation and not a hardware controller. Candidate contract fields remain outside adopted CSE schema/runtime scope.
