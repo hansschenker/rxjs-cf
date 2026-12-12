@@ -1,0 +1,335 @@
+{
+  "id": "cf06-traceability-v1",
+  "contractId": "cf06-reference-suite-v1",
+  "status": "illustrative-not-canonical-rim-or-plan",
+  "decisions": [
+    {
+      "id": "D-admit-latest",
+      "meaning": "three-frame silence admission in search witness; latest admitted inner; suppress consecutive equal strings"
+    },
+    {
+      "id": "D-bounded-response",
+      "meaning": "under scripted input, produce the stated response by deadline"
+    },
+    {
+      "id": "D-one-shared-generation",
+      "meaning": "overlapping consumers observe one execution, no replay"
+    },
+    {
+      "id": "D-close-observation",
+      "meaning": "disconnect closes consumer, final departure releases owned observation"
+    },
+    {
+      "id": "D-owned-observation-intervals",
+      "meaning": "explicit named resource intervals in fixture"
+    },
+    {
+      "id": "D-once-per-admitted-query",
+      "meaning": "one observed project call for each admitted query"
+    },
+    {
+      "id": "D-terminal-and-release",
+      "meaning": "wait on normal completion, propagate required failure, no synthetic terminal on cancellation"
+    },
+    {
+      "id": "D-same-revision",
+      "meaning": "role provenance must agree and current revision publishes"
+    },
+    {
+      "id": "D-retry-budget",
+      "meaning": "one additional connection after failure"
+    }
+  ],
+  "stages": [
+    {
+      "id": "P-debounce",
+      "realization": "debounceTime"
+    },
+    {
+      "id": "P-switch",
+      "realization": "switchMap"
+    },
+    {
+      "id": "P-distinct",
+      "realization": "distinctUntilChanged"
+    },
+    {
+      "id": "P-share",
+      "realization": "share with explicit default reset"
+    },
+    {
+      "id": "P-connect-boundary",
+      "realization": "explicit subscribe/unsubscribe in harness"
+    },
+    {
+      "id": "P-coherent-join",
+      "realization": "switchMap with two first-result roles via forkJoin"
+    },
+    {
+      "id": "P-recovery",
+      "realization": "retry(1)"
+    },
+    {
+      "id": "P-response",
+      "realization": "timer(3) in the reference scenario"
+    }
+  ],
+  "links": [
+    {
+      "rule": "R-admission",
+      "decision": "D-admit-latest",
+      "stages": [
+        "P-debounce",
+        "P-switch",
+        "P-distinct"
+      ],
+      "realization": "src/workflow.native.ts#sharedSearch",
+      "obligations": [
+        {
+          "case": "search-admission",
+          "id": "S01"
+        },
+        {
+          "case": "search-admission",
+          "id": "S03"
+        }
+      ]
+    },
+    {
+      "rule": "R-response",
+      "decision": "D-bounded-response",
+      "stages": [
+        "P-switch",
+        "P-coherent-join"
+      ],
+      "realization": "src/workflow.native.ts#sharedSearch; src/rxjs-examples.ts#latestCoherentQuote",
+      "obligations": [
+        {
+          "case": "search-admission",
+          "id": "S02"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q03"
+        }
+      ]
+    },
+    {
+      "rule": "R-sharing",
+      "decision": "D-one-shared-generation",
+      "stages": [
+        "P-share"
+      ],
+      "realization": "src/workflow.native.ts#sharedSearch",
+      "obligations": [
+        {
+          "case": "shared-cancellation",
+          "id": "H01"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H02"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H03"
+        }
+      ]
+    },
+    {
+      "rule": "R-cancel",
+      "decision": "D-close-observation",
+      "stages": [
+        "P-share",
+        "P-connect-boundary"
+      ],
+      "realization": "src/workflow.native.ts#sharedSearch",
+      "obligations": [
+        {
+          "case": "shared-cancellation",
+          "id": "H10"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H11"
+        }
+      ]
+    },
+    {
+      "rule": "R-lifetime",
+      "decision": "D-owned-observation-intervals",
+      "stages": [
+        "P-connect-boundary",
+        "P-switch",
+        "P-coherent-join",
+        "P-recovery"
+      ],
+      "realization": "src/workflow.native.ts; src/rxjs-examples.ts; tests/correctness.native.test.mjs",
+      "obligations": [
+        {
+          "case": "search-admission",
+          "id": "S05"
+        },
+        {
+          "case": "search-admission",
+          "id": "S06"
+        },
+        {
+          "case": "search-admission",
+          "id": "S07"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H06"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H07"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H08"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q06"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q07"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q08"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q09"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q10"
+        },
+        {
+          "case": "retry-budget",
+          "id": "R03"
+        }
+      ]
+    },
+    {
+      "rule": "R-effects",
+      "decision": "D-once-per-admitted-query",
+      "stages": [
+        "P-switch",
+        "P-share"
+      ],
+      "realization": "src/workflow.native.ts#sharedSearch",
+      "obligations": [
+        {
+          "case": "search-admission",
+          "id": "S08"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H09"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H12"
+        }
+      ]
+    },
+    {
+      "rule": "R-terminal",
+      "decision": "D-terminal-and-release",
+      "stages": [
+        "P-connect-boundary",
+        "P-switch",
+        "P-coherent-join",
+        "P-recovery",
+        "P-response"
+      ],
+      "realization": "tests/correctness.native.test.mjs",
+      "obligations": [
+        {
+          "case": "search-admission",
+          "id": "S04"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H04"
+        },
+        {
+          "case": "shared-cancellation",
+          "id": "H05"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q05"
+        },
+        {
+          "case": "retry-budget",
+          "id": "R02"
+        },
+        {
+          "case": "bounded-progress",
+          "id": "P03"
+        }
+      ]
+    },
+    {
+      "rule": "R-coherence",
+      "decision": "D-same-revision",
+      "stages": [
+        "P-coherent-join"
+      ],
+      "realization": "src/rxjs-examples.ts#latestCoherentQuote",
+      "obligations": [
+        {
+          "case": "coherent-quote",
+          "id": "Q01"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q02"
+        },
+        {
+          "case": "coherent-quote",
+          "id": "Q04"
+        }
+      ]
+    },
+    {
+      "rule": "R-recovery",
+      "decision": "D-retry-budget",
+      "stages": [
+        "P-recovery"
+      ],
+      "realization": "tests/correctness.native.test.mjs",
+      "obligations": [
+        {
+          "case": "retry-budget",
+          "id": "R01"
+        }
+      ]
+    },
+    {
+      "rule": "R-progress",
+      "decision": "D-bounded-response",
+      "stages": [
+        "P-response"
+      ],
+      "realization": "tests/correctness.native.test.mjs",
+      "obligations": [
+        {
+          "case": "bounded-progress",
+          "id": "P01"
+        },
+        {
+          "case": "bounded-progress",
+          "id": "P02"
+        }
+      ]
+    }
+  ]
+}

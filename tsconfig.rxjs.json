@@ -10,6 +10,7 @@
     "src/workflow.native.ts",
     "src/feedback.ts",
     "src/feedback.native.ts",
-    "src/equivalence.ts"
+    "src/equivalence.ts",
+    "src/correctness.ts"
   ]
 }

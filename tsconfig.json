@@ -14,6 +14,7 @@
     "src/composition.types.ts",
     "src/workflow.ts",
     "src/feedback.ts",
-    "src/equivalence.ts"
+    "src/equivalence.ts",
+    "src/correctness.ts"
   ]
 }

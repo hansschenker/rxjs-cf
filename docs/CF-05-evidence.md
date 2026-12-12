@@ -1,6 +1,6 @@
 # CF-05 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; conceptual review pending.
+**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; scoped conceptual acceptance recorded on 2026-12-12.
 
 ## Scope and provenance
 
@@ -53,4 +53,4 @@ Package version 0.5.0; same locked dependency records, no new dependencies.
 
 ## Review
 
-Proceeding to CF-05 was authorized by Hans Schenker on 2026-12-12. Consistent with the sequential CF review practice this records CF-04 scoped conceptual acceptance. CF-05 is submitted for conceptual review with passing CI evidence. No automatic optimizer, candidate CSE schema adoption, universal equality or proof of arbitrary workflow substitution is claimed.
+Proceeding to CF-05 was authorized by Hans Schenker on 2026-12-12. Consistent with the sequential CF review practice this records CF-04 scoped conceptual acceptance. Hans Schenker accepted CF-05 within its declared scope on 2026-12-12 and authorized CF-06. No automatic optimizer, candidate CSE schema adoption, universal equality or proof of arbitrary workflow substitution is claimed.

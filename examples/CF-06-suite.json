@@ -1,0 +1,617 @@
+{
+  "id": "cf06-reference-suite-v1",
+  "target": "rxjs@7.8.2",
+  "rules": [
+    {
+      "id": "R-admission",
+      "description": "Only latest admitted query owns result production; old work may emit while new input is pending, consecutive equal results are suppressed."
+    },
+    {
+      "id": "R-response",
+      "description": "Under fixture response assumptions, the externally observed latest request yields its specified result by its deadline."
+    },
+    {
+      "id": "R-sharing",
+      "description": "Overlapping views share one upstream execution, with no replay to a late consumer."
+    },
+    {
+      "id": "R-cancel",
+      "description": "After the declared disconnect boundaries no further next reaches the departed consumer."
+    },
+    {
+      "id": "R-lifetime",
+      "description": "Named observation connections have the independently specified opening and closing frames."
+    },
+    {
+      "id": "R-effects",
+      "description": "Project work is requested exactly once per admitted query in the declared shared execution."
+    },
+    {
+      "id": "R-terminal",
+      "description": "Normal completion waits for outstanding admitted work, cancellation has no synthetic terminal, and exhausted recovery propagates error as specified by each scenario."
+    },
+    {
+      "id": "R-coherence",
+      "description": "Each published quote has same-revision provenance and the specified latest coherent result; obsolete partial work is not published."
+    },
+    {
+      "id": "R-recovery",
+      "description": "A finite retry budget reconnects only within its declared count and does not invent next values."
+    },
+    {
+      "id": "R-progress",
+      "description": "An independently observed request receives its response by the declared deadline; silence does not satisfy progress."
+    }
+  ],
+  "cases": [
+    {
+      "id": "search-admission",
+      "scope": {
+        "id": "cf06-reference-suite-v1",
+        "scenario": "search-admission",
+        "horizon": 20,
+        "level": "E"
+      },
+      "assumptions": [
+        "scripted-input-and-environment",
+        "logical-clock-and-observation-interface",
+        "independent-requirements"
+      ],
+      "obligations": [
+        {
+          "id": "S01",
+          "rule": "R-admission",
+          "kind": "allowed-traces",
+          "level": "N",
+          "allowed": [
+            {
+              "scopeId": "cf06-reference-suite-v1",
+              "scenario": "search-admission",
+              "horizon": 20,
+              "capturedThrough": "N",
+              "completeCapture": true,
+              "events": [
+                {
+                  "kind": "next",
+                  "at": 6,
+                  "boundary": "view",
+                  "value": "x"
+                },
+                {
+                  "kind": "next",
+                  "at": 9,
+                  "boundary": "view",
+                  "value": "y"
+                },
+                {
+                  "kind": "next",
+                  "at": 12,
+                  "boundary": "view",
+                  "value": "z"
+                },
+                {
+                  "kind": "complete",
+                  "at": 18,
+                  "boundary": "view"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S02",
+          "rule": "R-response",
+          "kind": "response",
+          "trigger": {
+            "name": "query",
+            "at": 7,
+            "value": "b"
+          },
+          "boundary": "view",
+          "value": "z",
+          "deadline": 12
+        },
+        {
+          "id": "S03",
+          "rule": "R-admission",
+          "kind": "next-count",
+          "boundary": "view",
+          "from": 0,
+          "through": 20,
+          "count": 3
+        },
+        {
+          "id": "S04",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "view",
+          "expected": {
+            "kind": "complete",
+            "at": 18
+          }
+        },
+        {
+          "id": "S05",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "source",
+          "expected": [
+            {
+              "role": "source",
+              "occurrence": 1,
+              "openedAt": 0,
+              "closedAt": 14
+            }
+          ]
+        },
+        {
+          "id": "S06",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "inner-a",
+          "expected": [
+            {
+              "role": "inner-a",
+              "occurrence": 1,
+              "openedAt": 4,
+              "closedAt": 10
+            }
+          ]
+        },
+        {
+          "id": "S07",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "inner-b",
+          "expected": [
+            {
+              "role": "inner-b",
+              "occurrence": 1,
+              "openedAt": 10,
+              "closedAt": 18
+            }
+          ]
+        },
+        {
+          "id": "S08",
+          "rule": "R-effects",
+          "kind": "effect-count",
+          "name": "project",
+          "from": 0,
+          "through": 20,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-cancellation",
+      "scope": {
+        "id": "cf06-reference-suite-v1",
+        "scenario": "shared-cancellation",
+        "horizon": 20,
+        "level": "E"
+      },
+      "assumptions": [
+        "scripted-input-and-environment",
+        "logical-clock-and-observation-interface",
+        "independent-requirements"
+      ],
+      "obligations": [
+        {
+          "id": "H01",
+          "rule": "R-sharing",
+          "kind": "allowed-traces",
+          "level": "N",
+          "allowed": [
+            {
+              "scopeId": "cf06-reference-suite-v1",
+              "scenario": "shared-cancellation",
+              "horizon": 20,
+              "capturedThrough": "N",
+              "completeCapture": true,
+              "events": [
+                {
+                  "kind": "next",
+                  "at": 5,
+                  "boundary": "A",
+                  "value": "x"
+                },
+                {
+                  "kind": "next",
+                  "at": 5,
+                  "boundary": "B",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "rule": "R-sharing",
+          "kind": "next-count",
+          "boundary": "A",
+          "from": 0,
+          "through": 20,
+          "count": 1
+        },
+        {
+          "id": "H03",
+          "rule": "R-sharing",
+          "kind": "next-count",
+          "boundary": "B",
+          "from": 0,
+          "through": 20,
+          "count": 1
+        },
+        {
+          "id": "H04",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "A",
+          "expected": null
+        },
+        {
+          "id": "H05",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "B",
+          "expected": null
+        },
+        {
+          "id": "H06",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "source",
+          "expected": [
+            {
+              "role": "source",
+              "occurrence": 1,
+              "openedAt": 0,
+              "closedAt": 12
+            }
+          ]
+        },
+        {
+          "id": "H07",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "inner-a",
+          "expected": [
+            {
+              "role": "inner-a",
+              "occurrence": 1,
+              "openedAt": 3,
+              "closedAt": 10
+            }
+          ]
+        },
+        {
+          "id": "H08",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "inner-b",
+          "expected": [
+            {
+              "role": "inner-b",
+              "occurrence": 1,
+              "openedAt": 11,
+              "closedAt": 12
+            }
+          ]
+        },
+        {
+          "id": "H09",
+          "rule": "R-effects",
+          "kind": "effect-count",
+          "name": "project",
+          "from": 0,
+          "through": 20,
+          "count": 1,
+          "value": "a"
+        },
+        {
+          "id": "H10",
+          "rule": "R-cancel",
+          "kind": "next-count",
+          "boundary": "A",
+          "from": 9,
+          "through": 20,
+          "count": 0
+        },
+        {
+          "id": "H11",
+          "rule": "R-cancel",
+          "kind": "next-count",
+          "boundary": "B",
+          "from": 13,
+          "through": 20,
+          "count": 0
+        },
+        {
+          "id": "H12",
+          "rule": "R-effects",
+          "kind": "effect-count",
+          "name": "project",
+          "value": "b",
+          "from": 0,
+          "through": 20,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "coherent-quote",
+      "scope": {
+        "id": "cf06-reference-suite-v1",
+        "scenario": "coherent-quote",
+        "horizon": 20,
+        "level": "E",
+        "causal": {
+          "boundary": "quote",
+          "roles": [
+            "tax",
+            "discount"
+          ]
+        }
+      },
+      "assumptions": [
+        "scripted-input-and-environment",
+        "logical-clock-and-observation-interface",
+        "independent-requirements"
+      ],
+      "obligations": [
+        {
+          "id": "Q01",
+          "rule": "R-coherence",
+          "kind": "same-revision",
+          "boundary": "quote"
+        },
+        {
+          "id": "Q02",
+          "rule": "R-coherence",
+          "kind": "allowed-traces",
+          "level": "N",
+          "allowed": [
+            {
+              "scopeId": "cf06-reference-suite-v1",
+              "scenario": "coherent-quote",
+              "horizon": 20,
+              "capturedThrough": "N",
+              "completeCapture": true,
+              "events": [
+                {
+                  "kind": "next",
+                  "at": 8,
+                  "boundary": "quote",
+                  "value": 0,
+                  "causes": [
+                    {
+                      "role": "tax",
+                      "revision": "cart/g1/r2"
+                    },
+                    {
+                      "role": "discount",
+                      "revision": "cart/g1/r2"
+                    }
+                  ]
+                },
+                {
+                  "kind": "complete",
+                  "at": 9,
+                  "boundary": "quote"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q03",
+          "rule": "R-response",
+          "kind": "response",
+          "trigger": {
+            "name": "revision",
+            "at": 5,
+            "value": 2
+          },
+          "boundary": "quote",
+          "value": 0,
+          "deadline": 8
+        },
+        {
+          "id": "Q04",
+          "rule": "R-coherence",
+          "kind": "next-count",
+          "boundary": "quote",
+          "from": 0,
+          "through": 20,
+          "count": 1
+        },
+        {
+          "id": "Q05",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "quote",
+          "expected": {
+            "kind": "complete",
+            "at": 9
+          }
+        },
+        {
+          "id": "Q06",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "source",
+          "expected": [
+            {
+              "role": "source",
+              "occurrence": 1,
+              "openedAt": 0,
+              "closedAt": 9
+            }
+          ]
+        },
+        {
+          "id": "Q07",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "tax-1",
+          "expected": [
+            {
+              "role": "tax-1",
+              "occurrence": 1,
+              "openedAt": 1,
+              "closedAt": 3
+            }
+          ]
+        },
+        {
+          "id": "Q08",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "discount-1",
+          "expected": [
+            {
+              "role": "discount-1",
+              "occurrence": 1,
+              "openedAt": 1,
+              "closedAt": 5
+            }
+          ]
+        },
+        {
+          "id": "Q09",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "tax-2",
+          "expected": [
+            {
+              "role": "tax-2",
+              "occurrence": 1,
+              "openedAt": 5,
+              "closedAt": 6
+            }
+          ]
+        },
+        {
+          "id": "Q10",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "discount-2",
+          "expected": [
+            {
+              "role": "discount-2",
+              "occurrence": 1,
+              "openedAt": 5,
+              "closedAt": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry-budget",
+      "scope": {
+        "id": "cf06-reference-suite-v1",
+        "scenario": "retry-budget",
+        "horizon": 20,
+        "level": "E"
+      },
+      "assumptions": [
+        "scripted-input-and-environment",
+        "logical-clock-and-observation-interface",
+        "independent-requirements"
+      ],
+      "obligations": [
+        {
+          "id": "R01",
+          "rule": "R-recovery",
+          "kind": "next-count",
+          "boundary": "view",
+          "from": 0,
+          "through": 20,
+          "count": 0
+        },
+        {
+          "id": "R02",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "view",
+          "expected": {
+            "kind": "error",
+            "at": 4,
+            "error": "fail"
+          }
+        },
+        {
+          "id": "R03",
+          "rule": "R-lifetime",
+          "kind": "connections",
+          "role": "source",
+          "expected": [
+            {
+              "role": "source",
+              "occurrence": 1,
+              "openedAt": 0,
+              "closedAt": 2
+            },
+            {
+              "role": "source",
+              "occurrence": 2,
+              "openedAt": 2,
+              "closedAt": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bounded-progress",
+      "scope": {
+        "id": "cf06-reference-suite-v1",
+        "scenario": "bounded-progress",
+        "horizon": 10,
+        "level": "E"
+      },
+      "assumptions": [
+        "scripted-input-and-environment",
+        "logical-clock-and-observation-interface",
+        "independent-requirements"
+      ],
+      "obligations": [
+        {
+          "id": "P01",
+          "rule": "R-progress",
+          "kind": "response",
+          "trigger": {
+            "name": "begin",
+            "at": 0,
+            "value": "request"
+          },
+          "boundary": "view",
+          "value": 0,
+          "deadline": 3
+        },
+        {
+          "id": "P02",
+          "rule": "R-progress",
+          "kind": "next-count",
+          "boundary": "view",
+          "from": 0,
+          "through": 10,
+          "count": 1
+        },
+        {
+          "id": "P03",
+          "rule": "R-terminal",
+          "kind": "terminal",
+          "boundary": "view",
+          "expected": {
+            "kind": "complete",
+            "at": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Status:** CF-01–CF-04 accepted within their declared scopes; CF-05 implemented; cumulative model and native verification passed in CI; conceptual review pending. **4/6 conceptual acceptance gates closed.**
+**Status:** CF-01–CF-05 accepted within their declared scopes; CF-06 implemented; verification and final conceptual review pending. **5/6 conceptual acceptance gates closed.**
 
 ## Mission
 
@@ -17,8 +17,8 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 | CF-02 | [Reactive Composition Algebra](docs/CF-02.md) | Accepted (scoped model and native checks passed) |
 | CF-03 | [Global Workflow Semantics](docs/CF-03.md) | Accepted (scoped model and native checks passed) |
 | CF-04 | [Feedback and Control Theory](docs/CF-04.md) | Accepted (scoped model and native checks passed) |
-| CF-05 | [Semantic Equivalence](docs/CF-05.md) | Model + native checks passed; review pending |
-| CF-06 | Semantic Correctness and Verification | Planned |
+| CF-05 | [Semantic Equivalence](docs/CF-05.md) | Accepted (scoped model and native checks passed) |
+| CF-06 | [Semantic Correctness and Verification](docs/CF-06.md) | Authored; verification and review pending |
 
 Each milestone requires terminology, scope, assumptions, semantic contract, examples and counterexamples, verification obligations, CSE implications, provenance, limitations and explicit review. CF complements OP and RIL/CSE, not replacing M01–M09 or existing authoritative models.
 
@@ -62,9 +62,22 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 - [Model and finite-set tests](tests/equivalence.model.test.mjs), [native RxJS witnesses](tests/equivalence.native.test.mjs)
 - [Evidence and limitations](docs/CF-05-evidence.md)
 
+## CF-06 artifacts
+
+- [Conceptual specification](docs/CF-06.md)
+- [Machine-readable correctness contract](docs/CF-06-contract.json)
+- [Finite obligation verifier](src/correctness.ts)
+- [Independent verification suite](examples/CF-06-suite.json), [illustrative traceability crosswalk](examples/CF-06-traceability.json)
+- [Model tests](tests/correctness.model.test.mjs), [native RxJS witnesses](tests/correctness.native.test.mjs)
+- [Evidence and limitations](docs/CF-06-evidence.md)
+
+## Series synthesis and closure
+
+[Conceptual Foundations synthesis](docs/CF-SYNTHESIS.md) — all six responsibilities, agreed scope, closure criteria, handoff to CSE and limitations. Final conceptual acceptance remains distinct from implementation/verification and from CSE integration.
+
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs all five milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs all six milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests.
 
 ## Related repositories
 

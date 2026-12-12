@@ -70,5 +70,12 @@
     "automatic inference of required effects or causes",
     "general reentrant equivalence",
     "automatic CSE schema adoption"
-  ]
+  ],
+  "review": {
+    "conceptualGate": "accepted-scoped",
+    "date": "2026-12-12",
+    "reviewer": "Hans Schenker",
+    "basis": "approval of CF-05 and authorization of CF-06",
+    "architectureAdoption": "candidate-not-adopted"
+  }
 }
