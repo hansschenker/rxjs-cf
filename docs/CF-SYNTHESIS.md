@@ -1,7 +1,7 @@
 # Conceptual Foundations — synthesis and closure scope
 
 **CF-01 through CF-06 · RxJS 7.8.2 · 12 December 2026**  
-**Status:** all six conceptual milestones authored; CF-06 verification and final conceptual review pending. CF-01–CF-05 accepted within their declared scopes.
+**Status:** all six conceptual milestones implemented and verified within their declared scopes; final conceptual review pending. CF-01–CF-05 accepted within their declared scopes.
 
 ## The final conceptual architecture
 
@@ -72,7 +72,7 @@ The next technical focus after conceptual review should return to the existing O
 ## Acceptance record
 
 CF-01–CF-05: scoped conceptual acceptance recorded in the individual artifacts.  
-CF-06: submitted for final conceptual review after verification.  
+CF-06: submitted for final conceptual review with passing CI evidence (152 cumulative tests, 36 independent fixture obligations).  
 The final scope declaration should be confirmed by the project owner; implementation evidence alone does not authorize deployment or wider schema adoption.
 
 Project direction: Hans Schenker. Architecture, synthesis, reference implementations and verification developed collaboratively with ChatGPT (GPT-6.2, OpenAI). Central index: [RxJS Knowledge Web](https://github.com/hansschenker/rxjs-knowledge-web).
