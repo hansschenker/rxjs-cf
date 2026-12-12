@@ -1,0 +1,43 @@
+# RxJS — Conceptual Foundations (CF)
+
+> From understanding reactive elements to understanding complete reactive systems.
+
+**Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
+**Status:** CF-01 authored; scoped model checks passed subject to the evidence report; native execution and review pending. No acceptance gate is closed automatically.
+
+## Mission
+
+Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
+
+**Intuition → Specification → Verification.** See [ADR-011](https://github.com/hansschenker/rxjs-cse-plan#adr-011--completion-of-the-conceptual-foundations).
+
+| ID | Foundation | State |
+|---|---|---|
+| CF-01 | [Causality and Consistency](docs/CF-01.md) | Authored; review and native verification pending |
+| CF-02 | Reactive Composition Algebra | Planned |
+| CF-03 | Global Workflow Semantics | Planned |
+| CF-04 | Feedback and Control Theory | Planned |
+| CF-05 | Semantic Equivalence | Planned |
+| CF-06 | Semantic Correctness and Verification | Planned |
+
+Each milestone requires terminology, scope, assumptions, semantic contract, examples and counterexamples, verification obligations, CSE implications, provenance, limitations and explicit review. CF complements OP and RIL/CSE, not replacing M01–M09 or existing authoritative models.
+
+## CF-01 artifacts
+
+- [Conceptual specification](docs/CF-01.md)
+- [Evidence and limitations](docs/CF-01-evidence.md)
+- [Candidate machine-readable policy contract](docs/CF-01-contract.json)
+- [Pure reference model](src/consistency.ts) and [model tests](tests/model.test.mjs)
+- [RxJS realization witnesses](src/rxjs-examples.ts) and [native tests](tests/native.test.mjs)
+
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm install`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are version-pinned in package.json; a lockfile has not been generated because registry access was unavailable during authoring.
+
+## Related repositories
+
+- [RxJS Knowledge Web](https://github.com/hansschenker/rxjs-knowledge-web) — central navigation hub.
+- [RxJS CSE Plan](https://github.com/hansschenker/rxjs-cse-plan) — roadmap and architecture decisions.
+- [RxJS CSE](https://github.com/hansschenker/rxjs-cse) — implementation.
+- [Flapjax study](https://github.com/hansschenker/rxjs-inspired/blob/main/research/flapjax-2009.md) — historical research.
+- [RxJS First Principles](https://github.com/hansschenker/rxjs-from-first-principles), [Formal Way](https://github.com/hansschenker/rxjs-formal-way), [Topology and Policy](https://github.com/hansschenker/rxjs-topology-policy).
+
+Project direction: Hans Schenker. Architecture, synthesis and documentation developed with ChatGPT (GPT-6.2, OpenAI) as AI co-author and contributor.
