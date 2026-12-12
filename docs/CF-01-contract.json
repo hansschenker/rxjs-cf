@@ -1,0 +1,30 @@
+{
+  "id": "CF-01",
+  "status": "candidate-not-adopted",
+  "target": "rxjs@7.8.2",
+  "profile": "two-required-first-results-latest-only",
+  "observationBoundary": "quote-view",
+  "correlation": {
+    "scope": "price-revisions",
+    "generation": "one-connection",
+    "revision": "strictly-increasing-nonnegative-safe-integer",
+    "requiredRoles": ["a", "b"],
+    "relation": "same-revision",
+    "provenance": "trusted-at-origin"
+  },
+  "admission": "latest-only",
+  "multiplicity": "at-most-one-publication-per-revision",
+  "progress": "publish-once-if-current-not-cancelled-and-both-first-results-arrive-without-failure",
+  "branchSelection": "first-value",
+  "duplicateRole": "ignore-after-first-result",
+  "emptyBranch": "error-if-current-and-unresolved",
+  "branchFailure": "error-if-current-and-unresolved",
+  "outerError": "error-and-close",
+  "outerCompletion": "wait-for-current-or-complete-if-none-pending",
+  "supersession": "close-old-inner-observation-not-necessarily-external-work",
+  "explicitCancellation": "close-without-terminal-notification",
+  "sharing": "independent-connections-unless-explicitly-shared",
+  "assumptions": ["non-reentrant-delivery", "trusted-provenance", "fresh-per-revision-branch-factories", "no-required-independent-branch-effects", "no-implicit-timeout"],
+  "unsupported": ["general-keyed-join", "publish-every-revision", "distributed-transactions", "arbitrary-reentrant-graph", "automatic-causal-discovery"],
+  "obligations": ["CF01-V01", "CF01-V02", "CF01-V03", "CF01-V04", "CF01-V05", "CF01-V06", "CF01-V07", "CF01-V08"]
+}
