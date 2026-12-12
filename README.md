@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Status:** CF-01 authored; scoped model checks passed subject to the evidence report; native execution and review pending. No acceptance gate is closed automatically.
+**Status:** CF-01 authored; scoped model and native RxJS checks passed in CI; conceptual review pending. No acceptance gate is closed automatically.
 
 ## Mission
 
@@ -13,7 +13,7 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 
 | ID | Foundation | State |
 |---|---|---|
-| CF-01 | [Causality and Consistency](docs/CF-01.md) | Authored; review and native verification pending |
+| CF-01 | [Causality and Consistency](docs/CF-01.md) | Model + native checks passed; review pending |
 | CF-02 | Reactive Composition Algebra | Planned |
 | CF-03 | Global Workflow Semantics | Planned |
 | CF-04 | Feedback and Control Theory | Planned |
@@ -30,7 +30,7 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 - [Pure reference model](src/consistency.ts) and [model tests](tests/model.test.mjs)
 - [RxJS realization witnesses](src/rxjs-examples.ts) and [native tests](tests/native.test.mjs)
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm install`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are version-pinned in package.json; a lockfile has not been generated because registry access was unavailable during authoring.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm install`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are version-pinned in package.json. The initial local dependency-resolution blocker was resolved in [GitHub Actions](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); no lockfile is committed. See the evidence report for the verified revision and scope.
 
 ## Related repositories
 
