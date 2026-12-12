@@ -10,7 +10,7 @@ CF-05 reuses the V/N/L/E hierarchy from CF-02 and pinned upstream M04, with addr
 
 - Strict TypeScript, locked dependency installation (RxJS 7.8.2, TypeScript 5.8.3).
 - 11 new model test groups: exact projections, temporal/terminal differences, lifetime and effect lanes, causality, invalid/incomplete capture, set relations, 49 pairs and 343 triples of nonempty subsets of three recorded behaviors, 196 finite trace-pair/level comparisons, addressed ordering and contract coverage.
-- 12 new native test groups: positive map-fusion cases, delay and terminal distinctions, named source connection timing, effect placement, causal join, addressed reentry/dispatch, temporal context, capacity-one specialization, eager projection and retry count.
+- 13 new native test groups: positive map-fusion cases, delay and terminal distinctions, named source connection timing, effect placement, causal join, addressed reentry/dispatch, temporal context, capacity-one specialization, eager projection, retry count and the finite-horizon/later-progress discriminator.
 - Regression: all 106 prior CF-01–CF-04 groups.
 
 The finite set oracle uses bit-mask inclusion independently of the classifier. The native adapter captures actual timed notifications and named TestScheduler source/inner subscription intervals; its scenarios declare selected effects and a finite observation horizon. Literal native expectations provide evidence independently of the comparator. Finite set comparisons concern recorded projections; the test corpus is not a proof of global program equivalence or congruence.

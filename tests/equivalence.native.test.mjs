@@ -126,8 +126,8 @@ test('CF05-V09: same external stimulus, reentrant versus deferred broadcast give
   const scenario='nested-vs-scheduled-broadcast';
   const run=deferred=>capture(scenario,({scheduler,observe})=>{
     const source=new Subject();
-    // A's external effect creates a second value. The comparison boundary is
-    // the two addressed output streams, including A before it requests value 2.
+    // A trigger observer registered between A and B causes a second emission.
+    // The comparison boundary is the two addressed output streams.
     const a=source.pipe(map(v=>v));
     observe(a,'A');
     const trigger=source.subscribe(v=>{if(v===1){if(deferred)scheduler.schedule(()=>source.next(2),0);else source.next(2);}});
@@ -186,4 +186,22 @@ test('CF05-V03/V07: retry budget differences persist even when no next values ar
   assert.deepEqual(intervals(r),[['source',1,0,2],['source',2,2,4],['source',3,4,6]]);
   assert.equal(compareBehaviorSets(scope(scenario,'V'),[l],[r]).relation,'equal');
   assert.equal(compareBehaviorSets(scope(scenario,'N'),[l],[r]).relation,'incomparable');
+});
+
+test('CF05-V06/V07: agreement through a finite horizon does not establish later progress',()=>{
+  const scenario='finite-horizon-progress';
+  const run=(emits,horizon)=>capture(scenario,({scheduler,observe})=>{
+    observe(emits?timer(30,scheduler):NEVER,'view',0,horizon+1);
+  },horizon);
+  const early={...scope(scenario,'N'),horizon:20};
+  const late={...scope(scenario,'N'),horizon:40};
+  const p=run(true,20),q=run(false,20);
+  assert.deepEqual(ns(p),[]);assert.deepEqual(ns(q),[]);
+  assert.equal(compareTraces(early,p,q).kind,'match-in-scope');
+  assert.equal(compareBehaviorSets(early,[p],[q]).relation,'equal');
+  const r=run(true,40),s=run(false,40);
+  assert.deepEqual(ns(r),[[30,'view','next',0],[30,'view','complete']]);assert.deepEqual(ns(s),[]);
+  assert.equal(compareTraces(late,r,s).kind,'mismatch');
+  assert.equal(compareBehaviorSets(late,[r],[s]).relation,'incomparable');
+  assert.equal(compareTraces(late,p,q).kind,'inconclusive');
 });
