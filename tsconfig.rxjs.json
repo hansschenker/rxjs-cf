@@ -5,6 +5,8 @@
   },
   "include": [
     "src/rxjs-examples.ts",
-    "src/composition.ts"
+    "src/composition.ts",
+    "src/workflow.ts",
+    "src/workflow.native.ts"
   ]
 }

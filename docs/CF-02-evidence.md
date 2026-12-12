@@ -1,6 +1,6 @@
 # CF-02 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** model and native CI checks passed; conceptual review pending.
+**Date:** 2026-12-12 · **Status:** model and native CI checks passed; conceptual acceptance recorded on 2026-12-12.
 
 ## Inherited evidence
 
@@ -37,7 +37,7 @@ The run below confirms these test counts. The finite-word machine tests compare 
 
 The counts of 384 and 364 and the CF-01 exploration counts are explicitly printed in the CI logs. The 60 observation cases and three relations per word follow from the passing test loops. The successful strict compiler check includes the negative type assertions, which would fail if the incompatible composition were accepted without an expected diagnostic. The native suite includes the A15 local analogue, not the original policy compiler test. The lockfile contains the pinned direct and transitive package records; npm ci succeeded without regenerating it.
 
-No failed check or unexpected result was observed in this run. This documentation-only update does not alter executable code or dependencies. Evidence does not establish unrestricted equivalence or certify that a particular future workflow satisfies the law's conditions. CF-02 remains pending conceptual acceptance.
+No failed check or unexpected result was observed in this run. This documentation-only update does not alter executable code or dependencies. Evidence does not establish unrestricted equivalence or certify that a particular future workflow satisfies the law's conditions. CF-02 was subsequently accepted by Hans Schenker within its declared conceptual scope on 2026-12-12.
 
 ## Reproducibility
 
@@ -50,4 +50,4 @@ npm test
 
 ## Limits and review
 
-No automatic optimizer, unrestricted equivalence theorem, general reentrant interpreter, causal graph inference or proof of arbitrary callback purity is claimed. CF-01 is accepted for its declared conceptual scope by Hans Schenker on 2026-12-12; that does not adopt its candidate RIM schema or close CF-02. The latter awaits review of this milestone's conceptual contract and evidence.
+No automatic optimizer, unrestricted equivalence theorem, general reentrant interpreter, causal graph inference or proof of arbitrary callback purity is claimed. CF-01 and CF-02 are accepted for their declared conceptual scopes by Hans Schenker on 2026-12-12. CF-03 was authorized. Acceptance does not adopt either candidate schema or authorize an automatic optimizer.

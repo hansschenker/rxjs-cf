@@ -11,6 +11,7 @@
   "include": [
     "src/consistency.ts",
     "src/composition.ts",
-    "src/composition.types.ts"
+    "src/composition.types.ts",
+    "src/workflow.ts"
   ]
 }
