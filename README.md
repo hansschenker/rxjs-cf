@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Status:** CF-01 and CF-02 accepted within their declared scopes; CF-03 authored, verification and review pending. **2/6 conceptual acceptance gates closed.**
+**Status:** CF-01 and CF-02 accepted within their declared scopes; CF-03 implemented; cumulative model and native verification passed in CI; conceptual review pending. **2/6 conceptual acceptance gates closed.**
 
 ## Mission
 
@@ -15,7 +15,7 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 |---|---|---|
 | CF-01 | [Causality and Consistency](docs/CF-01.md) | Accepted (scoped model and native checks passed) |
 | CF-02 | [Reactive Composition Algebra](docs/CF-02.md) | Accepted (scoped model and native checks passed) |
-| CF-03 | [Global Workflow Semantics](docs/CF-03.md) | Authored; verification and review pending |
+| CF-03 | [Global Workflow Semantics](docs/CF-03.md) | Model + native checks passed; review pending |
 | CF-04 | Feedback and Control Theory | Planned |
 | CF-05 | Semantic Equivalence | Planned |
 | CF-06 | Semantic Correctness and Verification | Planned |
@@ -48,7 +48,7 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs all three milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs all three milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests.
 
 ## Related repositories
 
