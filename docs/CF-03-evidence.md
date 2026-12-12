@@ -1,6 +1,6 @@
 # CF-03 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; conceptual review pending.
+**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; scoped conceptual acceptance recorded on 2026-12-12.
 
 ## Provenance and scope
 
@@ -49,4 +49,4 @@ No new dependency was introduced; package version is 0.3.0. The existing depende
 
 ## Review
 
-CF-02 was accepted by Hans Schenker within its declared conceptual scope on 2026-12-12. CF-03 is submitted for conceptual review with passing CI evidence. No candidate RIM metadata, strategy vocabulary, optimization engine, general graph interpreter or CSE runtime changes are adopted automatically.
+CF-02 was accepted by Hans Schenker within its declared conceptual scope on 2026-12-12. Hans Schenker authorized CF-04 on 2026-12-12; this is recorded as scoped CF-03 acceptance under the sequential review practice. No candidate RIM metadata, strategy vocabulary, optimization engine, general graph interpreter or CSE runtime changes are adopted automatically.

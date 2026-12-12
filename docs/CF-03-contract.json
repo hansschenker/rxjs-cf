@@ -59,5 +59,12 @@
     "alternative share reset or replay profiles",
     "automatic proof of physical cancellation",
     "full native differential equivalence"
-  ]
+  ],
+  "review": {
+    "conceptualGate": "accepted-scoped",
+    "date": "2026-12-12",
+    "reviewer": "Hans Schenker",
+    "basis": "authorization to proceed to CF-04",
+    "architectureAdoption": "candidate-not-adopted"
+  }
 }

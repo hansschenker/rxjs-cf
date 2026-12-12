@@ -7,6 +7,8 @@
     "src/rxjs-examples.ts",
     "src/composition.ts",
     "src/workflow.ts",
-    "src/workflow.native.ts"
+    "src/workflow.native.ts",
+    "src/feedback.ts",
+    "src/feedback.native.ts"
   ]
 }

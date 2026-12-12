@@ -1,0 +1,113 @@
+{
+  "id": "CF-04",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "candidate-not-adopted",
+  "provenance": {
+    "firstPrinciples": {
+      "repository": "hansschenker/rxjs-from-first-principles",
+      "commit": "44d094d3b2b13bd2b752a8b3e2a7f813d6e092bc",
+      "path": "docs/guide/08-control.md",
+      "blob": "8ab391fb1535eece1b33074e373b8863f846e745"
+    },
+    "formalWay": {
+      "repository": "hansschenker/rxjs-formal-way",
+      "commit": "9034dadb805bf0a6e45801e05f2d83cf7290eca3",
+      "path": "docs/COMPOSITION-AND-OWNERSHIP.md"
+    },
+    "controlTheory": "https://www.cds.caltech.edu/~murray/FBS/Introduction.html"
+  },
+  "taxonomy": [
+    {
+      "kind": "state-recurrence",
+      "feedback": "next state becomes previous state",
+      "examples": [
+        "scan",
+        "MVU"
+      ],
+      "boundary": "next input event"
+    },
+    {
+      "kind": "value-expansion",
+      "feedback": "admitted output feeds projection/admission again",
+      "examples": [
+        "expand"
+      ],
+      "boundary": "inner admission and emission"
+    },
+    {
+      "kind": "subscription-feedback",
+      "feedback": "terminal event can request another subscription",
+      "examples": [
+        "retry",
+        "repeat"
+      ],
+      "boundary": "termination and reconnect policy"
+    },
+    {
+      "kind": "closed-loop-regulation",
+      "feedback": "measured plant outcome informs next control command",
+      "examples": [
+        "sampled thermostat",
+        "game control"
+      ],
+      "boundary": "sense -> decide -> actuate -> evolve -> sense"
+    }
+  ],
+  "regulation": {
+    "profile": "integer sampled thermostat simulation",
+    "reference": 20,
+    "thresholds": {
+      "lower": 19,
+      "upper": 21
+    },
+    "invariantBand": {
+      "min": 17,
+      "max": 23
+    },
+    "heatingIncrement": 2,
+    "coolingIncrement": -2,
+    "disturbance": [
+      -1,
+      0,
+      1
+    ],
+    "measurement": "exact simulated temperature at interval start",
+    "sampling": "one sample interval per source next; no implicit clock",
+    "controller": "on if <=19, off if >=21, otherwise remember prior command",
+    "lag": "0 for guarantee; 1 as counterexample",
+    "progress": "if outside invariant band, distance decreases by at least one per delivered sample until entry",
+    "guarantee": "forward invariant band for zero lag under stated plant and disturbance assumptions; no equilibrium convergence claim",
+    "ownership": "fresh state per subscription unless explicitly shared",
+    "effects": "simulation only; command distinct from applied action and next measurement"
+  },
+  "subscription": {
+    "profile": "finite numeric counts; retry resetOnSuccess false; no delay in model",
+    "retry": "count additional subscriptions after error",
+    "repeat": "count total subscriptions after completion; zero means no source connection",
+    "identity": "monotonic occurrence token within one connection",
+    "close": "cancel active observation without terminal event",
+    "scope": "non-reentrant logical resource actions; physical teardown micro-order not claimed"
+  },
+  "obligations": [
+    "CF04-V01",
+    "CF04-V02",
+    "CF04-V03",
+    "CF04-V04",
+    "CF04-V05",
+    "CF04-V06",
+    "CF04-V07",
+    "CF04-V08",
+    "CF04-V09",
+    "CF04-V10"
+  ],
+  "excluded": [
+    "arbitrary feedback graph interpreter",
+    "general stability theorem",
+    "real thermostat or actuator control",
+    "unbounded recursion guarantees",
+    "general reentrant dispatch",
+    "delayed retry and resetOnSuccess in model",
+    "automatic CSE schema adoption"
+  ]
+}

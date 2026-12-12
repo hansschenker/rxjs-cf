@@ -12,6 +12,7 @@
     "src/consistency.ts",
     "src/composition.ts",
     "src/composition.types.ts",
-    "src/workflow.ts"
+    "src/workflow.ts",
+    "src/feedback.ts"
   ]
 }
