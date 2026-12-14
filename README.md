@@ -22,6 +22,10 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 
 Each milestone requires terminology, scope, assumptions, semantic contract, examples and counterexamples, verification obligations, CSE implications, provenance, limitations and explicit review. CF complements OP and RIL/CSE, not replacing M01–M09 or existing authoritative models.
 
+## Proposed extensions beyond the original six-foundation scope
+
+- **CF-08 — [Reactive Responsibility Model (RRM)](docs/CF-08.md)** — proposed conceptual foundation; guiding principle preserved: *Decompose by responsibility. Connect by relationship. Construct by composition.* The seven areas of reactive responsibility support intention-driven operator discovery. This proposal does not change the original six-milestone verification and acceptance status.
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
