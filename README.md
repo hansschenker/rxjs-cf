@@ -26,6 +26,8 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-08 — [Reactive Responsibility Model (RRM)](docs/CF-08.md)** — proposed conceptual foundation; guiding principle preserved: *Decompose by responsibility. Connect by relationship. Construct by composition.* The seven areas of reactive responsibility support intention-driven operator discovery. This proposal does not change the original six-milestone verification and acceptance status.
 
+- **CF-09 — [Reactive Parametricity Model (RPM)](docs/CF-09.md)** — proposed conceptual foundation for opaque payloads, delegated domain logic and guarded behavioral laws. Independent verification pending; original closure scope unchanged. See [RxJS Parametricity](https://github.com/hansschenker/rxjs-parametericity).
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
