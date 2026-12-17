@@ -30,6 +30,8 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-10 — [Reactive Operation Model (ROM)](docs/CF-10.md)** — proposed conceptual foundation for reactive arity, stream nesting and type signatures. A click-and-pointer trace shows how trigger and memory policies distinguish structurally compatible operations. Independent verification pending. See [The Algebra of Reactive Operations](https://github.com/hansschenker/rxjs-algebra-of-operations).
 
+- **CF-11 — [The Five Levels of Reactive Computation](docs/CF-11.md)** — proposed conceptual foundation connecting structure, strategy, policy, parameterization and behavior. One search example compares four policies through expected values, subscription lifetimes and completion times. Independent review and native verification pending.
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
