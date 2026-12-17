@@ -28,6 +28,8 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-09 — [Reactive Parametricity Model (RPM)](docs/CF-09.md)** — proposed conceptual foundation for opaque payloads, delegated domain logic and guarded behavioral laws. Independent verification pending; original closure scope unchanged. See [RxJS Parametricity](https://github.com/hansschenker/rxjs-parametericity).
 
+- **CF-10 — [Reactive Operation Model (ROM)](docs/CF-10.md)** — proposed conceptual foundation for reactive arity, stream nesting and type signatures. A click-and-pointer trace shows how trigger and memory policies distinguish structurally compatible operations. Independent verification pending. See [The Algebra of Reactive Operations](https://github.com/hansschenker/rxjs-algebra-of-operations).
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
