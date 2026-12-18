@@ -32,6 +32,12 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-11 — [The Five Levels of Reactive Computation](docs/CF-11.md)** — proposed conceptual foundation connecting structure, strategy, policy, parameterization and behavior. One search example compares four policies through expected values, subscription lifetimes and completion times. Independent review and native verification pending.
 
+- **CF-12 — [The Discrete Mathematical Foundations of Reactive Computation](docs/CF-12.md)** — Two apple counters agree on every total but send different messages. Follow the readings through a graph, a recurrence and a set of temporal requirements. Proposed, independent review pending.
+
+- **CF-13 — [The Fundamental Dimensions of Computation](docs/CF-13.md)** — Ten questions about how a computation runs. Compare Erik Meijer’s matrix with the RxJS guide, then predict which apple arrives first and when a fourth trip can start. Proposed, independent review pending.
+
+Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
