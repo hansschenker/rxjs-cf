@@ -36,7 +36,11 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-13 — [The Fundamental Dimensions of Computation](docs/CF-13.md)** — Ten questions about how a computation runs. Compare Erik Meijer’s matrix with the RxJS guide, then predict which apple arrives first and when a fourth trip can start. Proposed, independent review pending.
 
+- **CF-14 — [First-Class Functions and First-Class Event Sources — Where Functional Programming meets Reactive Programming](docs/CF-14.md)** — Give a packing station a function that selects apples and a source that tells it when to stop. Why does one way of combining a button and a timer prevent the sensor from starting? Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
+
+Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
 
 ## CF-01 artifacts
 
