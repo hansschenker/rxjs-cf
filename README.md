@@ -5,6 +5,12 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Status:** CF-01–CF-05 accepted within their declared scopes; CF-06 implemented and verified in CI; all six milestones implemented and verified; final conceptual review pending. **5/6 conceptual acceptance gates closed.**
 
+## CF-01 to CF-14 at a glance
+
+[The most important insights into the inner workings of RxJS](docs/CF-01-14-INSIGHTS.md) brings together the fourteen foundations and ten insights across the series. Follow the apple conveyor and live search examples to see how timing, ownership and sharing shape an execution.
+
+Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
