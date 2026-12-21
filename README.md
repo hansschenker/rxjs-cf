@@ -5,15 +5,17 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
-## CF-01 to CF-15 at a glance
+## CF-01 to CF-16 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-15-INSIGHTS.md) summarizes **15 foundations** and draws **11 insights** across the series. The [eleventh insight](docs/CF-01-15-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
+[The most important insights into the inner workings of RxJS](docs/CF-01-16-INSIGHTS.md) summarizes **16 foundations** and draws **12 insights** across the series. The [twelfth insight](docs/CF-01-16-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-16-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
 
 [CF-15](docs/CF-15.md) follows one Apple Conveyor across several subscriptions. Compare one washing place with two, then try the [code review exercise](docs/CF-15.md#code-review-exercise). Why can a workflow report success when its second request should have stopped it?
 
 [Policies as Explicit Decisions](docs/CF-15.md#5-policies-as-explicit-decisions) follows a Live Search query while it waits for silence and while its request runs. How can the very signal that stops input start a search?
+
+[CF-16 · RxJS Observable as a Communication Protocol](docs/CF-16.md) asks who initiates the next exchange and who can end it. If a request takes 200 ms and another arrives after 50 ms, [how long do they overlap](docs/CF-16.md#does-concurrency-imply-time)?
 
 ## Mission
 
@@ -58,6 +60,8 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 
 - **CF-15 — [The Five Dimensions of Reactive Computation](docs/CF-15.md)** — Follow Description, Composition, Activation, Execution and Termination through the Apple Conveyor. Two displays see the same apple at the same instant. Why does one show 2 and finish while the other shows 1 and keeps counting? Proposed, independent review pending.
 
+- **CF-16 — [RxJS Observable as a Communication Protocol](docs/CF-16.md)** — Compare interactive and reactive computation, examine Erik Meijer’s statement about time and concurrency, and test why closing a search can release or discard a pending query. Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
@@ -68,6 +72,13 @@ Run the [Live Search demonstration](examples/CF-15-Live-Search.mjs) with `node e
 
 ```bash
 node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
+```
+
+The [13 CF-16 checks](examples/CF-16.test.mjs) cover pull and push, teardown, sharing and Live Search. The [latency demonstration](examples/CF-16-Latency.mjs) shows admission, response and overlap for four policies on one virtual timeline. After `npm ci`, run both from the repository root.
+
+```bash
+node --test examples/CF-16.test.mjs
+node examples/CF-16-Latency.mjs
 ```
 
 ## CF-01 artifacts
