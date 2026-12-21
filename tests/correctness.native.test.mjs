@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {NEVER,concatMap,debounceTime,distinctUntilChanged,map,retry,share,switchMap,timer} from 'rxjs';
+import {NEVER,concatMap,debounceTime,distinctUntilChanged,map,retry,share,shareReplay,switchMap,timer} from 'rxjs';
 import {TestScheduler} from 'rxjs/testing';
 import {sharedSearch} from '../dist-native/workflow.native.js';
 import {latestCoherentQuote} from '../dist-native/rxjs-examples.js';
@@ -59,10 +59,13 @@ const runCase=(id,variant='baseline')=>{
       const source=track('source',cold('-a-------b----|'));
       const a=track('inner-a',cold('--x----|')),b=track('inner-b',cold('--y|'));
       const project=q=>{effect('project',q);return q==='a'?a:b;};
-      const flow=variant==='unshared'
-        ?source.pipe(debounceTime(2,scheduler),switchMap(project),distinctUntilChanged())
+      const unshared=source.pipe(debounceTime(2,scheduler),switchMap(project),distinctUntilChanged());
+      const flow=variant==='unshared'?unshared
+        :variant==='replay'?unshared.pipe(shareReplay({bufferSize:1,refCount:true}))
         :sharedSearch(source,project,2,scheduler);
       observe(flow,'A',0,8);observe(flow,'B',2,12);
+      // C joins after x. H01 permits only the two original deliveries at frame 5.
+      observe(flow,'C',6,7);
     }else if(id==='coherent-quote'){
       const r1='cart/g1/r1',r2='cart/g1/r2';
       const source=track('source',hot('-a---b---|',{a:{revision:1,value:0},b:{revision:2,value:0}}));
@@ -121,8 +124,17 @@ test('CF06-V06: forgetting explicit sharing is rejected by connection and effect
   assert.equal(r.kind,'rejected');assert.equal(finding(r,'H06').status,'failed');
   assert.equal(finding(r,'H09').status,'failed');assert.equal(finding(r,'H12').status,'failed');
   const actual=runCase('shared-cancellation','unshared').connections.filter(c=>c.role==='source');
-  assert.equal(actual.length,2);
-  assert.deepEqual(actual.map(c=>[c.openedAt,c.closedAt]),[[0,8],[2,12]]);
+  assert.deepEqual(actual.map(c=>[c.openedAt,c.closedAt]),[[0,8],[2,12],[6,7]]);
+});
+test('CF06-V02/V06: late replay violates H01 even when every connection interval matches',()=>{
+  const baseline=runCase('shared-cancellation');
+  const replay=runCase('shared-cancellation','replay');
+  assert.deepEqual(nexts(baseline),[[5,'A','x'],[5,'B','x']]);
+  assert.deepEqual(nexts(replay),[[5,'A','x'],[5,'B','x'],[6,'C','x']]);
+  assert.deepEqual(replay.connections,baseline.connections);
+  const report=run({'shared-cancellation':'replay'});
+  assert.equal(report.kind,'rejected');
+  assert.deepEqual(report.cases.flatMap(c=>c.results).filter(r=>r.status!=='passed').map(r=>r.id),['H01']);
 });
 test('CF06-V05: wrong cached causal role rejected even with identical scalar values and times',()=>{
   const r=run({'coherent-quote':'stale-cache'});

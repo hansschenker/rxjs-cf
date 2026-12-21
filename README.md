@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Status:** CF-01–CF-05 accepted within their declared scopes; CF-06 implemented and verified in CI; all six milestones implemented and verified; final conceptual review pending. **5/6 conceptual acceptance gates closed.**
+**Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closes CF-01 through CF-06 on 21 December 2026.
 
 ## CF-01 to CF-15 at a glance
 
@@ -28,7 +28,7 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 | CF-03 | [Global Workflow Semantics](docs/CF-03.md) | Accepted (scoped model and native checks passed) |
 | CF-04 | [Feedback and Control Theory](docs/CF-04.md) | Accepted (scoped model and native checks passed) |
 | CF-05 | [Semantic Equivalence](docs/CF-05.md) | Accepted (scoped model and native checks passed) |
-| CF-06 | [Semantic Correctness and Verification](docs/CF-06.md) | Model + native checks passed; final conceptual review pending |
+| CF-06 | [Semantic Correctness and Verification](docs/CF-06.md) | [Accepted within scope](docs/CF-06-evidence.md#final-review-and-acceptance) after a late-viewer check |
 
 Each milestone requires terminology, scope, assumptions, semantic contract, examples and counterexamples, verification obligations, CSE implications, provenance, limitations and explicit review. CF complements OP and RIL/CSE, not replacing M01–M09 or existing authoritative models.
 
@@ -113,7 +113,7 @@ node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
 
 ## Series synthesis and closure
 
-[Conceptual Foundations synthesis](docs/CF-SYNTHESIS.md) — all six responsibilities, agreed scope, closure criteria, handoff to CSE and limitations. Final conceptual acceptance remains distinct from implementation/verification and from CSE integration.
+[Conceptual Foundations synthesis](docs/CF-SYNTHESIS.md) — all six responsibilities, agreed scope, closure criteria, handoff to CSE and limitations. The [acceptance record](docs/CF-SYNTHESIS.md#acceptance-record) covers the six conceptual contracts. CSE integration is a separate decision.
 
 ## Verification
 

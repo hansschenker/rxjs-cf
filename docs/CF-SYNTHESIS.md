@@ -1,7 +1,7 @@
 # Conceptual Foundations — synthesis and closure scope
 
 **CF-01 through CF-06 · RxJS 7.8.2 · 12 December 2026**  
-**Status:** all six conceptual milestones implemented and verified within their declared scopes; final conceptual review pending. CF-01–CF-05 accepted within their declared scopes.
+**Accepted on 21 December 2026.** All six original foundations meet the declared conceptual criteria. See the [acceptance record](#acceptance-record).
 
 ## The final conceptual architecture
 
@@ -58,11 +58,11 @@ The six foundations together establish a conceptual basis for the CSE's first su
 
 These are architectural handoff obligations, not adopted schema changes or claims that the corresponding implementation packages already exist. [ADR-011](https://github.com/hansschenker/rxjs-cse-plan#adr-011--completion-of-the-conceptual-foundations) remains the plan decision. The [illustrative CF-06 traceability manifest](../examples/CF-06-traceability.json) is a bounded witness, not a new canonical AST or compiler.
 
-The next technical focus after conceptual review should return to the existing OP and RIL/CSE workstreams: continue reviewed operator knowledge and RIL realization/verification; establish the bounded end-to-end vertical slice and integrate supported contracts into the existing milestone architecture. No new repository or milestone numbering system is required.
+The handoff preserves the existing milestone numbering. Each implementation must justify which assumptions it can satisfy and which observations it can capture.
 
 ## Explicit non-goals and remaining risks
 
-- Complete operator catalogue coverage in RAG/RKU remains a separate workstream.
+- The [pipeable catalogue](https://github.com/hansschenker/rxjs-rag/blob/main/docs/OP-22.md) tracks name coverage and scoped verification separately.
 - A universal semantics for arbitrary dynamic/reentrant graphs, effects, distributed causality or real-time scheduling is not delivered.
 - General stability, unbounded temporal correctness, contextual equivalence and universal program verification are not claimed.
 - Candidate schemas, guards and reference implementations require separate review and integration.
@@ -71,8 +71,8 @@ The next technical focus after conceptual review should return to the existing O
 
 ## Acceptance record
 
-CF-01–CF-05: scoped conceptual acceptance recorded in the individual artifacts.  
-CF-06: submitted for final conceptual review with passing CI evidence (152 cumulative tests, 36 independent fixture obligations).  
-The final scope declaration should be confirmed by the project owner; implementation evidence alone does not authorize deployment or wider schema adoption.
+CF-01 through CF-05 retain their individual acceptance records. The [CF-06 final review](CF-06-evidence.md#final-review-and-acceptance) accepted the sixth contract on 21 December 2026. A late viewer exposed a previously untested part of the sharing rule. The new check rejects replay while preserving all 36 expected obligations.
+
+**Decision.** Close the six conceptual gates defined by ADR-011 for the declared CSE scope. The model identifies what counts as evidence, when a counterexample rejects a candidate and when the answer must stay inconclusive. The decision covers neither a production implementation nor deployment. Later chapters extend this baseline independently.
 
 Project direction: Hans Schenker. Architecture, synthesis, reference implementations and verification developed collaboratively with ChatGPT (GPT-6.2, OpenAI). Central index: [RxJS Knowledge Web](https://github.com/hansschenker/rxjs-knowledge-web).

@@ -1,12 +1,13 @@
 # CF-06 — Verification evidence
 
-**Date:** 2026-12-12 · **Status:** scoped model and native CI passed; final conceptual review pending.
+**Original verification · 12 December 2026**  
+**Accepted within scope · 21 December 2026** · [Final review](#final-review-and-acceptance)
 
 ## Scope and provenance
 
 CF-06 reuses CF-05 projectTrace/compareTraces and the earlier reference realizations. The reviewed finite contract is independent of the native candidates. The pure verifier consumes one capture per required deterministic case and declares passed checks, witnessed rejection or inconclusive evidence. It does not certify arbitrary code, evidence authenticity or complete behavior enumeration.
 
-## Authored verification
+## Original verification scope
 
 - Strict TypeScript, locked dependencies (RxJS 7.8.2, TypeScript 5.8.3).
 - 13 new model test groups: manifest coverage, allowed trace membership, safety vs progress, unique trigger and deadline, short capture, causal role checks, connections/effects/terminal, assumptions/identity, invalid contracts, 27 three-case gate combinations, 450 bounded response oracle comparisons, witness IDs and traceability crosswalk.
@@ -43,7 +44,7 @@ The corrected CI job logs confirm locked installation, RxJS 7.8.2, TypeScript 5.
 
 The gate and bounded response counts and native baseline counts are printed in CI logs. The tests exercise allowed-trace membership, safety versus progress, causal provenance, cancellation, resource intervals, query-specific projection counts, terminal behavior, invalid or missing evidence and traceability. In particular the unshared mutant makes the same total number of project calls as the shared baseline in this schedule, but twice for query A rather than once for each query. Query-specific counts distinguish this defect. The stale-cache mutant emits identical scalar values at identical times, but violates the required role revision relation.
 
-The baseline fixture is not an automatically generated business application; all expected behavior and input schedules are authored independently. The finite response checks are not a proof of unbounded eventuality. No claim of exhaustive mutation coverage or correctness of arbitrary implementations is made. The conceptual contract and synthesis await final acceptance. This evidence update is documentation-only, with no change to the tested executable code or dependency lock.
+The baseline fixture is not an automatically generated business application; all expected behavior and input schedules are authored independently. The finite response checks are not a proof of unbounded eventuality. No claim of exhaustive mutation coverage or correctness of arbitrary implementations is made. The table above records the original run. The review below adds one test while keeping the original 36 obligations.
 
 ## Reproduce
 
@@ -54,6 +55,31 @@ npm test
 
 Package version 0.6.0, same dependency lock records. No new dependency.
 
-## Review and closure
+## Final review and acceptance
 
-Hans Schenker approved CF-05 and authorized the final CF-06 milestone on 2026-12-12. Scoped CF-05 acceptance is recorded. CF-06 is submitted for final conceptual review with passing CI evidence. Completion of the six-milestone implementation series is distinct from final acceptance of the declared conceptual closure scope, integration into CSE, and verification of arbitrary workflows.
+**21 December 2026 · Decision — accept CF-06 within its declared scope.** This closes [the six original foundations](CF-SYNTHESIS.md#acceptance-record). The review used the [pre-review revision](https://github.com/hansschenker/rxjs-cf/tree/27627f5dafe683aa89207969c778c9d95dc514ed), the [ADR-011 criteria](https://github.com/hansschenker/rxjs-cse-plan#adr-011--completion-of-the-conceptual-foundations) and the tests linked below.
+
+### What a passing test missed
+
+The requirement `R-sharing` says that a late viewer receives no replay. A and B joined at frames 0 and 2. Both were present when x arrived at 5. That schedule accepted both live sharing and replay of the latest value. All 36 checks could pass for the wrong policy.
+
+We added C to the [native fixture](../tests/correctness.native.test.mjs) from frame 6 to 7. We kept the [independent expected trace H01](../examples/CF-06-suite.json) unchanged. A and B are the only intended recipients of x. C leaves before A and B, so it cannot cause the shared connection to close.
+
+| Candidate | Who receives x | Source intervals | Verdict |
+|---|---|---|---|
+| Live sharing | A and B at 5 | 0–12 | All 36 obligations pass |
+| Replay one value with reference counting | A and B at 5, C at 6 | 0–12 | H01 alone fails |
+| Independent executions | A at 5, B at 7 | 0–8, 2–12, 6–7 | Delivery, lifetime and projection counts differ |
+
+**A requirement needs a scenario in which breaking it changes something we observe.** Here the difference appears at a new viewer, even though the shared source and inner lifetimes are identical.
+
+### Why the scoped claim holds
+
+| Review question | Evidence and finding |
+|---|---|
+| Can the requirement be traced to an observation? | The [crosswalk](../examples/CF-06-traceability.json) connects ten rules to decisions, stages and 36 obligations across five cases. The specification and candidate code are separate. |
+| Can a plausible implementation be rejected? | Seven deliberate faults are rejected. The new replay case complements the stale revision, queue, missing sharing, extra retry, missing response and late response cases. |
+| Can missing evidence produce a false pass? | The [model checks](../tests/correctness.model.test.mjs) cover missing assumptions, insufficient capture, 27 combinations of case outcomes and 450 finite response cases. Unusable evidence stays inconclusive. An admissible failure takes precedence over missing cases. |
+| Where does the claim end? | One deterministic capture per declared case, named connections and finite deadlines. Unbounded progress, evidence authenticity, external effects and general compiler correctness remain outside the claim. |
+
+A clean locked install with Node 24.24.0, TypeScript 5.8.3 and RxJS 7.8.2 reproduced **152/152** original tests. After the change the CF-01 through CF-06 suites passed **62 model + 91 native = 153 tests**, including 13 model and 10 native CF-06 tests. The [contract file](CF-06-contract.json) retains candidate status for schema adoption. No production integration is implied.
