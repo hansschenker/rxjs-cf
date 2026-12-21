@@ -11,6 +11,8 @@
     "src/feedback.ts",
     "src/feedback.native.ts",
     "src/equivalence.ts",
-    "src/correctness.ts"
+    "src/correctness.ts",
+    "src/lifetime.ts",
+    "src/lifetime.native.ts"
   ]
 }

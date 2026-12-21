@@ -16,7 +16,7 @@ A workflow can complete before it connects to its data source. Another can start
 | [CF-04](CF-04.md) | Feedback and Control Theory | The consequences of earlier computations can determine future reactions. |
 | [CF-05](CF-05.md) | Semantic Equivalence | Identical output values can conceal different computations. |
 | [CF-06](CF-06.md) | Semantic Correctness and Verification | Correctness depends on fulfilling an independently specified intention under declared assumptions. |
-| CF-07 | Reactive Lifetime Model | Activation, ownership and dependency are distinct responsibilities. |
+| [CF-07](CF-07.md) | Reactive Lifetime Model | Activation, ownership and dependency are distinct responsibilities. |
 | [CF-08](CF-08.md) | Reactive Responsibility Model | Reactive computation can be decomposed into seven areas of responsibility. |
 | [CF-09](CF-09.md) | Reactive Parametricity Model | Reactive mechanisms can operate independently of the meaning of the values they transport. |
 | [CF-10](CF-10.md) | Reactive Operation Model | The structure of an operation constrains its possibilities while leaving behavioral choices open. |
@@ -26,7 +26,7 @@ A workflow can complete before it connects to its data source. Another can start
 | [CF-14](CF-14.md) | First-Class Functions and First-Class Event Sources | Pipeable operators connect Functional Programming with Reactive Programming. |
 | [CF-15](CF-15.md) | The Five Dimensions of Reactive Computation | Description, Composition, Activation, Execution and Termination are complementary perspectives. At one instant a value can arrive, one subscription can end and another can begin. |
 
-CF-07 draws on our Reactive Lifetime Model discussions. Its number remains reserved in this repository. The [original CF-01 to CF-06 synthesis](CF-SYNTHESIS.md) records the scope and acceptance criteria for the first six foundations.
+The [original synthesis](CF-SYNTHESIS.md#acceptance-record) records acceptance of CF-01 through CF-06. [CF-07](CF-07.md) extends that foundation by asking what happens to work that has already been accepted when the input closes.
 
 ## 2. Eleven insights across the chapters
 
@@ -140,7 +140,7 @@ This illustrates why we distinguish three questions.
 - **Ownership** — Who is responsible for releasing it?
 - **Dependency** — Which other events influence its lifetime?
 
-Completion, error and external cancellation each require their own rules. For example, if the consumer cancels the queued workflow at 35 ms, the active A subscription ends and B never starts. The cancelling consumer receives no completion notification.
+Completion, error and external cancellation each require their own rules. For example, if the consumer cancels the queued workflow at 35 ms, the active A subscription ends and B never starts. The cancelling consumer receives no completion notification. Compare this with [stopping only the input](CF-07.md) at the same instant. B still starts at 90 ms and the viewer receives completion at 110 ms.
 
 ### Insight 5 — Structure and behavior are complementary
 

@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs tests/composition.model.test.mjs tests/workflow.model.test.mjs tests/feedback.model.test.mjs tests/equivalence.model.test.mjs tests/correctness.model.test.mjs",
-    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs tests/workflow.native.test.mjs tests/feedback.native.test.mjs tests/equivalence.native.test.mjs tests/correctness.native.test.mjs",
+    "test:model": "tsc -p tsconfig.json && node --test tests/model.test.mjs tests/composition.model.test.mjs tests/workflow.model.test.mjs tests/feedback.model.test.mjs tests/equivalence.model.test.mjs tests/correctness.model.test.mjs tests/lifetime.model.test.mjs",
+    "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs tests/workflow.native.test.mjs tests/feedback.native.test.mjs tests/equivalence.native.test.mjs tests/correctness.native.test.mjs tests/lifetime.native.test.mjs",
+    "example:lifetime": "tsc -p tsconfig.rxjs.json && node examples/CF-07.mjs",
     "test": "npm run test:model && npm run test:native"
   },
   "dependencies": {

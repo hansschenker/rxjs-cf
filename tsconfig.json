@@ -15,6 +15,7 @@
     "src/workflow.ts",
     "src/feedback.ts",
     "src/equivalence.ts",
-    "src/correctness.ts"
+    "src/correctness.ts",
+    "src/lifetime.ts"
   ]
 }

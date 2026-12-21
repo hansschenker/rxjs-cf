@@ -3,7 +3,7 @@
 > From understanding reactive elements to understanding complete reactive systems.
 
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
-**Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closes CF-01 through CF-06 on 21 December 2026.
+**Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
 ## CF-01 to CF-15 at a glance
 
@@ -32,7 +32,15 @@ Consolidate the conceptual foundations required by the [RxJS Construction Engine
 
 Each milestone requires terminology, scope, assumptions, semantic contract, examples and counterexamples, verification obligations, CSE implications, provenance, limitations and explicit review. CF complements OP and RIL/CSE, not replacing M01–M09 or existing authoritative models.
 
-## Proposed extensions beyond the original six-foundation scope
+## Extensions beyond the original six foundations
+
+**[CF-07 — The Reactive Lifetime Model](docs/CF-07.md)** · Accepted within scope on 21 December 2026.
+
+A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request still start at 90 ms? Compare three lifetimes by following activation, ownership and dependency. Run `npm run example:lifetime` for the three traces.
+
+[Reference contract](docs/CF-07-contract.json) · [Lifetime machine](src/lifetime.ts) · [RxJS realization](src/lifetime.native.ts) · [Example](examples/CF-07.mjs) · [Verification and review](docs/CF-07-evidence.md)
+
+### Proposals awaiting review
 
 - **CF-08 — [Reactive Responsibility Model (RRM)](docs/CF-08.md)** — proposed conceptual foundation; guiding principle preserved: *Decompose by responsibility. Connect by relationship. Construct by composition.* The seven areas of reactive responsibility support intention-driven operator discovery. This proposal does not change the original six-milestone verification and acceptance status.
 
@@ -117,7 +125,7 @@ node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
 
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs all six milestone suites. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
 
 ## Related repositories
 

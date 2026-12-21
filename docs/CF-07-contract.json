@@ -1,0 +1,42 @@
+{
+  "id": "CF-07",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "reference-profile",
+  "scope": "One active serial queue per viewer, distinct occurrence IDs, ordered non-reentrant events, successful resource acquisition and teardown",
+  "relationships": {
+    "activation": "Which event starts or joins an execution?",
+    "ownership": "Who must release each observation or resource?",
+    "dependency": "Which events keep it alive, allow it to start or cause it to end?"
+  },
+  "boundaries": {
+    "input": "Stop admission and drain active and waiting work",
+    "workflow": "Complete the viewer, release active work and discard waiting work",
+    "cancel": "Release the viewer's owned work without notifying that viewer"
+  },
+  "invariants": [
+    "Only the head of the queue has an active inner observation.",
+    "Closing admission prevents future admission but preserves accepted work.",
+    "Only the active occurrence can release the next slot by completing.",
+    "An error delivered to the queue or a cancellation discards outstanding work.",
+    "A closed occurrence cannot start work or notify again."
+  ],
+  "demo": {
+    "unit": "virtual ms",
+    "input": [[10, "A"], [30, "B"], [40, "complete"]],
+    "duration": { "A": 80, "B": 20 },
+    "controlTime": 35,
+    "projection": ["Start", "Deliver", "Complete"],
+    "expected": {
+      "input": [[10, "Start A"], [90, "Deliver A"], [90, "Start B"], [110, "Deliver B"], [110, "Complete"]],
+      "workflow": [[10, "Start A"], [35, "Complete"]],
+      "cancel": [[10, "Start A"]]
+    }
+  },
+  "excluded": [
+    "Unspecified simultaneous-event ordering",
+    "Reentrancy and teardown failures",
+    "Physical cancellation of external work",
+    "A general model of shared, replayed or concurrent execution"
+  ]
+}
