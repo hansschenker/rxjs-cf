@@ -13,6 +13,8 @@ Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) co
 
 [CF-15](docs/CF-15.md) follows one Apple Conveyor across several subscriptions. Compare one washing place with two, then try the [code review exercise](docs/CF-15.md#code-review-exercise). Why can a workflow report success when its second request should have stopped it?
 
+[Policies as Explicit Decisions](docs/CF-15.md#5-policies-as-explicit-decisions) follows a Live Search query while it waits for silence and while its request runs. How can the very signal that stops input start a search?
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -53,6 +55,12 @@ Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node -
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
 
 After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run the [14 verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check sharing, capacity, cancellation and the three request workflows in virtual time.
+
+Run the [Live Search demonstration](examples/CF-15-Live-Search.mjs) with `node examples/CF-15-Live-Search.mjs`. The [18 Live Search tests](examples/CF-15-Live-Search.test.mjs) check which requests start, which finish and what the view receives. Run all 32 CF-15 tests together with the following command.
+
+```bash
+node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
+```
 
 ## CF-01 artifacts
 
