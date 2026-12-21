@@ -7,7 +7,7 @@
 
 ## CF-01 to CF-15 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-14-INSIGHTS.md) brings together the first fourteen foundations and ten insights across the series. Follow the apple conveyor and live search examples to see how timing, ownership and sharing shape an execution.
+[The most important insights into the inner workings of RxJS](docs/CF-01-15-INSIGHTS.md) summarizes **15 foundations** and draws **11 insights** across the series. The [eleventh insight](docs/CF-01-15-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
 

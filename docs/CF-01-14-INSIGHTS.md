@@ -1,6 +1,6 @@
 # CF-01 to CF-14 — The most important insights into the inner workings of RxJS
 
-*Conceptual Foundations · RxJS 7.8.2 · 20 December 2026*
+*Earlier edition · RxJS 7.8.2 · 20 December 2026* · [Read the expanded CF-01 to CF-15 synthesis](CF-01-15-INSIGHTS.md)
 
 We started by investigating how values flow through an Observable. We gradually discovered an entire computational model involving composition, state, time, causality, coordination, ownership and lifetime.
 
