@@ -44,9 +44,13 @@ Each milestone requires terminology, scope, assumptions, semantic contract, exam
 
 - **CF-14 — [First-Class Functions and First-Class Event Sources — Where Functional Programming meets Reactive Programming](docs/CF-14.md)** — Give a packing station a function that selects apples and a source that tells it when to stop. Why does one way of combining a button and a timer prevent the sensor from starting? Proposed, independent review pending.
 
+- **CF-15 — [The Five Dimensions of Reactive Computation](docs/CF-15.md)** — Follow Description, Composition, Activation, Execution and Termination through the Apple Conveyor. Two displays see the same apple at the same instant. Why does one show 2 and finish while the other shows 1 and keeps counting? Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
+
+After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run its [nine verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check the shared station, private counters and cancellation in virtual time.
 
 ## CF-01 artifacts
 
