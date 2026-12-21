@@ -5,11 +5,13 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Status:** CF-01–CF-05 accepted within their declared scopes; CF-06 implemented and verified in CI; all six milestones implemented and verified; final conceptual review pending. **5/6 conceptual acceptance gates closed.**
 
-## CF-01 to CF-14 at a glance
+## CF-01 to CF-15 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-14-INSIGHTS.md) brings together the fourteen foundations and ten insights across the series. Follow the apple conveyor and live search examples to see how timing, ownership and sharing shape an execution.
+[The most important insights into the inner workings of RxJS](docs/CF-01-14-INSIGHTS.md) brings together the first fourteen foundations and ten insights across the series. Follow the apple conveyor and live search examples to see how timing, ownership and sharing shape an execution.
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
+
+[CF-15](docs/CF-15.md) follows one Apple Conveyor across several subscriptions. Compare one washing place with two, then try the [code review exercise](docs/CF-15.md#code-review-exercise). Why can a workflow report success when its second request should have stopped it?
 
 ## Mission
 
@@ -50,7 +52,7 @@ Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node -
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
 
-After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run its [nine verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check the shared station, private counters and cancellation in virtual time.
+After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run the [14 verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check sharing, capacity, cancellation and the three request workflows in virtual time.
 
 ## CF-01 artifacts
 

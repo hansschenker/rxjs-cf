@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  NEVER, TimeoutError, concatAll, defer, finalize, map, of, repeat, retry, share,
-  startWith, take, tap, throwError, timeout
+  NEVER, TimeoutError, catchError, concatAll, concatMap, defer, finalize, map,
+  mergeMap, of, repeat, retry, share, startWith, switchMap, take, tap,
+  throwError, timeout
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
 import { apples$, countApples, createDisplay, createStation, wash } from './CF-15.mjs'
@@ -79,6 +80,46 @@ test('CF-15 • loading completes synchronously, but only three washes start in 
   assert.deepEqual(loader, [[0, 'A'], [0, 'B'], [0, 'C'], [0, 'D'], [0, 'complete']])
   assert.deepEqual(calls, [[0, 'A'], [1000, 'B'], [2000, 'C']])
   assert.deepEqual(washes, [['A', 0, 1000], ['B', 1000, 2000], ['C', 2000, 3000]])
+})
+
+test('CF-15 • one virtual instant includes delivery, completion and another activation', () => {
+  const events = virtualTime(clock => {
+    const log = []
+    const record = event => log.push([clock.now(), event])
+    const station$ = createStation(apples$, apple => wash(apple).pipe(
+      tap({ subscribe: () => record(`Start wash ${apple}`) })
+    ))
+    const display$ = createDisplay(station$)
+    const connect = name => display$.subscribe({
+      next: count => record(`${name} shows ${count}`),
+      complete: () => record(`${name} completes`)
+    })
+    connect('A')
+    clock.schedule(() => connect('B'), 1500)
+    return log
+  })
+  assert.deepEqual(events.filter(([time]) => time === 2000), [
+    [2000, 'A shows 2'], [2000, 'A completes'], [2000, 'B shows 1'], [2000, 'Start wash C']
+  ])
+})
+
+test('CF-15 • capacity limits active washes while the loader still supplies all four IDs', () => {
+  // Observe the station on its own so the displays cannot stop it early.
+  const starts = flatten => virtualTime(clock => {
+    const loaded = [], activations = []
+    const trackWash = apple => defer(() => {
+      activations.push([apple, clock.now()])
+      return wash(apple)
+    })
+    apples$.pipe(tap(apple => loaded.push(apple)), flatten(trackWash)).subscribe()
+    assert.deepEqual(loaded, ['A', 'B', 'C', 'D'])
+    return activations
+  })
+  assert.deepEqual(starts(concatMap), [['A', 0], ['B', 1000], ['C', 2000], ['D', 3000]])
+  assert.deepEqual(starts(washApple => mergeMap(washApple, 2)), [
+    ['A', 0], ['B', 0], ['C', 1000], ['D', 1000]
+  ])
+  assert.deepEqual(starts(mergeMap), [['A', 0], ['B', 0], ['C', 0], ['D', 0]])
 })
 
 test('CF-15 • map creates four wash descriptions but concatAll activates only three', () => {
@@ -178,5 +219,60 @@ test('CF-15 • repeat and retry reactivate upstream under one downstream subscr
   const load = n => n === 1 ? throwError(() => new Error('offline')) : of('A')
   assert.deepEqual(run(load, retry(1)), {
     activations: 2, events: ['A', 'complete']
+  })
+})
+
+// Code review exercise. Each request takes 100 ms from its own subscription.
+// The business rule requires result 1, a report of failure 2 and no starts for 3 or 4.
+const reviewRequests = build => virtualTime((clock, { cold }) => {
+  const started = [], cancelled = [], received = []
+  const request = id => {
+    const response$ = id === 2
+      ? cold('100ms #', {}, new Error('Failed 2'))
+      : cold('100ms (r|)', { r: `OK ${id}` })
+    return response$.pipe(tap({
+      subscribe: () => started.push([clock.now(), id]),
+      unsubscribe: () => cancelled.push([clock.now(), id])
+    }))
+  }
+  const reportFailure = error => of(error.message)
+  build(of(1, 2, 3, 4), request, reportFailure).subscribe({
+    next: value => received.push([clock.now(), value]),
+    complete: () => received.push([clock.now(), 'complete'])
+  })
+  return { started, cancelled, received }
+})
+
+test('CF-15 • only latest cancels request 2 before its failure can be observed', () => {
+  const actual = reviewRequests((ids$, request, reportFailure) => ids$.pipe(
+    switchMap(id => request(id).pipe(catchError(reportFailure)))
+  ))
+  assert.deepEqual(actual, {
+    started: [[0, 1], [0, 2], [0, 3], [0, 4]],
+    cancelled: [[0, 1], [0, 2], [0, 3]],
+    received: [[100, 'OK 4'], [100, 'complete']]
+  })
+})
+
+test('CF-15 • recovering inside the queue still starts requests 3 and 4', () => {
+  const actual = reviewRequests((ids$, request, reportFailure) => ids$.pipe(
+    concatMap(id => request(id).pipe(catchError(reportFailure)))
+  ))
+  assert.deepEqual(actual, {
+    started: [[0, 1], [100, 2], [200, 3], [300, 4]],
+    cancelled: [],
+    received: [[100, 'OK 1'], [200, 'Failed 2'], [300, 'OK 3'], [400, 'OK 4'], [400, 'complete']]
+  })
+})
+
+test('CF-15 • process in order and stop after reporting the first failure', () => {
+  const actual = reviewRequests((ids$, request, reportFailure) => ids$.pipe(
+    concatMap(request),
+    catchError(reportFailure)
+  ))
+  assert.deepEqual(actual, {
+    started: [[0, 1], [100, 2]],
+    cancelled: [],
+    received: [[100, 'OK 1'], [200, 'Failed 2'], [200, 'complete']]
   })
 })
