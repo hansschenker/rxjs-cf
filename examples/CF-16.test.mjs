@@ -12,10 +12,13 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import {
-  Observable, Subject, asyncScheduler, debounceTime, finalize, from,
+  Observable, Subject, asyncScheduler, debounceTime, filter, finalize, from, map, of,
   scheduled, share, take, takeUntil, tap,
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
+import {
+  mishearHired, mishearRolls, original, passItOn, play, repairOrder, retell,
+} from './CF-16-Whispering-Game.mjs'
 
 const require = createRequire(import.meta.url)
 assert.equal(require('rxjs/package.json').version, '7.8.2')
@@ -190,3 +193,43 @@ for (const scenario of searchCases) {
     })
   })
 }
+
+// 4. The Whispering Game. Compare each handoff with the written story.
+test('four local edits produce the same story as one composed operator', () => {
+  const ordered = mishearRolls(original)
+  const hired = repairOrder(ordered)
+  const fired = mishearHired(hired)
+  const looking = retell(fired)
+  assert.deepEqual([ordered, hired, fired, looking], [
+    'The baker ordered twelve trolls.',
+    'The baker hired twelve trolls.',
+    'The baker fired twelve trolls.',
+    'Twelve unemployed trolls are looking for work.',
+  ])
+  const received = []
+  of(original).pipe(passItOn).subscribe(story => received.push(story))
+  assert.deepEqual(received, [looking])
+})
+
+test('the final participant speaks before the starter reveals the original', () => {
+  const spoken = []
+  const sub = play((speaker, story) => spoken.push([speaker, story]))
+  assert.deepEqual(spoken, [
+    ['Final participant', 'We have an unemployment problem in the troll community!'],
+    ['Starter', 'The baker ordered twelve rolls.'],
+  ])
+  assert.equal(sub.closed, true)
+})
+
+test('repeating a story unchanged and withholding it give different traces', () => {
+  const listen = rule => {
+    const trace = []
+    of('Trolls!', 'Rolls!').pipe(rule).subscribe({
+      next: story => trace.push(story),
+      complete: () => trace.push('complete'),
+    })
+    return trace
+  }
+  assert.deepEqual(listen(map(story => story)), ['Trolls!', 'Rolls!', 'complete'])
+  assert.deepEqual(listen(filter(story => story !== 'Trolls!')), ['Rolls!', 'complete'])
+})

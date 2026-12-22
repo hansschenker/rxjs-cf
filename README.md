@@ -17,6 +17,8 @@ Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) co
 
 [CF-16 · RxJS Observable as a Communication Protocol](docs/CF-16.md) asks who initiates the next exchange and who can end it. If a request takes 200 ms and another arrives after 50 ms, [how long do they overlap](docs/CF-16.md#does-concurrency-imply-time)?
 
+In [the Whispering Game](docs/CF-16.md#the-whispering-game), the baker orders twelve rolls. How do twelve trolls end up looking for work? Follow one Whisperer as both Receiver and Sender.
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -74,10 +76,11 @@ Run the [Live Search demonstration](examples/CF-15-Live-Search.mjs) with `node e
 node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
 ```
 
-The [13 CF-16 checks](examples/CF-16.test.mjs) cover pull and push, teardown, sharing and Live Search. The [latency demonstration](examples/CF-16-Latency.mjs) shows admission, response and overlap for four policies on one virtual timeline. After `npm ci`, run both from the repository root.
+The [16 CF-16 checks](examples/CF-16.test.mjs) cover pull and push, teardown, sharing, Live Search and the [Whispering Game](examples/CF-16-Whispering-Game.mjs). The [latency demonstration](examples/CF-16-Latency.mjs) shows admission, response and overlap for four policies on one virtual timeline. After `npm ci`, run the checks and both examples from the repository root.
 
 ```bash
 node --test examples/CF-16.test.mjs
+node examples/CF-16-Whispering-Game.mjs
 node examples/CF-16-Latency.mjs
 ```
 
