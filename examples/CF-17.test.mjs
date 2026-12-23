@@ -8,7 +8,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import {
-  asyncScheduler, bufferCount, every, filter, map, observeOn, reduce, scan, share, take,
+  SequenceError, asyncScheduler, bufferCount, elementAt, every, filter, find, findIndex,
+  first, isEmpty, map, observeOn, reduce, scan, sequenceEqual, share, single, take, takeWhile,
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
 import { measure, sum } from './CF-17.mjs'
@@ -104,3 +105,60 @@ for (const [name, shared, lifetimes] of [
     })
   })
 }
+
+// 5. The source stays open. Which value lets each operator end its own observation?
+const atLeast30 = value => value >= 30
+const below30 = value => value < 30
+for (const [name, operator, expected, lifetime] of [
+  ['elementAt(2) takes the third reading', elementAt(2), '-----(c|)', '^----!'],
+  ['first stops on the first match', first(atLeast30), '-----(c|)', '^----!'],
+  ['find reports the matching reading', find(atLeast30), '-----(c|)', '^----!'],
+  ['findIndex reports its zero-based position', findIndex(atLeast30), '-----(i|)', '^----!'],
+  ['isEmpty decides on the first reading', isEmpty(), '-(f|)', '^!'],
+  ['takeWhile consumes 30 but excludes it', takeWhile(below30), '-a-b-|', '^----!'],
+  ['inclusive takeWhile also delivers 30', takeWhile(below30, true), '-a-b-(c|)', '^----!'],
+]) {
+  test(name, () => {
+    run(({ cold, expectObservable, expectSubscriptions }) => {
+      const readings = { a: 10, b: 20, c: 30, d: 40 }
+      const input$ = cold('-a-b-c-d', readings)
+      expectObservable(input$.pipe(operator)).toBe(expected, { ...readings, i: 2, f: false })
+      expectSubscriptions(input$.subscriptions).toBe(lifetime)
+    })
+  })
+}
+
+test('single errors on the second match without delivering the first', () => {
+  const trace = []
+  run(({ cold, expectSubscriptions }) => {
+    const input$ = cold('-a-b-a-c')
+    input$.pipe(single(value => value === 'a')).subscribe({
+      next: value => trace.push(value),
+      error: error => trace.push(error.constructor),
+      complete: () => trace.push('complete'),
+    })
+    expectSubscriptions(input$.subscriptions).toBe('^----!')
+  })
+  assert.deepEqual(trace, [SequenceError])
+})
+
+// 6. Compare corresponding positions even when the arrival times differ.
+test('sequenceEqual cancels both open inputs on the first mismatched pair', () => {
+  run(({ cold, expectObservable, expectSubscriptions }) => {
+    const left$ = cold('-a-b---c')
+    const right$ = cold('--a--x---d')
+    expectObservable(left$.pipe(sequenceEqual(right$))).toBe('-----(f|)', { f: false })
+    expectSubscriptions(left$.subscriptions).toBe('^----!')
+    expectSubscriptions(right$.subscriptions).toBe('^----!')
+  })
+})
+
+test('sequenceEqual waits for both completions when all positions match', () => {
+  run(({ cold, expectObservable, expectSubscriptions }) => {
+    const left$ = cold('-a-b-|')
+    const right$ = cold('--a-b---|')
+    expectObservable(left$.pipe(sequenceEqual(right$))).toBe('--------(t|)', { t: true })
+    expectSubscriptions(left$.subscriptions).toBe('^----!')
+    expectSubscriptions(right$.subscriptions).toBe('^-------!')
+  })
+})

@@ -23,6 +23,8 @@ In [the Whispering Game](docs/CF-16.md#the-whispering-game), the baker orders tw
 
 [CF-17 · Reactive Consumption and Incrementality](docs/CF-17.md) follows a clerk reading a list of apple crates. When is a running total already an answer? Compare [greedy and frugal consumption](docs/CF-17.md#greedy-and-frugal), then move one scheduling step and [count the entries read](docs/CF-17.md#the-scheduling-experiment).
 
+What can still happen after an input completes? Compare [nine frugal operators](docs/CF-17.md#nine-frugal-operators) and [nine responsibilities of the completion signal](docs/CF-17.md#nine-responsibilities-of-the-complete-signal). In the [combination experiment](docs/CF-17.md#the-combination-experiment), A finishes at 20 ms. Why does `zip` finish at 30 ms while `combineLatest` continues until 50 ms?
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -90,11 +92,12 @@ node examples/CF-16-Whispering-Game.mjs
 node examples/CF-16-Latency.mjs
 ```
 
-After `npm ci`, run the [CF-17 demonstration](examples/CF-17.mjs) to compare eight workflows. The [17 CF-17 checks](examples/CF-17.test.mjs) verify source counts, delivery timing, completion, cancellation and sharing.
+After `npm ci`, compare eight [CF-17 consumption workflows](examples/CF-17.mjs) and eight [combinations of the same two live sources](examples/CF-17-Combinations.mjs). Run all 49 checks across [consumption](examples/CF-17.test.mjs) and [combination and completion](examples/CF-17-Combinations.test.mjs).
 
 ```bash
 node examples/CF-17.mjs
-node --test examples/CF-17.test.mjs
+node examples/CF-17-Combinations.mjs
+node --test examples/CF-17.test.mjs examples/CF-17-Combinations.test.mjs
 ```
 
 ## CF-01 artifacts

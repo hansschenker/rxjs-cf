@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="472" viewBox="0 0 940 472" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Why zip completes at 30 ms</title>
+  <desc id="desc">Two live sources share a clock. Source A sends a at 10 ms and completes at 20 ms. The zip operator holds a from 10 to 30 ms. When source B sends 1 at 30 ms, zip emits the pair [a, 1], completes and unsubscribes from B, all at 30 ms. The dashed portion of B shows the later value 2 at 40 ms and completion at 50 ms. Neither reaches zip.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 18px; fill: #292039; }
+      .title { font-size: 25px; font-weight: 600; }
+      .small { font-size: 16px; fill: #625971; }
+      .axis { font-size: 17px; fill: #564e64; }
+      .accent { fill: #672e9c; font-weight: 600; }
+      .track { fill: none; stroke: #655975; stroke-width: 1.8; }
+      .guide { fill: none; stroke: #e4dfea; stroke-width: 1.3; }
+      .input { fill: #fff3f8; stroke: #c22270; stroke-width: 2; }
+      .value { fill: #a4185e; font-size: 19px; font-weight: 600; }
+      .arrow { fill: none; stroke: #9356b5; stroke-width: 1.6; marker-end: url(#tip); }
+      .end { fill: none; stroke: #473957; stroke-width: 3; stroke-linecap: round; }
+    </style>
+    <marker id="tip" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8Z" fill="#9356b5"/>
+    </marker>
+  </defs>
+  <rect width="940" height="472" rx="14" fill="#ffffff"/>
+  <text class="title" x="30" y="40">Why zip completes at 30 ms</text>
+  <path class="end" d="M573 24v17"/>
+  <text class="small" x="587" y="38">Complete</text>
+  <path d="M692 33h37" fill="none" stroke="#91889f" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="small" x="739" y="38">After cancellation</text>
+
+  <!-- One shared scale. A 10 ms step spans 144 units. -->
+  <path class="guide" d="M30 60H910 M156 101V428 M300 101V428 M444 101V428 M732 101V428 M876 101V428"/>
+  <rect x="563" y="68" width="50" height="360" rx="12" fill="#f6effd"/>
+  <path d="M588 101V428" stroke="#cfb2e4" stroke-width="1.5"/>
+  <text class="axis" x="30" y="91">Time (ms)</text>
+  <g text-anchor="middle">
+    <text class="axis" x="156" y="91">0</text>
+    <text class="axis" x="300" y="91">10</text>
+    <text class="axis" x="444" y="91">20</text>
+    <text class="accent" x="588" y="91">30</text>
+    <text class="axis" x="732" y="91">40</text>
+    <text class="axis" x="876" y="91">50</text>
+  </g>
+
+  <!-- Inputs. The live source B continues beyond this subscription. -->
+  <text x="30" y="153">Source A</text>
+  <path class="track" d="M156 147H444"/>
+  <circle class="input" cx="300" cy="147" r="18"/>
+  <text class="value" x="300" y="153" text-anchor="middle">a</text>
+  <path class="end" d="M444 134v26"/>
+  <text class="small" x="461" y="153">A completes</text>
+
+  <text x="30" y="231">Source B</text>
+  <path class="track" d="M156 225H588"/>
+  <path d="M588 225H876" fill="none" stroke="#a39aaf" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <circle class="input" cx="588" cy="225" r="18"/>
+  <text class="value" x="588" y="231" text-anchor="middle">1</text>
+  <circle cx="732" cy="225" r="18" fill="#f8f7fa" stroke="#a39aaf" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="732" y="231" text-anchor="middle" style="fill:#72697e">2</text>
+  <path d="M876 212v26" stroke="#a39aaf" stroke-width="3" stroke-linecap="round"/>
+  <text class="small" x="751" y="271" text-anchor="middle">After 1, zip unsubscribes from B.</text>
+
+  <!-- A's value is retained until the first B value. -->
+  <path class="arrow" d="M300 170V218 M300 232V293"/>
+  <path class="arrow" d="M588 248V293"/>
+  <text class="accent" x="30" y="330">zip</text>
+  <rect x="300" y="301" width="288" height="46" rx="9" stroke="#9154b1" stroke-width="1.7" fill="#f6effd"/>
+  <text x="444" y="330" text-anchor="middle" style="fill:#56257d">Hold “a” until 1 arrives</text>
+  <text class="small" x="618" y="330">The pair uses A’s last value.</text>
+  <path class="arrow" d="M588 351V379"/>
+
+  <!-- One marker groups next and complete at the same clock position. -->
+  <text x="30" y="416">Output</text>
+  <path class="track" d="M156 410H588"/>
+  <rect x="530" y="387" width="116" height="46" rx="23" fill="#692d96"/>
+  <text x="581" y="416" text-anchor="middle" style="font-size:20px;fill:white;font-weight:600">[a, 1]</text>
+  <path d="M620 399v22" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+  <text class="accent" x="588" y="459" text-anchor="middle">Emit the pair, then complete at 30 ms.</text>
+</svg>
