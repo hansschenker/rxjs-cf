@@ -2,9 +2,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { buffer, filter, map, sample, share, skipUntil } from 'rxjs'
+import {
+  buffer, debounceTime, exhaustMap, filter, map, of, repeat, retry, sample,
+  share, skipUntil, switchMap, timeout,
+} from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
-import { runSignals, totalUntil } from './CF-19.mjs'
+import { runInspections, runSignals, totalUntil } from './CF-19.mjs'
 
 const require = createRequire(import.meta.url)
 assert.equal(require('rxjs/package.json').version, '7.8.2')
@@ -98,5 +101,79 @@ test('a predicate converts a Boolean reading into a stop only when the crate is 
     expectObservable(qualified.pipe(totalUntil(full$))).toBe('35ms (x|)', { x: 12 })
     expectSubscriptions(raw.subscriptions).toBe('^ 24ms !')
     expectSubscriptions(qualified.subscriptions).toBe('^ 34ms !')
+  })
+})
+
+const events = (trace, name) => trace
+  .filter(row => row.connection === name)
+  .map(({ ms, event }) => [ms, event])
+
+test('concatMap starts B on A completion, after the reader has already completed', () => {
+  const trace = runInspections()
+  assert.deepEqual(events(trace, 'Reader'), [
+    [0, 'subscribe'], [0, 'next(A)'], [5, 'next(B)'], [8, 'complete'],
+  ])
+  assert.deepEqual(events(trace, 'Branch A'), [[0, 'subscribe'], [10, 'next(2)'], [20, 'complete']])
+  assert.deepEqual(events(trace, 'concatMap'), [[0, 'project(A)'], [20, 'project(B)']])
+  assert.deepEqual(trace.filter(row => row.ms === 20).map(row => row.event),
+    ['complete', 'project(B)', 'subscribe'])
+  assert.deepEqual(events(trace, 'Branch B'), [[20, 'subscribe'], [25, 'next(3)'], [30, 'complete']])
+  assert.deepEqual(events(trace, 'Display'), [
+    [0, 'subscribe'], [10, 'next(2)'], [25, 'next(3)'], [30, 'complete'],
+  ])
+})
+
+test('delaying only A completion moves the start of B by the same amount', () => {
+  const trace = runInspections({ first: '10ms x 24ms |' })
+  assert.deepEqual(events(trace, 'Branch A'), [[0, 'subscribe'], [10, 'next(2)'], [35, 'complete']])
+  assert.deepEqual(events(trace, 'Branch B'), [[35, 'subscribe'], [40, 'next(3)'], [45, 'complete']])
+})
+
+test('an uncaught inspection error ends delivery without projecting B', () => {
+  const trace = runInspections({ first: '10ms x 9ms #' })
+  assert.deepEqual(events(trace, 'Display'), [[0, 'subscribe'], [10, 'next(2)'], [20, 'error']])
+  assert.deepEqual(events(trace, 'concatMap'), [[0, 'project(A)']])
+  assert.deepEqual(events(trace, 'Branch B'), [])
+})
+
+test('disconnecting the display cancels A and leaves B unstarted', () => {
+  const trace = runInspections({ cancelAt: 15 })
+  assert.deepEqual(events(trace, 'Branch A'), [[0, 'subscribe'], [10, 'next(2)'], [15, 'unsubscribe']])
+  assert.deepEqual(events(trace, 'Display'), [[0, 'subscribe'], [10, 'next(2)'], [15, 'unsubscribe']])
+  assert.deepEqual(events(trace, 'concatMap'), [[0, 'project(A)']])
+  assert.deepEqual(events(trace, 'Branch B'), [])
+})
+
+test('a competing input replaces the active Branch in switchMap and is ignored in exhaustMap', () => {
+  run(({ cold, expectObservable }) => {
+    const requests$ = cold('a 4ms b 9ms c 1ms |')
+    const response = value => cold('7ms x 2ms |', { x: value })
+    expectObservable(requests$.pipe(switchMap(response))).toBe('12ms b 9ms c 2ms |')
+    expectObservable(requests$.pipe(exhaustMap(response))).toBe('7ms a 14ms c 2ms |')
+  })
+})
+
+test('a quiet period releases a pending value and a missed deadline switches to a fallback', () => {
+  run(({ cold, expectObservable, expectSubscriptions }) => {
+    const input$ = cold('a 4ms b 9ms |')
+    expectObservable(input$.pipe(debounceTime(7))).toBe('12ms b 2ms |')
+    const slow$ = cold('10ms a|')
+    const deadline = timeout({ first: 6, with: () => of('late') })
+    expectObservable(slow$.pipe(deadline)).toBe('6ms (x|)', { x: 'late' })
+    expectSubscriptions(slow$.subscriptions).toBe('^ 5ms !')
+  })
+})
+
+test('retry reacts to error and repeat reacts to successful completion', () => {
+  run(({ cold, expectObservable, expectSubscriptions }) => {
+    const failure$ = cold('2ms a 2ms #')
+    const success$ = cold('2ms a 2ms |')
+    expectObservable(failure$.pipe(retry(1))).toBe('2ms a 4ms a 2ms #')
+    expectObservable(success$.pipe(repeat(2))).toBe('2ms a 4ms a 2ms |')
+    expectObservable(success$.pipe(retry(1))).toBe('2ms a 2ms |')
+    expectObservable(failure$.pipe(repeat(2))).toBe('2ms a 2ms #')
+    for (const source of [failure$, success$]) {
+      expectSubscriptions(source.subscriptions).toBe(['^ 4ms !', '^ 4ms !', '5ms ^ 4ms !'])
+    }
   })
 })

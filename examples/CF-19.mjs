@@ -1,7 +1,7 @@
 // CF-19 · Run with node examples/CF-19.mjs on Node.js 22+ and RxJS 7.8.2.
 import { deepStrictEqual } from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { Subject, finalize, reduce, takeUntil, tap } from 'rxjs'
+import { Subject, concatMap, finalize, reduce, takeUntil, tap } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
 import { sum } from './CF-17.mjs'
 
@@ -37,6 +37,39 @@ export const runSignals = () => {
   return rows
 }
 
+// The reader can finish sending crate IDs while an inspection is still running.
+// Record projection separately so we can see exactly when B leaves the queue.
+export const runInspections = ({ first = '10ms x 9ms |', cancelAt } = {}) => {
+  const clock = new TestScheduler(deepStrictEqual)
+  const trace = []
+  const record = (connection, event) => trace.push({ ms: clock.now(), connection, event })
+  const observe = name => tap({
+    subscribe: () => record(name, 'subscribe'),
+    next: value => record(name, `next(${value})`),
+    complete: () => record(name, 'complete'),
+    error: () => record(name, 'error'),
+    unsubscribe: () => record(name, 'unsubscribe'),
+  })
+
+  clock.run(({ cold }) => {
+    const crates$ = cold('a 4ms b 2ms |', { a: 'A', b: 'B' })
+    const inspect = id => {
+      record('concatMap', `project(${id})`)
+      const counts$ = id === 'A'
+        ? cold(first, { x: 2 }, new Error('Inspection failed'))
+        : cold('5ms y 4ms |', { y: 3 })
+      return counts$.pipe(observe('Branch ' + id))
+    }
+    const display = crates$.pipe(
+      observe('Reader'),
+      concatMap(inspect),
+      observe('Display'),
+    ).subscribe({ error: () => { /* The display tap recorded the failure. */ } })
+    if (cancelAt !== undefined) clock.schedule(() => display.unsubscribe(), cancelAt)
+  })
+  return trace
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const format = ([time, event, value]) =>
     (value === undefined ? event : event + '(' + value + ')') + ' at ' + time + ' ms'
@@ -48,4 +81,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     controlDetached: row.controlEnd + ' ms',
     output: row.output.map(format).join(', ') || 'silent',
   })))
+  console.log('Two inspections with concatMap. Which event lets B start?')
+  console.table(runInspections())
 }

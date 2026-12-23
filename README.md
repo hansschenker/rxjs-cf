@@ -35,6 +35,8 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-19 · Messages and Signals in Reactive Computation](docs/CF-19.md) asks what a receiver uses from a notification. Compare [four actions at 25 ms](docs/CF-19.md#four-actions-at-25-ms). Why does sending `false` finish the total while completing the control lets the counter keep counting?
 
+[The Three Responsibilities of Reactive Communication](docs/CF-19.md#the-three-responsibilities-of-reactive-communication) distinguish Data Messages, Control Signals and Lifecycle Signals. Explore [13 control decisions](docs/CF-19.md#what-can-act-as-a-control-signal), then follow [two inspections through `concatMap`](docs/CF-19.md#one-completion-two-responsibilities). What starts B after the reader has already finished?
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -122,7 +124,7 @@ node examples/CF-18.mjs
 node --test examples/CF-18.test.mjs
 ```
 
-After `npm ci`, run the [CF-19 experiment](examples/CF-19.mjs) and [nine checks](examples/CF-19.test.mjs). Compare the display's output with the lifetimes of the reader and control connections.
+After `npm ci`, run the [CF-19 experiments](examples/CF-19.mjs) and [16 checks](examples/CF-19.test.mjs). Compare the display's output with the lifetimes of the reader, control and inspection connections.
 
 ```bash
 node examples/CF-19.mjs

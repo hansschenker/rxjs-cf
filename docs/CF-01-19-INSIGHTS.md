@@ -406,6 +406,8 @@ A technician records where the clerk pressed a button. An apple counter uses the
 
 When the counter disconnects, the technician can still record the next click. To explain the outcome we need the [protocol](CF-16.md#the-communication-protocol), the operator's rule for each input and the [lifetime](CF-07.md) of each connection.
 
+The [two inspections](CF-19.md#one-completion-two-responsibilities) reveal another overlap. A reports its count at 10 ms and finishes at 20 ms. Its completion is a Lifecycle Signal for A and a Control Signal for `concatMap`. B can now start. The display stays connected for B's count.
+
 > **Messages communicate what flows through a reactive computation. Signals coordinate how that computation behaves.**
 
 ## 3. What we have ultimately discovered
