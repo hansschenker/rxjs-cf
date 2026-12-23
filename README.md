@@ -25,6 +25,8 @@ In [the Whispering Game](docs/CF-16.md#the-whispering-game), the baker orders tw
 
 What can still happen after an input completes? Compare [nine frugal operators](docs/CF-17.md#nine-frugal-operators) and [nine responsibilities of the completion signal](docs/CF-17.md#nine-responsibilities-of-the-complete-signal). In the [combination experiment](docs/CF-17.md#the-combination-experiment), A finishes at 20 ms. Why does `zip` finish at 30 ms while `combineLatest` continues until 50 ms?
 
+[Running and final aggregation](docs/CF-17.md#running-and-final-aggregation) follows three readings through `scan`, `reduce`, `count`, `min`, `max` and `toArray`. See [when the source supplies completion](docs/CF-17.md#when-creation-functions-complete), then [move `takeUntil` across the accumulator](docs/CF-17.md#the-takeuntil-experiment). Why do both displays complete at 40 ms while only one receives the total?
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -92,12 +94,13 @@ node examples/CF-16-Whispering-Game.mjs
 node examples/CF-16-Latency.mjs
 ```
 
-After `npm ci`, compare eight [CF-17 consumption workflows](examples/CF-17.mjs) and eight [combinations of the same two live sources](examples/CF-17-Combinations.mjs). Run all 49 checks across [consumption](examples/CF-17.test.mjs) and [combination and completion](examples/CF-17-Combinations.test.mjs).
+After `npm ci`, compare eight [CF-17 consumption workflows](examples/CF-17.mjs) and eight [combinations of the same two live sources](examples/CF-17-Combinations.mjs). The [aggregation experiment](examples/CF-17-Aggregation.mjs) places the same stop signal before and after six operators. Run all 68 checks across [consumption](examples/CF-17.test.mjs), [combination and completion](examples/CF-17-Combinations.test.mjs) and [aggregation](examples/CF-17-Aggregation.test.mjs).
 
 ```bash
 node examples/CF-17.mjs
 node examples/CF-17-Combinations.mjs
-node --test examples/CF-17.test.mjs examples/CF-17-Combinations.test.mjs
+node examples/CF-17-Aggregation.mjs
+node --test examples/CF-17.test.mjs examples/CF-17-Combinations.test.mjs examples/CF-17-Aggregation.test.mjs
 ```
 
 ## CF-01 artifacts
