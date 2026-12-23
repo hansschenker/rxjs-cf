@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which receiver gets completion? · CF-20</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fff,#131923);
+  --foreground: light-dark(#162437,#f3f6fa);
+  --muted-foreground: light-dark(#415367,#becbdb);
+  --border: light-dark(#cbd5e1,#455568);
+  --viz-series-1: light-dark(#00726f,#65d4c5);
+  --viz-series-2: light-dark(#c76610,#ffb968);
+  --destructive: light-dark(#b32e2e,#ff9589);
+  --font-size-base: 1rem;
+}
+* {box-sizing:border-box}
+body {background:var(--background);color:var(--foreground);margin:0;font:1rem/1.55 system-ui,sans-serif}
+main {max-width:53rem;margin:auto;padding:clamp(1rem,4vw,2.75rem)}
+header {font-size:.85rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground)}
+h1 {font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2;margin:.5em 0}
+p {margin:.75rem 0 1.3rem}
+a {color:var(--viz-series-1)}
+.form-label {display:grid;gap:.35rem;font-weight:600}
+select {font:inherit;font-weight:400;color:inherit;background:var(--background);width:100%;max-width:100%;min-width:0;border:1px solid var(--muted-foreground);padding:.5rem;border-radius:.4rem}
+.tabular-nums {font-variant-numeric:tabular-nums}
+#rx-stop-summary {font-weight:600}
+footer {font-size:.92rem;color:var(--muted-foreground);border-top:1px solid var(--border);margin-top:1.5rem;padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<header>CF-20 · RxJS 7.8.2 · Experiment 2</header>
+<h1>Which receiver gets completion?</h1>
+<p>The reader offers 2, 3 and 7 apples at 10, 20 and 30 ms, then completes at 40 ms. A and B calculate a final sum. C shows the running sum. All start from zero.</p>
+<div id="rx-stop-events" class="tabular-nums">
+  <div class="viz-controls">
+    <label class="form-label">Event at 25 ms
+      <select class="form-select" id="rx-stop-choice">
+        <option value="x">Stop emits false</option>
+        <option value="|">Stop completes without a value</option>
+        <option value="#">Stop reports an error</option>
+        <option value="-">Each observer unsubscribes</option>
+      </select>
+    </label>
+  </div>
+  <div id="rx-stop-plot"></div>
+  <div class="text-small" aria-live="polite" id="rx-stop-summary"></div>
+  <style>
+  #rx-stop-events {display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.65)}
+  #rx-stop-events .viz-controls {max-width:min(100%,380px)}
+  #rx-stop-events #rx-stop-plot {min-width:0}
+  #rx-stop-events .rx-chart {display:block;width:100%;overflow:visible}
+  #rx-stop-events .rx-chart text {fill:var(--foreground);font:inherit}
+  #rx-stop-events .rx-chart .minor {fill:var(--muted-foreground)}
+  #rx-stop-events .rx-chart .strong {font-weight:500}
+  #rx-stop-events .rx-chart .window {transition:width .22s ease}
+  @media (prefers-reduced-motion:reduce){#rx-stop-events .rx-chart .window {transition:none}}
+  </style>
+  <script>
+  (()=>{
+    const root=document.getElementById('rx-stop-events')
+    const plot=root.querySelector('#rx-stop-plot')
+    const choice=root.querySelector('select')
+    const summary=root.querySelector('#rx-stop-summary')
+    const all={"x":[[[10,2],[20,3],[25,"closed"]],[[25,5],[25,"complete"]],[[25,"complete"]],[[10,2],[20,5],[25,"complete"]]],"|":[[[10,2],[20,3],[30,7],[40,"complete"],[40,"closed"]],[[40,12],[40,"complete"]],[[40,12],[40,"complete"]],[[10,2],[20,5],[30,12],[40,"complete"]]],"#":[[[10,2],[20,3],[25,"closed"]],[[25,"error"]],[[25,"error"]],[[10,2],[20,5],[25,"error"]]],"-":[[[10,2],[20,3],[25,"closed"]],[[25,"left"]],[[25,"left"]],[[10,2],[20,5],[25,"left"]]]}
+    const headings=['Input readings','A   takeUntil → reduce','B   reduce → takeUntil','C   takeUntil → scan']
+    const notes={
+      'x':'A publishes 5. B completes without a value. C already published 5 at 20 ms.',
+      '|':'Both final sums wait for the reader to complete at 40 ms.',
+      '#':'The error ends all three outputs. Earlier running totals remain visible.',
+      '-':'All three connections close. No observer receives a terminal notification.'
+    }
+    const labels={closed:'Disconnected',complete:'Complete',left:'Unsubscribed',error:'Error'}
+    const ns='http://www.w3.org/2000/svg'
+    const node=(type,attrs,parent,content)=>{
+      const n=document.createElementNS(ns,type)
+      Object.keys(attrs).forEach(k=>n.setAttribute(k,attrs[k]))
+      if(content!==undefined)n.textContent=content
+      parent.append(n)
+      return n
+    }
+    let width=0, bars=[], ink
+    function draw(){
+      const w=Math.floor(plot.getBoundingClientRect().width)
+      if(!w)return
+      const narrow=w<455
+      const pad=31, step=narrow?100:84
+      const top=34, h=top+4*step
+      const x=t=>pad+(w-2*pad)*t/40
+      const fg='var(--foreground)', border='var(--border)'
+      const mark='var(--viz-series-1)'
+      const source='var(--viz-series-2)'
+      const traces=all[choice.value]
+      if(w!==width){
+        width=w
+        plot.replaceChildren()
+        bars=[]
+        const svg=node('svg',{class:'rx-chart',width:w,height:h,viewBox:'0 0 '+w+' '+h,role:'img'},plot)
+        const base=node('g',{},svg)
+        for(const t of [0,10,20,25,30,40]){
+          if(w<280&&(t===20||t===30))continue
+          node('text',{x:x(t),y:17,'text-anchor':'middle',class:t===25?'strong':'minor'},base,t===40?'40 ms':t)
+        }
+        headings.forEach((label,i)=>{
+          const y=top+i*step, line=y+step-23
+          node('text',{x:1,y:y+12,class:'strong'},base,label)
+          node('line',{x1:pad,x2:w-pad,y1:line,y2:line,stroke:border,'stroke-width':1.5},base)
+          node('line',{x1:x(25),x2:x(25),y1:line-18,y2:line+18,stroke:fg,opacity:.48},base)
+          bars.push(node('rect',{x:pad,y:line-2.5,width:0,height:5,fill:i?mark:source,opacity:.32,class:'window'},base))
+        })
+        ink=node('g',{},svg)
+      }
+      ink.replaceChildren()
+      const verbal=[]
+      traces.forEach((row,i)=>{
+        const y=top+i*step, line=y+step-23
+        const [end,what]=row[row.length-1]
+        const terminal=row.find(([,v])=>v==='complete')?'complete':what
+        const readings=row.filter(([,v])=>typeof v==='number')
+        const lastAtEnd=readings.some(([t])=>t===end)
+        const term=labels[terminal]+' · '+end+' ms'
+        const tint=i?mark:source
+        verbal.push(headings[i]+'. '+(readings.map(([t,v])=>v+' at '+t+' ms').join(', ') || 'No values')+'. '+term)
+        node('text',{x:narrow?1:w-1,y:y+(narrow?32:12),'text-anchor':narrow?'start':'end',class:'minor'},ink,term)
+        bars[i].style.width=(x(end)-pad)+'px'
+        for(const [t,v] of readings) {
+          node('circle',{cx:x(t),cy:line,r:14,fill:'var(--background)'},ink)
+          node('circle',{cx:x(t),cy:line,r:14,fill:tint,opacity:.22},ink)
+          node('text',{x:x(t),y:line,dy:'0.35em','text-anchor':'middle',class:'strong'},ink,v)
+        }
+        const at=x(end)+(lastAtEnd?17:0)
+        if(terminal==='complete'){
+          node('line',{x1:at,x2:at,y1:line-10,y2:line+10,stroke:fg,'stroke-width':2.5},ink)
+        } else if(terminal==='error'){
+          node('path',{d:'M'+(at-6)+' '+(line-6)+'l12 12m-12 0l12 -12',stroke:'var(--destructive)','stroke-width':2.5,fill:'none'},ink)
+        } else {
+          node('circle',{cx:at,cy:line,r:5,stroke:fg,fill:'var(--background)','stroke-width':2},ink)
+        }
+      })
+      ink.ownerSVGElement.setAttribute('aria-label',verbal.join('. '))
+      summary.textContent=notes[choice.value]
+    }
+    choice.addEventListener('change',draw)
+    new ResizeObserver(draw).observe(plot)
+    draw()
+  })()
+  </script>
+</div>
+<footer>The first lane shows the readings each subscription consumed. The colored lines show how long each connection stayed open. A vertical bar marks completion, a cross marks error and an open circle marks disconnection. The four recorded traces correspond to the <a href="./CF-20.test.mts">TypeScript checks</a> in <a href="../docs/CF-20.md">CF-20</a>.</footer>
+</main>
+</body>
+</html>
