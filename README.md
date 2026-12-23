@@ -5,9 +5,11 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
-## CF-01 to CF-16 at a glance
+## CF-01 to CF-17 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-16-INSIGHTS.md) summarizes **16 foundations** and draws **12 insights** across the series. The [twelfth insight](docs/CF-01-16-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-16-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
+[The most important insights into the inner workings of RxJS](docs/CF-01-17-INSIGHTS.md) summarizes **17 foundations** and draws **13 insights** across the series. The [thirteenth insight](docs/CF-01-17-INSIGHTS.md#insight-13--how-far-does-an-early-stop-travel) asks why two displays can each receive a single value while their readers send 1 and 100 entries respectively.
+
+The [twelfth insight](docs/CF-01-17-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-17-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
 
@@ -18,6 +20,8 @@ Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) co
 [CF-16 · RxJS Observable as a Communication Protocol](docs/CF-16.md) asks who initiates the next exchange and who can end it. If a request takes 200 ms and another arrives after 50 ms, [how long do they overlap](docs/CF-16.md#does-concurrency-imply-time)?
 
 In [the Whispering Game](docs/CF-16.md#the-whispering-game), the baker orders twelve rolls. How do twelve trolls end up looking for work? Follow one Whisperer as both Receiver and Sender.
+
+[CF-17 · Reactive Consumption and Incrementality](docs/CF-17.md) follows a clerk reading a list of apple crates. When is a running total already an answer? Compare [greedy and frugal consumption](docs/CF-17.md#greedy-and-frugal), then move one scheduling step and [count the entries read](docs/CF-17.md#the-scheduling-experiment).
 
 ## Mission
 
@@ -64,6 +68,8 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 
 - **CF-16 — [RxJS Observable as a Communication Protocol](docs/CF-16.md)** — Compare interactive and reactive computation, examine Erik Meijer’s statement about time and concurrency, and test why closing a search can release or discard a pending query. Proposed, independent review pending.
 
+- **CF-17 — [Reactive Consumption and Incrementality](docs/CF-17.md)** — How much must a station receive and remember? When can it emit and when can it stop? Compare early decisions with the work they save across a workflow. Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
@@ -82,6 +88,13 @@ The [16 CF-16 checks](examples/CF-16.test.mjs) cover pull and push, teardown, sh
 node --test examples/CF-16.test.mjs
 node examples/CF-16-Whispering-Game.mjs
 node examples/CF-16-Latency.mjs
+```
+
+After `npm ci`, run the [CF-17 demonstration](examples/CF-17.mjs) to compare eight workflows. The [17 CF-17 checks](examples/CF-17.test.mjs) verify source counts, delivery timing, completion, cancellation and sharing.
+
+```bash
+node examples/CF-17.mjs
+node --test examples/CF-17.test.mjs
 ```
 
 ## CF-01 artifacts
@@ -139,7 +152,7 @@ node examples/CF-16-Latency.mjs
 
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. The complete suite is `npm test`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. Run the CF-01 through CF-07 suites with `npm test` and the later executable examples with `node --test examples/*.test.mjs`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
 
 ## Related repositories
 
