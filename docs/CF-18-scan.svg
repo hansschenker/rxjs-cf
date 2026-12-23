@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="494" viewBox="0 0 960 494" lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">One running total, two ways to announce it</title>
+  <desc id="desc">At subscription the total is zero. Two apples arrive at 10 milliseconds and three at 20. Both counters update to two and then five. The first display announces only these updates. The second also announces zero at subscription. Both complete with the source at 30 milliseconds.</desc>
+  <defs>
+    <style>
+      text {font: 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #302440}
+      .heading {font-size: 26px; font-weight: 600}
+      .minor {font-size: 16px; fill: #665b73}
+      .em {fill: #61278c; font-weight: 600}
+      .guide {stroke: #ded7e7; stroke-width: 1.3; stroke-dasharray: 4 4; fill: none}
+      .track {fill: none; stroke: #645675; stroke-width: 1.8}
+      .end {stroke: #3d304c; stroke-width: 3; stroke-linecap: round}
+      .in {fill: #fff3f9; stroke: #ba286d; stroke-width: 2}
+      .out {fill: #fff; stroke: #8045aa; stroke-width: 2}
+      .number {font-weight: 600; font-size: 19px}
+    </style>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#8a759f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="494" fill="white" rx="14"/>
+  <text x="28" y="40" class="heading">One running total, two ways to announce it</text>
+  <path class="end" d="M796 24v18"/>
+  <text x="810" y="39" class="minor">Complete</text>
+  <path d="M28 61H932" stroke="#e3dfea"/>
+  <!-- All times in virtual milliseconds, at 18 pixels per millisecond. -->
+  <rect x="281" y="71" width="98" height="356" rx="12" fill="#f6f0fb"/>
+  <path class="guide" d="M330 103V418 M510 103V418 M690 103V418 M870 103V418"/>
+  <text x="28" y="94" class="minor">Time (ms)</text>
+  <g text-anchor="middle">
+    <text class="em" x="330" y="94">0</text>
+    <text x="510" y="94">10</text>
+    <text x="690" y="94">20</text>
+    <text x="870" y="94">30</text>
+  </g>
+  <text x="28" y="146">Apples per crate</text>
+  <path class="track" d="M330 140H870"/>
+  <path class="end" d="M870 122v36"/>
+  <g text-anchor="middle">
+    <circle class="in" cx="510" cy="140" r="19"/>
+    <circle class="in" cx="690" cy="140" r="19"/>
+    <text class="number" x="510" y="147">2</text>
+    <text class="number" x="690" y="147">3</text>
+  </g>
+  <g stroke="#8a759f" stroke-width="1.5" marker-end="url(#tip)">
+    <path d="M510 164V187"/>
+    <path d="M690 164V187"/>
+  </g>
+  <rect x="20" y="193" width="909" height="66" rx="11" fill="#f8f6fb" stroke="#d4c6e3"/>
+  <text x="28" y="223" class="em">Running total</text>
+  <text x="28" y="245" class="minor">scan · add each crate</text>
+  <g text-anchor="middle">
+    <text class="em" x="330" y="232">Seed 0</text>
+    <text class="em" x="510" y="232">0 + 2 = 2</text>
+    <text class="em" x="690" y="232">2 + 3 = 5</text>
+    <text class="minor" x="870" y="232">End</text>
+  </g>
+  <text x="28" y="314">Updates only</text>
+  <text x="28" y="336" class="minor">RxJS and Rx.NET</text>
+  <text x="28" y="391">Initial value and updates</text>
+  <text x="28" y="413" class="minor">RxJava Observable</text>
+  <path class="track" d="M330 316H870 M330 393H870"/>
+  <path class="end" d="M870 298v36 M870 375v36"/>
+  <g text-anchor="middle">
+    <text class="minor" x="330" y="296">Silent</text>
+    <circle class="out" cx="510" cy="316" r="19"/>
+    <circle class="out" cx="690" cy="316" r="19"/>
+    <text class="number" x="510" y="323">2</text>
+    <text class="number" x="690" y="323">5</text>
+    <circle fill="#70269e" cx="330" cy="393" r="20"/>
+    <text class="number" style="fill:white" x="330" y="400">0</text>
+    <circle class="out" cx="510" cy="393" r="19"/>
+    <circle class="out" cx="690" cy="393" r="19"/>
+    <text class="number" x="510" y="400">2</text>
+    <text class="number" x="690" y="400">5</text>
+  </g>
+  <path d="M28 443H932" stroke="#e3dfea"/>
+  <text x="28" y="475" class="em">At 0 ms</text>
+  <text x="122" y="475">Both counters know the total. Only one display receives a value.</text>
+</svg>
