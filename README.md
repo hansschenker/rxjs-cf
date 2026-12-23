@@ -35,7 +35,7 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-19 · Messages and Signals in Reactive Computation](docs/CF-19.md) asks what a receiver uses from a notification. Compare [four actions at 25 ms](docs/CF-19.md#four-actions-at-25-ms). Why does sending `false` finish the total while completing the control lets the counter keep counting?
 
-[The Three Responsibilities of Reactive Communication](docs/CF-19.md#the-three-responsibilities-of-reactive-communication) distinguish Data Messages, Control Signals and Lifecycle Signals. Explore [13 control decisions](docs/CF-19.md#what-can-act-as-a-control-signal), then follow [two inspections through `concatMap`](docs/CF-19.md#one-completion-two-responsibilities). What starts B after the reader has already finished?
+[The Three Responsibilities of Reactive Communication](docs/CF-19.md#the-three-responsibilities-of-reactive-communication) distinguish Data Messages, Control Signals and Lifecycle Signals. Compare [six origins of Control Signals](docs/CF-19.md#origins-of-control-signals) with [13 control decisions](docs/CF-19.md#what-can-act-as-a-control-signal), then follow [two inspections through `concatMap`](docs/CF-19.md#one-completion-two-responsibilities). What starts B after the reader has already finished?
 
 ## Mission
 
