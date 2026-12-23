@@ -5,13 +5,15 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
-## CF-01 to CF-18 at a glance
+## CF-01 to CF-19 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-18-INSIGHTS.md) summarizes **18 foundations** and draws **14 insights** across the series. The [fourteenth insight](docs/CF-01-18-INSIGHTS.md#insight-14--when-does-zero-count-as-a-reading) asks why two displays can each receive zero and finish when only one reader has connected.
+[The most important insights into the inner workings of RxJS](docs/CF-01-19-INSIGHTS.md) summarizes **19 foundations** and draws **15 insights** across the series. The [fifteenth insight](docs/CF-01-19-INSIGHTS.md#insight-15--one-click-can-carry-a-message-and-act-as-a-signal) follows a single click. How can it report a coordinate and finish a batch of apples?
 
-The [thirteenth insight](docs/CF-01-18-INSIGHTS.md#insight-13--how-far-does-an-early-stop-travel) asks why two displays can each receive a single value while their readers send 1 and 100 entries respectively.
+The [fourteenth insight](docs/CF-01-19-INSIGHTS.md#insight-14--when-does-zero-count-as-a-reading) asks why two displays can each receive zero and finish when only one reader has connected.
 
-The [twelfth insight](docs/CF-01-18-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-18-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
+The [thirteenth insight](docs/CF-01-19-INSIGHTS.md#insight-13--how-far-does-an-early-stop-travel) asks why two displays can each receive a single value while their readers send 1 and 100 entries respectively.
+
+The [twelfth insight](docs/CF-01-19-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-19-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
 
@@ -30,6 +32,8 @@ What can still happen after an input completes? Compare [nine frugal operators](
 [Running and final aggregation](docs/CF-17.md#running-and-final-aggregation) follows three readings through `scan`, `reduce`, `count`, `min`, `max` and `toArray`. See [when the source supplies completion](docs/CF-17.md#when-creation-functions-complete), then [move `takeUntil` across the accumulator](docs/CF-17.md#the-takeuntil-experiment). Why do both displays complete at 40 ms while only one receives the total?
 
 [CF-18 · The Fundamental Reactive Computation Model](docs/CF-18.md) asks what carries across programming languages. Follow [three abstractions](docs/CF-18.md#three-fundamental-abstractions) and [ten principles](docs/CF-18.md#ten-fundamental-principles) through a packing station. [Compare the same running total](docs/CF-18.md#the-seeded-scan-experiment) in RxJS, Rx.NET and RxJava. When does a starting value count as the first reading?
+
+[CF-19 · Messages and Signals in Reactive Computation](docs/CF-19.md) asks what a receiver uses from a notification. Compare [four actions at 25 ms](docs/CF-19.md#four-actions-at-25-ms). Why does sending `false` finish the total while completing the control lets the counter keep counting?
 
 ## Mission
 
@@ -80,6 +84,8 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 
 - **CF-18 — [The Fundamental Reactive Computation Model](docs/CF-18.md)** — What stays the same when a workflow moves between languages? Compare state transitions, emissions and reader lifetimes for two crates of apples. Proposed, independent review pending.
 
+- **CF-19 — [Messages and Signals in Reactive Computation](docs/CF-19.md)** — What information does a Message carry? Which decision does a Signal trigger? Follow a shared click through two receivers and compare completion, failure and cancellation at a packing station. Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
@@ -114,6 +120,13 @@ After `npm ci`, run the [CF-18 display experiment](examples/CF-18.mjs) and [12 c
 ```bash
 node examples/CF-18.mjs
 node --test examples/CF-18.test.mjs
+```
+
+After `npm ci`, run the [CF-19 experiment](examples/CF-19.mjs) and [nine checks](examples/CF-19.test.mjs). Compare the display's output with the lifetimes of the reader and control connections.
+
+```bash
+node examples/CF-19.mjs
+node --test examples/CF-19.test.mjs
 ```
 
 ## CF-01 artifacts

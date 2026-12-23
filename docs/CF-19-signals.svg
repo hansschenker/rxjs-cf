@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">Four ways to end or continue a total</title>
+  <desc id="desc">At 25 milliseconds the counter has seen two and three apples. A control value releases five and completes. Control completion alone leaves the reader connected for the third crate of seven, so the display receives twelve and completion at 40 milliseconds. Control failure produces an error. Unsubscribing ends the connection in silence.</desc>
+  <defs>
+    <style>
+      text {font:18px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#302440}
+      .title {font-size:26px;font-weight:600}
+      .sub {font-size:16px;fill:#655574}
+      .head {font-weight:600;fill:#642b8e}
+      .number {font-weight:600;font-size:19px}
+      .grid {stroke:#ded7e7;stroke-width:1.3;stroke-dasharray:4 5}
+      .track {fill:none;stroke:#60526d;stroke-width:2}
+      .end {fill:none;stroke:#302440;stroke-width:3;stroke-linecap:round}
+      .value {fill:#fff3f9;stroke:#ba286d;stroke-width:2}
+      .result {fill:#69298e}
+      .total {fill:white;font-weight:600;font-size:19px}
+    </style>
+  </defs>
+  <rect width="960" height="530" rx="14" fill="white"/>
+  <text x="26" y="40" class="title">What does the display receive?</text>
+  <text x="26" y="68" class="sub">Each run starts at 0 ms. Only the action at 25 ms changes.</text>
+  <path d="M26 86H934 M26 216H934 M26 466H934" stroke="#d9d0e5"/>
+  <!-- Horizontal scale 15 pixels per virtual millisecond. -->
+  <rect x="618" y="97" width="74" height="358" rx="10" fill="#f1e9fa"/>
+  <path class="grid" d="M280 132V448 M430 132V448 M580 132V278 M580 310V448 M730 132V230 M730 270V350 M730 400V410 M880 132V448"/>
+  <path d="M655 132V448" stroke="#af90c7" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="26" y="122" class="sub">Virtual time (ms)</text>
+  <g text-anchor="middle">
+    <text x="280" y="122">0</text><text x="430" y="122">10</text><text x="580" y="122">20</text>
+    <text x="655" y="122" class="head">25</text><text x="730" y="122">30</text><text x="880" y="122">40</text>
+  </g>
+  <text x="26" y="168" class="head">Crates of apples</text>
+  <text x="26" y="191" class="sub">If the reader stays open</text>
+  <path class="track" d="M280 174H880"/>
+  <path class="end" d="M880 157v34"/>
+  <g text-anchor="middle">
+    <circle class="value" cx="430" cy="174" r="19"/><text class="number" x="430" y="181">2</text>
+    <circle class="value" cx="580" cy="174" r="19"/><text class="number" x="580" y="181">3</text>
+    <circle class="value" cx="730" cy="174" r="19"/><text class="number" x="730" y="181">7</text>
+  </g>
+  <text x="26" y="257">Control sends false</text>
+  <text x="26" y="317">Control completes</text>
+  <text x="26" y="377">Control fails</text>
+  <text x="26" y="437">Display unsubscribes</text>
+  <path class="track" d="M280 251H655 M280 311H880 M280 371H655 M280 431H655"/>
+  <g text-anchor="middle">
+    <circle class="result" cx="655" cy="251" r="20"/><text class="total" x="655" y="258">5</text>
+    <circle class="result" cx="880" cy="311" r="20"/><text class="total" x="880" y="318">12</text>
+  </g>
+  <path class="end" d="M682 235v32 M907 295v32"/>
+  <text x="702" y="257" class="sub">Total and completion</text>
+  <text x="635" y="300" text-anchor="end" class="sub">Still counting</text>
+  <path d="M645 361l20 20m0 -20l-20 20" stroke="#a02a3f" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="702" y="377" class="sub">Error</text>
+  <path d="M647 444l16 -26" class="end"/>
+  <text x="702" y="437" class="sub">Silent cancellation</text>
+  <circle class="result" cx="40" cy="498" r="10"/><path class="end" d="M57 488v20"/>
+  <text x="73" y="504" class="sub">The display receives the total and completion at the same instant, in that order.</text>
+</svg>
