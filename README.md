@@ -43,7 +43,7 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-20 · RxJS Operator Responsibilities](docs/CF-20.md) uses [eight questions](docs/CF-20.md#eight-questions-for-choosing-an-operator) to navigate 42 Toolbox intentions. Follow a reading as a Data Message, a Control Signal or both. [Move a sharing boundary](docs/CF-20.md#who-owns-the-running-total) and predict whether a late observer will see 5, 3 or an immediate replay of 2.
 
-[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
+[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Compare [`snapshot` and `hold`](docs/CF-21.md#snapshot-and-hold-in-rxjs) in the [interactive Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox#frp-combinators). Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
 
 ## Mission
 
@@ -149,7 +149,7 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [six CF-21 checks](examples/CF-21.test.mts) in virtual time. Change the order of a click and a move, disconnect the last display or compare two ways to derive a pair from one reading.
+After `npm ci`, run the [eight CF-21 checks](examples/CF-21.test.mts) in virtual time. Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay or change the order of a click and a move.
 
 ```bash
 npm run test:cf21

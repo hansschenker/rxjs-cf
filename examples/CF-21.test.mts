@@ -4,7 +4,8 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 import { deepStrictEqual as equal } from 'node:assert'
 import {
-  combineLatest, map, type Observable, shareReplay, startWith, Subject, withLatestFrom
+  combineLatest, map, sample, shareReplay, startWith, Subject, withLatestFrom,
+  type MonoTypeOperatorFunction, type Observable, type OperatorFunction
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
 
@@ -14,13 +15,20 @@ equal(require('rxjs/package.json').version, '7.8.2')
 const clock = () => new TestScheduler((actual, expected) => equal(actual, expected))
 const places = { h: 'Home', a: 'A', b: 'B', c: 'C' }
 
-const ballPosition = (position$: Observable<string>, click$: Observable<unknown>) =>
-  click$.pipe(
-    withLatestFrom(position$),
-    map(([, position]) => position),
-    startWith('Home'),
+const snapshot = <V,>(value$: Observable<V>): OperatorFunction<unknown, V> =>
+  trigger$ => trigger$.pipe(
+    withLatestFrom(value$),
+    map(([, value]) => value)
+  )
+
+const hold = <V,>(initial: V): MonoTypeOperatorFunction<V> =>
+  events$ => events$.pipe(
+    startWith(initial),
     shareReplay({ bufferSize: 1, refCount: true })
   )
+
+const ballPosition = (position$: Observable<string>, click$: Observable<unknown>) =>
+  click$.pipe(snapshot(position$), hold('Home'))
 
 test('1 · A click before the first position is ignored', () => {
   clock().run(({ hot, expectObservable }) => {
@@ -85,5 +93,30 @@ test('5 · One projection keeps the reading and its double consistent', () => {
     const pairs = { a: [1, 2], x: [2, 2], b: [2, 4] }
     expectObservable(separate$).toBe('-a-(xb)-|', pairs)
     expectObservable(together$).toBe('-a-b----|', pairs)
+  })
+})
+
+test('6 · Repeated clicks select A each time with snapshot and only once with sample', () => {
+  clock().run(({ hot, expectObservable }) => {
+    const position$ = hot('-a-----b---|', places)
+    const click$    = hot('---xxx---x-|')
+    expectObservable(click$.pipe(snapshot(position$))).toBe('---aaa---b-|', places)
+    expectObservable(position$.pipe(sample(click$))).toBe('---a-----b-|', places)
+  })
+})
+
+test('6 · Placing startWith after replay gives a late display Home before A', () => {
+  clock().run(({ hot, expectObservable }) => {
+    const selected$ = hot('---a------b|', places)
+    const sharedHome$ = selected$.pipe(hold('Home'))
+    const privateHome$ = selected$.pipe(
+      shareReplay({ bufferSize: 1, refCount: true }),
+      startWith('Home')
+    )
+    expectObservable(sharedHome$).toBe('h--a------b|', places)
+    expectObservable(privateHome$).toBe('h--a------b|', places)
+    // Both values inside (ha) arrive at 6 ms. Both displays see B at 10 ms.
+    expectObservable(sharedHome$, '------^').toBe('------a---b|', places)
+    expectObservable(privateHome$, '------^').toBe('------(ha)b|', places)
   })
 })
