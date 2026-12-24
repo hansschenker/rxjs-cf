@@ -334,3 +334,20 @@ for (const current of [false, true]) {
     equal(connections.B, [[0, 6], [3, 6]])
   })
 }
+
+test('13 · Halfway through a cycle, the held sample and the spring disagree', () => {
+  // Same initial conditions as experiment 8. Here the exact solution supplies the samples.
+  const positionAt = (seconds: number) => -Math.cos(4 * seconds)
+  const period = Math.PI / 2
+  clock().run(({ hot, expectObservable, expectSubscriptions }) => {
+    // Delivery times are virtual milliseconds. The payloads are seconds of model time.
+    const end$ = hot('----e|', { e: period })
+    const halfway$ = hot('--h--|', { h: period / 2 })
+    const display$ = end$.pipe(map(positionAt), hold(positionAt(0)))
+
+    expectObservable(display$).toBe('a---a|', { a: -1 })
+    expectObservable(halfway$.pipe(snapshot(display$))).toBe('--a--|', { a: -1 })
+    expectObservable(halfway$.pipe(map(positionAt))).toBe('--b--|', { b: 1 })
+    expectSubscriptions(end$.subscriptions).toBe('^----!')
+  })
+})

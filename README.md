@@ -45,7 +45,7 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-20 · RxJS Operator Responsibilities](docs/CF-20.md) uses [eight questions](docs/CF-20.md#eight-questions-for-choosing-an-operator) to navigate 42 Toolbox intentions. Follow a reading as a Data Message, a Control Signal or both. [Move a sharing boundary](docs/CF-20.md#who-owns-the-running-total) and predict whether a late observer will see 5, 3 or an immediate replay of 2.
 
-[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Compare [`snapshot` and `hold`](docs/CF-21.md#snapshot-and-hold-in-rxjs) with [`integral`](docs/CF-21.md#integral-in-rxjs) in the [interactive Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox#frp-combinators). Release [the ball on a spring](docs/CF-21.md#follow-mouse-on-spring-motion) and see why it keeps moving after the mouse stops. Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
+[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Compare [`snapshot` and `hold`](docs/CF-21.md#snapshot-and-hold-in-rxjs) with [`integral`](docs/CF-21.md#integral-in-rxjs) in the [interactive Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox#frp-combinators). Release [the ball on a spring](docs/CF-21.md#follow-mouse-on-spring-motion) and see why it keeps moving after the mouse stops. [What can two observations tell us about the motion between them?](docs/CF-21.md#continuous-time-behaviors-and-event-streams) Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
 
 ## Mission
 
@@ -151,7 +151,7 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [eighteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
+After `npm ci`, run the [nineteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
 
 What can two displays share? Compare [reactive values and Transformers](docs/CF-21.md#two-ways-to-compose). Build a position calculation with [serial composition](docs/CF-21.md#serial-composition), then use it for a ball and a car in [parallel](docs/CF-21.md#parallel-composition). Predict which ball position `zip` and `combineLatest` pair with the car at 4 ms. In [experiment 12](docs/CF-21.md#order-and-structure), check what a display receives at 3 ms when the viewer switches players.
 
