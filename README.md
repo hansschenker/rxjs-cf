@@ -151,9 +151,11 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [nineteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
+After `npm ci`, run all 24 CF-21 checks. [Experiments 1–13](examples/CF-21.test.mts) start with 19 checks on chosen histories. Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
 
 What can two displays share? Compare [reactive values and Transformers](docs/CF-21.md#two-ways-to-compose). Build a position calculation with [serial composition](docs/CF-21.md#serial-composition), then use it for a ball and a car in [parallel](docs/CF-21.md#parallel-composition). Predict which ball position `zip` and `combineLatest` pair with the car at 4 ms. In [experiment 12](docs/CF-21.md#order-and-structure), check what a display receives at 3 ms when the viewer switches players.
+
+[QuickCheck-style property-based testing and invariants](docs/CF-21.md#quickcheck-style-property-based-testing-and-invariants) ask whether the same rules hold across many histories. [Experiments 14–18](examples/CF-21.quickcheck.test.mts) add five checks with fast-check 4.3.0. Three compare 1,000 generated cases each against the specification. Two look for a lost selection and a mixed pair, then replay the counterexamples. Both can hide behind a correct final value.
 
 ```bash
 npm run test:cf21

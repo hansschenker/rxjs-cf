@@ -9,13 +9,14 @@
     "example:lifetime": "tsc -p tsconfig.rxjs.json && node examples/CF-07.mjs",
     "test": "npm run test:model && npm run test:native",
     "test:cf20": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-20.test.mts && node --test dist-native/CF-20.test.mjs",
-    "test:cf21": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-21.test.mts && node --test dist-native/CF-21.test.mjs"
+    "test:cf21": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-21.test.mts examples/CF-21.quickcheck.test.mts && node --test dist-native/CF-21.test.mjs dist-native/CF-21.quickcheck.test.mjs"
   },
   "dependencies": {
     "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
+    "fast-check": "4.3.0",
     "typescript": "5.8.3"
   },
   "engines": {

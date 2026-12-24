@@ -453,6 +453,8 @@ Suppose a recorder needs the ball’s position and a car needs its own position.
 
 What if the viewer chooses one player at a time? [CF-15](CF-15.md#order-and-structure) distinguishes the order of a connection from the structure of the workflow. In [CF-21](CF-21.md#static-descriptions-and-dynamic-branches), both displays emit numbers. One keeps listening to both players. The other changes its subscription when the viewer changes players. With a current position available on connection, the two displays can show identical numbers while using different connections.
 
+Can a display at A tell us how often the user selected A? [The five property-based experiments](CF-21.md#five-typescript-experiments-with-generated-histories) connect [CF-06’s verification question](CF-06.md#4-what-must-be-verified) to the ball. One report followed by two clicks reveals a lost selection. To see it, we have to count the deliveries.
+
 > **Functional Programming makes functions first-class values. Functional Reactive Programming makes change over time a first-class value.**
 
 ## 3. What we have ultimately discovered
@@ -505,4 +507,4 @@ And in the spirit of the paradox we discovered during our RxJS Minimal research,
 
 Research direction by Hans Schenker. Synthesis developed with [ChatGPT](https://chatgpt.com/) (OpenAI) as AI co-author.
 
-[Conceptual Foundations index](../README.md) · [CF-12 and CF-13 executable examples](../examples/CF-12-13.test.mjs) · [CF-14 executable examples](../examples/CF-14.test.mjs) · [CF-15 Apple Conveyor](../examples/CF-15.mjs) · [CF-15 verification tests](../examples/CF-15.test.mjs) · [CF-16 verification tests](../examples/CF-16.test.mjs) · [CF-17 demonstration](../examples/CF-17.mjs) · [CF-17 verification tests](../examples/CF-17.test.mjs) · [CF-18 demonstration](../examples/CF-18.mjs) · [CF-18 verification tests](../examples/CF-18.test.mjs) · [CF-19 demonstration](../examples/CF-19.mjs) · [CF-19 verification tests](../examples/CF-19.test.mjs) · [CF-20 TypeScript experiments](../examples/CF-20.test.mts) · [CF-21 TypeScript experiments](../examples/CF-21.test.mts)
+[Conceptual Foundations index](../README.md) · [CF-12 and CF-13 executable examples](../examples/CF-12-13.test.mjs) · [CF-14 executable examples](../examples/CF-14.test.mjs) · [CF-15 Apple Conveyor](../examples/CF-15.mjs) · [CF-15 verification tests](../examples/CF-15.test.mjs) · [CF-16 verification tests](../examples/CF-16.test.mjs) · [CF-17 demonstration](../examples/CF-17.mjs) · [CF-17 verification tests](../examples/CF-17.test.mjs) · [CF-18 demonstration](../examples/CF-18.mjs) · [CF-18 verification tests](../examples/CF-18.test.mjs) · [CF-19 demonstration](../examples/CF-19.mjs) · [CF-19 verification tests](../examples/CF-19.test.mjs) · [CF-20 TypeScript experiments](../examples/CF-20.test.mts) · [CF-21 chosen histories](../examples/CF-21.test.mts) · [CF-21 generated histories](../examples/CF-21.quickcheck.test.mts)

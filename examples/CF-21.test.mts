@@ -8,27 +8,16 @@ import {
   BehaviorSubject, combineLatest, defer, distinctUntilChanged, filter, finalize,
   map, of, pipe, sample, scan, shareReplay, skip, startWith, Subject, switchMap,
   take, withLatestFrom, zip,
-  type MonoTypeOperatorFunction, type Observable, type OperatorFunction
+  type Observable, type OperatorFunction
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
+import { hold, snapshot } from './CF-21.combinators.mjs'
 
 const require = createRequire(import.meta.url)
 equal(require('rxjs/package.json').version, '7.8.2')
 
 const clock = () => new TestScheduler((actual, expected) => equal(actual, expected))
 const places = { h: 'Home', a: 'A', b: 'B', c: 'C' }
-
-const snapshot = <V,>(value$: Observable<V>): OperatorFunction<unknown, V> =>
-  trigger$ => trigger$.pipe(
-    withLatestFrom(value$),
-    map(([, value]) => value)
-  )
-
-const hold = <V,>(initial: V): MonoTypeOperatorFunction<V> =>
-  events$ => events$.pipe(
-    startWith(initial),
-    shareReplay({ bufferSize: 1, refCount: true })
-  )
 
 const ballPosition = (position$: Observable<string>, click$: Observable<unknown>) =>
   click$.pipe(snapshot(position$), hold('Home'))
