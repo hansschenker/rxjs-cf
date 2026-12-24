@@ -8,7 +8,8 @@
     "test:native": "tsc -p tsconfig.rxjs.json && node --test tests/native.test.mjs tests/composition.native.test.mjs tests/workflow.native.test.mjs tests/feedback.native.test.mjs tests/equivalence.native.test.mjs tests/correctness.native.test.mjs tests/lifetime.native.test.mjs",
     "example:lifetime": "tsc -p tsconfig.rxjs.json && node examples/CF-07.mjs",
     "test": "npm run test:model && npm run test:native",
-    "test:cf20": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-20.test.mts && node --test dist-native/CF-20.test.mjs"
+    "test:cf20": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-20.test.mts && node --test dist-native/CF-20.test.mjs",
+    "test:cf21": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-21.test.mts && node --test dist-native/CF-21.test.mjs"
   },
   "dependencies": {
     "rxjs": "7.8.2"

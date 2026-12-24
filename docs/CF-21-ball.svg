@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500" role="img" lang="en" aria-labelledby="title desc">
+  <title id="title">Why does a new display show A when the mouse is at B?</title>
+  <desc id="desc">The mouse reports A, B and C at 1, 5 and 9 ms. Clicks at 3 and 7 ms select A and B. The ball starts at Home and stays at the last selected position. The second display joins at 6 ms and receives A immediately. Both displays receive B at 7 ms and completion at 11 ms.</desc>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#27223d;font-size:18px}
+    .heading{font-size:27px;font-weight:700}
+    .label{font-weight:600}
+    .small{font-size:16px;fill:#5e5971}
+    .lane{stroke:#867d99;stroke-width:1.6}
+    .guide{stroke:#c4bcd1;stroke-width:1.2;stroke-dasharray:4 5}
+    .dot{fill:#662b88}
+    .letter{fill:#fff;font-weight:700}
+    .accent{fill:#03665f;font-weight:700}
+    .finish{stroke:#27223d;stroke-width:3}
+  </style>
+  <rect width="1040" height="500" rx="18" fill="#fcfbff"/>
+  <text x="30" y="45" class="heading">The mouse moves. The click chooses. The ball stays.</text>
+  <text x="30" y="78" class="small">At 6 ms a second display joins the same workflow. Which position will it receive?</text>
+  <path class="guide" d="M224 130V430 M292 130V430 M428 130V430 M564 130V430 M700 130V430 M836 130V430 M972 130V430"/>
+  <path d="M632 129V426" stroke="#078776" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="30" y="120" class="small">Time (ms)</text>
+  <g text-anchor="middle">
+    <text x="224" y="120" class="small">0</text><text x="292" y="120" class="small">1</text>
+    <text x="428" y="120" class="small">3</text><text x="564" y="120" class="small">5</text>
+    <text x="632" y="120" class="accent">6</text><text x="700" y="120" class="small">7</text>
+    <text x="836" y="120" class="small">9</text><text x="972" y="120" class="small">11</text>
+  </g>
+  <g class="label">
+    <text x="30" y="167">Mouse reports</text><text x="30" y="224">Clicks</text>
+    <text x="30" y="286">Ball position</text><text x="30" y="352">First display</text><text x="30" y="412">Second display</text>
+  </g>
+  <path class="lane" d="M224 161H972 M224 218H972 M224 346H972 M632 406H972"/>
+  <g fill="#ede3f5" stroke="#662b88" stroke-width="2">
+    <circle cx="292" cy="161" r="17"/><circle cx="564" cy="161" r="17"/><circle cx="836" cy="161" r="17"/>
+  </g>
+  <g fill="#aa3d15">
+    <path d="M428 205l13 13-13 13-13-13z M700 205l13 13-13 13-13-13z"/>
+  </g>
+  <rect x="224" y="256" width="204" height="48" fill="#e5e0ed"/>
+  <rect x="428" y="256" width="272" height="48" fill="#c1eee3"/>
+  <rect x="700" y="256" width="272" height="48" fill="#e1d2f0"/>
+  <g text-anchor="middle" class="label">
+    <text x="292" y="167">A</text><text x="564" y="167">B</text><text x="836" y="167">C</text>
+    <text x="326" y="286">Home</text><text x="564" y="286">A</text><text x="836" y="286">B</text>
+  </g>
+  <g class="dot">
+    <rect x="185" y="329" width="78" height="34" rx="17"/>
+    <circle cx="428" cy="346" r="17"/><circle cx="700" cy="346" r="17"/>
+    <circle cx="700" cy="406" r="17"/>
+  </g>
+  <circle cx="632" cy="406" r="18" fill="#03665f"/>
+  <g text-anchor="middle">
+    <text x="224" y="352" class="letter">Home</text><text x="428" y="352" class="letter">A</text>
+    <text x="700" y="352" class="letter">B</text><text x="632" y="412" class="letter">A</text>
+    <text x="700" y="412" class="letter">B</text>
+  </g>
+  <text x="598" y="412" class="accent" text-anchor="end">joins and receives A</text>
+  <path class="finish" d="M972 205V231 M972 333V359 M972 393V419"/>
+  <text x="30" y="469" class="small">The band shows where the ball is. Dots show individual deliveries. Vertical end marks indicate completion.</text>
+</svg>

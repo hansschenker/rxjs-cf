@@ -5,17 +5,19 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
-## CF-01 to CF-20 at a glance
+## CF-01 to CF-21 at a glance
 
-[The most important insights into the inner workings of RxJS](docs/CF-01-20-INSIGHTS.md) summarizes **20 foundations** and draws **16 insights** across the series. The [sixteenth insight](docs/CF-01-20-INSIGHTS.md#insight-16--who-receives-completion) follows two counters that both reach 5. Why does only one display receive the total?
+[The most important insights into the inner workings of RxJS](docs/CF-01-21-INSIGHTS.md) summarizes **21 foundations** and draws **17 insights** across the series. The [seventeenth insight](docs/CF-01-21-INSIGHTS.md#insight-17--which-position-does-the-display-remember) asks how a display can receive A when the mouse is at B.
 
-The [fifteenth insight](docs/CF-01-20-INSIGHTS.md#insight-15--one-click-can-carry-a-message-and-act-as-a-signal) follows a single click. How can it report a coordinate and finish a batch of apples?
+The [sixteenth insight](docs/CF-01-21-INSIGHTS.md#insight-16--who-receives-completion) follows two counters that both reach 5. Why does only one display receive the total?
 
-The [fourteenth insight](docs/CF-01-20-INSIGHTS.md#insight-14--when-does-zero-count-as-a-reading) asks why two displays can each receive zero and finish when only one reader has connected.
+The [fifteenth insight](docs/CF-01-21-INSIGHTS.md#insight-15--one-click-can-carry-a-message-and-act-as-a-signal) follows a single click. How can it report a coordinate and finish a batch of apples?
 
-The [thirteenth insight](docs/CF-01-20-INSIGHTS.md#insight-13--how-far-does-an-early-stop-travel) asks why two displays can each receive a single value while their readers send 1 and 100 entries respectively.
+The [fourteenth insight](docs/CF-01-21-INSIGHTS.md#insight-14--when-does-zero-count-as-a-reading) asks why two displays can each receive zero and finish when only one reader has connected.
 
-The [twelfth insight](docs/CF-01-20-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-20-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
+The [thirteenth insight](docs/CF-01-21-INSIGHTS.md#insight-13--how-far-does-an-early-stop-travel) asks why two displays can each receive a single value while their readers send 1 and 100 entries respectively.
+
+The [twelfth insight](docs/CF-01-21-INSIGHTS.md#insight-12--a-single-workflow-can-both-pull-and-push) follows a search app as it reacts to a keystroke, pulls matches from a local index and pushes suggestions to a display. The [eleventh insight](docs/CF-01-21-INSIGHTS.md#insight-11--sharing-the-work-and-sharing-the-count-are-separate-decisions) follows two displays that see the same apple at the same instant. How can one show 2 and the other show 1?
 
 Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) contributed as AI co-author of this synthesis.
 
@@ -40,6 +42,8 @@ What can still happen after an input completes? Compare [nine frugal operators](
 [The Three Responsibilities of Reactive Communication](docs/CF-19.md#the-three-responsibilities-of-reactive-communication) distinguish Data Messages, Control Signals and Lifecycle Signals. Compare [six origins of Control Signals](docs/CF-19.md#origins-of-control-signals) with [13 control decisions](docs/CF-19.md#what-can-act-as-a-control-signal), then follow [two inspections through `concatMap`](docs/CF-19.md#one-completion-two-responsibilities). What starts B after the reader has already finished?
 
 [CF-20 · RxJS Operator Responsibilities](docs/CF-20.md) uses [eight questions](docs/CF-20.md#eight-questions-for-choosing-an-operator) to navigate 42 Toolbox intentions. Follow a reading as a Data Message, a Control Signal or both. [Move a sharing boundary](docs/CF-20.md#who-owns-the-running-total) and predict whether a late observer will see 5, 3 or an immediate replay of 2.
+
+[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
 
 ## Mission
 
@@ -94,6 +98,8 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 
 - **CF-20 — [RxJS Operator Responsibilities](docs/CF-20.md)** — Which decision does an operator make? Which event activates it? Compare iteration, transformation, selection, accumulation, segmentation, coordination, emission and distribution. Proposed, independent review pending.
 
+- **CF-21 — [Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md)** — How does a click become a position that remains visible between clicks? Compare an Event with a Behavior and test who owns the remembered value. Proposed, independent review pending.
+
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
@@ -141,6 +147,12 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 
 ```bash
 npm run test:cf20
+```
+
+After `npm ci`, run the [six CF-21 checks](examples/CF-21.test.mts) in virtual time. Change the order of a click and a move, disconnect the last display or compare two ways to derive a pair from one reading.
+
+```bash
+npm run test:cf21
 ```
 
 ## CF-01 artifacts
@@ -198,7 +210,7 @@ npm run test:cf20
 
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. Run the CF-01 through CF-07 suites with `npm test`, the CF-12 through CF-19 examples with `node --test examples/*.test.mjs` and the CF-20 TypeScript experiments with `npm run test:cf20`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. Run the CF-01 through CF-07 suites with `npm test`, the CF-12 through CF-19 examples with `node --test examples/*.test.mjs` and the CF-20 and CF-21 TypeScript experiments with `npm run test:cf20` and `npm run test:cf21`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
 
 ## Related repositories
 
