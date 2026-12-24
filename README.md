@@ -43,7 +43,7 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-20 · RxJS Operator Responsibilities](docs/CF-20.md) uses [eight questions](docs/CF-20.md#eight-questions-for-choosing-an-operator) to navigate 42 Toolbox intentions. Follow a reading as a Data Message, a Control Signal or both. [Move a sharing boundary](docs/CF-20.md#who-owns-the-running-total) and predict whether a late observer will see 5, 3 or an immediate replay of 2.
 
-[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Compare [`snapshot` and `hold`](docs/CF-21.md#snapshot-and-hold-in-rxjs) in the [interactive Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox#frp-combinators). Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
+[CF-21 · Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md) follows Gergely Patai’s [video](https://www.youtube.com/watch?v=_BICQhz6tkM) and [slides](https://github.com/cobbpg/frp-intro/blob/gh-pages/index.html). Pause [the ball at 6 ms](docs/CF-21.md#the-ball-at-6-ms). Which position will a new display receive? Compare [`snapshot` and `hold`](docs/CF-21.md#snapshot-and-hold-in-rxjs) with [`integral`](docs/CF-21.md#integral-in-rxjs) in the [interactive Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox#frp-combinators). Release [the ball on a spring](docs/CF-21.md#follow-mouse-on-spring-motion) and see why it keeps moving after the mouse stops. Then see [how two pure calculations can give an inconsistent pair](docs/CF-21.md#one-reading-two-consequences).
 
 ## Mission
 
@@ -98,7 +98,7 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 
 - **CF-20 — [RxJS Operator Responsibilities](docs/CF-20.md)** — Which decision does an operator make? Which event activates it? Compare iteration, transformation, selection, accumulation, segmentation, coordination, emission and distribution. Proposed, independent review pending.
 
-- **CF-21 — [Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md)** — How does a click become a position that remains visible between clicks? Compare an Event with a Behavior and test who owns the remembered value. Proposed, independent review pending.
+- **CF-21 — [Functional Reactive Programming: Values, Events and Behaviors](docs/CF-21.md)** — How does a click become a position that remains visible between clicks? Compare holding a selection with integrating velocity as a spring pulls the ball toward the pointer. Proposed, independent review pending.
 
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
@@ -149,7 +149,7 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [eight CF-21 checks](examples/CF-21.test.mts) in virtual time. Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay or change the order of a click and a move.
+After `npm ci`, run the [eleven CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
 
 ```bash
 npm run test:cf21

@@ -30,7 +30,7 @@ A workflow can complete before it connects to its data source. Another can start
 | [CF-18](CF-18.md) | The Fundamental Reactive Computation Model | A state transition can carry across languages while the rules for announcing state and opening connections differ. |
 | [CF-19](CF-19.md) | Messages and Signals in Reactive Computation | The same click supplies a coordinate to one receiver and decides when another receiver finishes. |
 | [CF-20](CF-20.md) | RxJS Operator Responsibilities | State can reach a result without the observer ever receiving it. Follow the decision that releases the result. |
-| [CF-21](CF-21.md) | Functional Reactive Programming: Values, Events and Behaviors | An Event tells us when a position was selected. A Behavior tells us where the ball is between selections. |
+| [CF-21](CF-21.md) | Functional Reactive Programming: Values, Events and Behaviors | An Event tells us when a position was selected. A Behavior describes where the ball is over time, whether it stays put or moves on a spring. |
 
 The [original synthesis](CF-SYNTHESIS.md#acceptance-record) records acceptance of CF-01 through CF-06. [CF-07](CF-07.md) extends that foundation by asking what happens to work that has already been accepted when the input closes.
 
@@ -442,6 +442,10 @@ At 3 ms a click selects A. At 5 ms the mouse moves to B. A second display connec
 [CF-10](CF-10.md#3-from-structure-to-behavior) established which input triggers a selection. [CF-21](CF-21.md#the-ball-at-6-ms) asks what remains true after it. The mouse report supplies a candidate. A click commits a selection. Replay gives a newcomer the latest selection. Each decision answers a different question.
 
 Disconnect the last display before the clicks end. With reference counting enabled, this example releases both input connections and its remembered values. [Experiment 3](CF-21.md#6-verification) shows what survives when the display returns.
+
+Now attach the ball to the pointer [with a spring](CF-21.md#follow-mouse-on-spring-motion). Keep the pointer still. Every frame supplies another interval over which acceleration changes velocity and velocity changes position. After one undamped cycle the ball is back where it started. Its position has returned to the original value, but the distance it has travelled has grown.
+
+> **HOLD remembers the latest value. INTEGRAL remembers the accumulated effect of a value over time.**
 
 > **Functional Programming makes functions first-class values. Functional Reactive Programming makes change over time a first-class value.**
 
