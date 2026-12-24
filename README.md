@@ -23,6 +23,8 @@ Hans Schenker directed the research. [ChatGPT](https://chatgpt.com/) (OpenAI) co
 
 [CF-15](docs/CF-15.md) follows one Apple Conveyor across several subscriptions. Compare one washing place with two, then try the [code review exercise](docs/CF-15.md#code-review-exercise). Why can a workflow report success when its second request should have stopped it?
 
+[Order and structure](docs/CF-15.md#order-and-structure) asks what flows through a connection and which computations can change. Start with [three everyday examples of static structure](docs/CF-15.md#three-everyday-uses-of-static-structure). Then [switch the player on a display](docs/CF-21.md#static-descriptions-and-dynamic-branches). Can two displays show identical numbers while listening to different sources?
+
 [Policies as Explicit Decisions](docs/CF-15.md#5-policies-as-explicit-decisions) follows a Live Search query while it waits for silence and while its request runs. How can the very signal that stops input start a search?
 
 [CF-16 · RxJS Observable as a Communication Protocol](docs/CF-16.md) asks who initiates the next exchange and who can end it. If a request takes 200 ms and another arrives after 50 ms, [how long do they overlap](docs/CF-16.md#does-concurrency-imply-time)?
@@ -104,9 +106,9 @@ Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node -
 
 Run the [seven CF-14 examples](examples/CF-14.test.mjs) with `node --test examples/CF-14.test.mjs` after `npm ci`. The tests track predicate calls, deliveries and subscription lifetimes.
 
-After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run the [14 verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check sharing, capacity, cancellation and the three request workflows in virtual time.
+After `npm ci`, run the [CF-15 Apple Conveyor](examples/CF-15.mjs) with `node examples/CF-15.mjs`. Run the [19 verification tests](examples/CF-15.test.mjs) with `node --test examples/CF-15.test.mjs` to check sharing, capacity, cancellation, order and structure, and the three request workflows.
 
-Run the [Live Search demonstration](examples/CF-15-Live-Search.mjs) with `node examples/CF-15-Live-Search.mjs`. The [18 Live Search tests](examples/CF-15-Live-Search.test.mjs) check which requests start, which finish and what the view receives. Run all 32 CF-15 tests together with the following command.
+Run the [Live Search demonstration](examples/CF-15-Live-Search.mjs) with `node examples/CF-15-Live-Search.mjs`. The [18 Live Search tests](examples/CF-15-Live-Search.test.mjs) check which requests start, which finish and what the view receives. Run all 37 CF-15 tests together with the following command.
 
 ```bash
 node --test examples/CF-15.test.mjs examples/CF-15-Live-Search.test.mjs
@@ -149,9 +151,9 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [sixteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
+After `npm ci`, run the [eighteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
 
-What can two displays share? Compare [reactive values and Transformers](docs/CF-21.md#two-ways-to-compose). Build a position calculation with [serial composition](docs/CF-21.md#serial-composition), then use it for a ball and a car in [parallel](docs/CF-21.md#parallel-composition). Predict which ball position `zip` and `combineLatest` pair with the car at 4 ms.
+What can two displays share? Compare [reactive values and Transformers](docs/CF-21.md#two-ways-to-compose). Build a position calculation with [serial composition](docs/CF-21.md#serial-composition), then use it for a ball and a car in [parallel](docs/CF-21.md#parallel-composition). Predict which ball position `zip` and `combineLatest` pair with the car at 4 ms. In [experiment 12](docs/CF-21.md#order-and-structure), check what a display receives at 3 ms when the viewer switches players.
 
 ```bash
 npm run test:cf21

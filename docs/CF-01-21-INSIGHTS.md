@@ -429,7 +429,7 @@ The accumulator has enough information in both cases. Its emission policy requir
 
 ### Insight 17 — Which position does the display remember?
 
-*CF-01, CF-07, CF-10, CF-14, CF-19, CF-20, CF-21*
+*CF-01, CF-07, CF-10, CF-14, CF-15, CF-19, CF-20, CF-21*
 
 At 3 ms a click selects A. At 5 ms the mouse moves to B. A second display connects at 6 ms. Three observations can all be true at that instant.
 
@@ -450,6 +450,8 @@ Now attach the ball to the pointer [with a spring](CF-21.md#follow-mouse-on-spri
 Suppose a recorder needs the ball’s position and a car needs its own position. Give the recorder the same held Observable as the display. Give the car the same [velocity-to-position transformation](CF-21.md#two-ways-to-compose) with its own input. The first decision shares a running calculation. The second reuses a rule with fresh state.
 
 [Serial composition](CF-21.md#serial-composition) connects the integral to the held position. [Parallel composition](CF-21.md#parallel-composition) lets the car and ball advance independently. If a display needs one pair of positions, it must also choose which observations belong together.
+
+What if the viewer chooses one player at a time? [CF-15](CF-15.md#order-and-structure) distinguishes the order of a connection from the structure of the workflow. In [CF-21](CF-21.md#static-descriptions-and-dynamic-branches), both displays emit numbers. One keeps listening to both players. The other changes its subscription when the viewer changes players. With a current position available on connection, the two displays can show identical numbers while using different connections.
 
 > **Functional Programming makes functions first-class values. Functional Reactive Programming makes change over time a first-class value.**
 

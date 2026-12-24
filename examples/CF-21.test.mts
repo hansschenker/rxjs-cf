@@ -5,8 +5,9 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 import { deepStrictEqual as equal, ok } from 'node:assert'
 import {
-  combineLatest, filter, map, of, pipe, sample, scan, shareReplay, skip, startWith,
-  Subject, take, withLatestFrom, zip,
+  BehaviorSubject, combineLatest, defer, distinctUntilChanged, filter, finalize,
+  map, of, pipe, sample, scan, shareReplay, skip, startWith, Subject, switchMap,
+  take, withLatestFrom, zip,
   type MonoTypeOperatorFunction, type Observable, type OperatorFunction
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
@@ -290,3 +291,46 @@ test('11 · At 4 ms zip pairs by occurrence, while combineLatest pairs by recenc
     expectSubscriptions(carVelocity$.subscriptions).toBe('^--------!')
   })
 })
+
+for (const current of [false, true]) {
+  const source = current ? 'BehaviorSubject(0)' : 'Subject'
+  test('12 · Fixed and switched displays select B at 3 ms with ' + source + ' sources', () => {
+    const scheduler = clock()
+    const connections: Record<'A' | 'B', [number, number][]> = { A: [], B: [] }
+    scheduler.run(({ hot, expectObservable, expectSubscriptions }) => {
+      const selected$ = hot<'A' | 'B'>('a--b---', { a: 'A', b: 'B' })
+      const a = current ? new BehaviorSubject(0) : new Subject<number>()
+      const b = current ? new BehaviorSubject(0) : new Subject<number>()
+
+      // Record each connection at the player boundary, including when it closes.
+      const track = (id: 'A' | 'B', reports: Observable<number>) => defer(() => {
+        const start = scheduler.frame
+        return reports.pipe(finalize(() => connections[id].push([start, scheduler.frame])))
+      })
+      const a$ = track('A', a)
+      const b$ = track('B', b)
+      const fixed$ = combineLatest([selected$, a$, b$]).pipe(
+        map(([id, x, y]) => id === 'A' ? x : y),
+        distinctUntilChanged()
+      )
+      const dynamic$ = selected$.pipe(
+        switchMap(id => id === 'A' ? a$ : b$),
+        distinctUntilChanged()
+      )
+
+      scheduler.schedule(() => b.next(50), 1)
+      scheduler.schedule(() => a.next(10), 2)
+      scheduler.schedule(() => a.next(11), 4)
+      scheduler.schedule(() => b.next(51), 5)
+
+      const positions = { h: 0, x: 10, y: 50, z: 51 }
+      const display = '^-----!' // Both displays disconnect at 6 ms.
+      expectObservable(fixed$, display).toBe(current ? 'h-xy-z' : '--xy-z', positions)
+      expectObservable(dynamic$, display).toBe(current ? 'h-xy-z' : '--x--z', positions)
+      expectSubscriptions(selected$.subscriptions).toBe([display, display])
+    })
+    // The switched A connection closes first. The fixed display retains both.
+    equal(connections.A, [[0, 3], [0, 6]])
+    equal(connections.B, [[0, 6], [3, 6]])
+  })
+}

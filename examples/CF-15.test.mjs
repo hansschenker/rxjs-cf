@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  NEVER, TimeoutError, catchError, concatAll, concatMap, defer, finalize, map,
-  mergeMap, of, repeat, retry, share, startWith, switchMap, take, tap,
+  NEVER, TimeoutError, catchError, concatAll, concatMap, debounce, defer, filter, finalize, map,
+  mergeMap, of, repeat, retry, share, startWith, switchAll, switchMap, take, tap,
   throwError, timeout
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
@@ -219,6 +219,71 @@ test('CF-15 • repeat and retry reactivate upstream under one downstream subscr
   const load = n => n === 1 ? throwError(() => new Error('offline')) : of('A')
   assert.deepEqual(run(load, retry(1)), {
     activations: 2, events: ['A', 'complete']
+  })
+})
+
+test('CF-15 • a fixed first-order pipeline doubles only the even numbers', () => {
+  const accepted = [], results = []
+  const result$ = of(1, 2, 3, 4).pipe(
+    filter(n => n % 2 === 0),
+    tap(n => accepted.push(n)),
+    map(n => n * 2)
+  )
+  assert.deepEqual(accepted, [])
+  result$.subscribe(n => results.push(n))
+  assert.deepEqual(accepted, [2, 4])
+  assert.deepEqual(results, [4, 8])
+})
+
+// Order and structure. Reuse the two live position sources from CF-21, experiment 12.
+const playerInputs = hot => {
+  const selected$ = hot('a--b----|', { a: 'A', b: 'B' })
+  const a$ = hot('--x-y---', { x: 10, y: 11 })
+  const b$ = hot('-u---v--', { u: 50, v: 51 })
+  const positionsFor = id => id === 'A' ? a$ : b$
+  return { selected$, a$, b$, positionsFor }
+}
+
+test('CF-15 • a higher-order output can deliver two descriptions without connecting either player', () => {
+  virtualTime((_, { hot, expectSubscriptions, flush }) => {
+    const { selected$, a$, b$, positionsFor } = playerInputs(hot)
+    const descriptions = []
+    selected$.pipe(map(positionsFor)).subscribe(source => descriptions.push(source))
+    expectSubscriptions(a$.subscriptions).toBe([])
+    expectSubscriptions(b$.subscriptions).toBe([])
+    flush()
+    assert.equal(descriptions.length, 2)
+    assert.equal(descriptions[0], a$)
+    assert.equal(descriptions[1], b$)
+  })
+})
+
+for (const [name, follow] of [
+  ['map + switchAll', (ids$, lookup) => ids$.pipe(map(lookup), switchAll())],
+  ['switchMap', (ids$, lookup) => ids$.pipe(switchMap(lookup))]
+]) {
+  test('CF-15 • ' + name + ' returns numbers and replaces the active Branch at 3 ms', () => {
+    virtualTime((_, { hot, expectObservable, expectSubscriptions }) => {
+      const { selected$, a$, b$, positionsFor } = playerInputs(hot)
+      const position$ = follow(selected$, positionsFor)
+      expectObservable(position$, '^-----!').toBe('--x--v', { x: 10, v: 51 })
+      expectSubscriptions(selected$.subscriptions).toBe('^-----!')
+      expectSubscriptions(a$.subscriptions).toBe('^--!')
+      expectSubscriptions(b$.subscriptions).toBe('---^--!')
+    })
+  })
+}
+
+test('CF-15 • debounce replaces a control subscription while the input and output carry numbers', () => {
+  virtualTime((_, { hot, cold, expectObservable, expectSubscriptions }) => {
+    const values = { a: 1, b: 2 }
+    const input$ = hot('-a-b----|', values)
+    const first$ = cold('---s|')
+    const second$ = cold('--s|')
+    const output$ = input$.pipe(debounce(n => n === 1 ? first$ : second$))
+    expectObservable(output$).toBe('-----b--|', values)
+    expectSubscriptions(first$.subscriptions).toBe('-^-!')
+    expectSubscriptions(second$.subscriptions).toBe('---^-!')
   })
 })
 
