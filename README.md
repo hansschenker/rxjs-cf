@@ -149,7 +149,9 @@ After `npm ci`, run [five CF-20 TypeScript experiments](examples/CF-20.test.mts)
 npm run test:cf20
 ```
 
-After `npm ci`, run the [eleven CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
+After `npm ci`, run the [sixteen CF-21 checks](examples/CF-21.test.mts). Compare `snapshot` with `sample` on repeated clicks, move `startWith` across replay, vary the duration of a velocity sample or follow one cycle of a spring with a fixed target.
+
+What can two displays share? Compare [reactive values and Transformers](docs/CF-21.md#two-ways-to-compose). Build a position calculation with [serial composition](docs/CF-21.md#serial-composition), then use it for a ball and a car in [parallel](docs/CF-21.md#parallel-composition). Predict which ball position `zip` and `combineLatest` pair with the car at 4 ms.
 
 ```bash
 npm run test:cf21

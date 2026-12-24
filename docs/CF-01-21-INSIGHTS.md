@@ -447,6 +447,10 @@ Now attach the ball to the pointer [with a spring](CF-21.md#follow-mouse-on-spri
 
 > **HOLD remembers the latest value. INTEGRAL remembers the accumulated effect of a value over time.**
 
+Suppose a recorder needs the ball’s position and a car needs its own position. Give the recorder the same held Observable as the display. Give the car the same [velocity-to-position transformation](CF-21.md#two-ways-to-compose) with its own input. The first decision shares a running calculation. The second reuses a rule with fresh state.
+
+[Serial composition](CF-21.md#serial-composition) connects the integral to the held position. [Parallel composition](CF-21.md#parallel-composition) lets the car and ball advance independently. If a display needs one pair of positions, it must also choose which observations belong together.
+
 > **Functional Programming makes functions first-class values. Functional Reactive Programming makes change over time a first-class value.**
 
 ## 3. What we have ultimately discovered

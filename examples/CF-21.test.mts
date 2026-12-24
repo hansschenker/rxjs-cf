@@ -1,12 +1,12 @@
 // CF-21 — Functional Reactive Programming: Values, Events and Behaviors
 // Run npm ci and npm run test:cf21. A virtual frame is one millisecond.
-// The dt payload in experiments 7 and 8 gives elapsed model time in seconds.
+// The dt payload in experiments 7–11 gives elapsed model time in seconds.
 import { test } from 'node:test'
 import { createRequire } from 'node:module'
 import { deepStrictEqual as equal, ok } from 'node:assert'
 import {
-  combineLatest, map, of, sample, scan, shareReplay, skip, startWith, Subject,
-  withLatestFrom,
+  combineLatest, filter, map, of, pipe, sample, scan, shareReplay, skip, startWith,
+  Subject, take, withLatestFrom, zip,
   type MonoTypeOperatorFunction, type Observable, type OperatorFunction
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
@@ -208,4 +208,85 @@ test('8 · With one fixed target, the ball returns home after travelling four pi
   equal(lateDistances.length, 61)
   equal(lateDistances[0], 0)
   close(lateDistances[60], distances[80] - distances[20])
+})
+
+test('9 · Serial composition passes each accepted value along without waiting for completion', () => {
+  const firstFiveDoubledEvens = pipe(
+    filter((n: number) => n % 2 === 0),
+    map(n => n * 2),
+    take(5)
+  )
+  clock().run(({ cold, expectObservable, expectSubscriptions }) => {
+    const numbers$ = cold<number>('-abcdefghijk|', {
+      a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, i: 9, j: 10, k: 11
+    })
+    expectObservable(numbers$.pipe(firstFiveDoubledEvens))
+      .toBe('--b-d-f-h-(j|)', { b: 4, d: 8, f: 12, h: 16, j: 20 })
+    expectSubscriptions(numbers$.subscriptions).toBe('^---------!')
+  })
+})
+
+const velocityToPosition: OperatorFunction<TimedValue, number> =
+  pipe(integral(10), hold(10))
+
+test('9 · Standalone pipe and Observable.pipe describe the same position trace and lifetime', () => {
+  clock().run(({ hot, expectObservable, expectSubscriptions }) => {
+    const velocity$ = hot('-a-b-c-|', steps)
+    const named$ = velocityToPosition(velocity$)
+    const inline$ = velocity$.pipe(integral(10), hold(10))
+    equal(velocity$.subscriptions, [])
+    const positions = { h: 10, x: 12, y: 16, z: 15 }
+    expectObservable(named$).toBe('hx-y-z-|', positions)
+    expectObservable(inline$).toBe('hx-y-z-|', positions)
+    expectSubscriptions(velocity$.subscriptions).toBe(['^------!', '^------!'])
+  })
+})
+
+type Ports<A, B> = readonly [Observable<A>, Observable<B>]
+
+const parallel = <A, B, C, D>(left: OperatorFunction<A, B>, right: OperatorFunction<C, D>) =>
+  ([a$, c$]: Ports<A, C>): Ports<B, D> => [left(a$), right(c$)]
+
+const trackBoth = parallel(velocityToPosition, velocityToPosition)
+
+test('10 · The ball and car reuse one transformer with independent positions and completion times', () => {
+  clock().run(({ hot, expectObservable, expectSubscriptions }) => {
+    const ballVelocity$ = hot('-a-b-c-|', steps)
+    const carVelocity$ = hot('----d----|', { d: { value: -3, dt: 1 } })
+    const [ballPosition$, carPosition$] = trackBoth([ballVelocity$, carVelocity$])
+    expectObservable(ballPosition$).toBe('hx-y-z-|', { h: 10, x: 12, y: 16, z: 15 })
+    expectObservable(carPosition$).toBe('h---p----|', { h: 10, p: 7 })
+    expectSubscriptions(ballVelocity$.subscriptions).toBe('^------!')
+    expectSubscriptions(carVelocity$.subscriptions).toBe('^--------!')
+  })
+})
+
+test('10 · A late car connection misses its first input and survives the ball display leaving', () => {
+  clock().run(({ hot, expectObservable, expectSubscriptions }) => {
+    const ballVelocity$ = hot('-a-b-c-|', steps)
+    const carVelocity$ = hot('-d----d--|', { d: { value: -3, dt: 1 } })
+    const [ballPosition$, carPosition$] = trackBoth([ballVelocity$, carVelocity$])
+    expectObservable(ballPosition$, '^---!').toBe('hx-y', { h: 10, x: 12, y: 16 })
+    expectObservable(carPosition$, '--^').toBe('--h---p--|', { h: 10, p: 7 })
+    expectSubscriptions(ballVelocity$.subscriptions).toBe('^---!')
+    expectSubscriptions(carVelocity$.subscriptions).toBe('--^------!')
+  })
+})
+
+test('11 · At 4 ms zip pairs by occurrence, while combineLatest pairs by recency', () => {
+  clock().run(({ hot, expectObservable, expectSubscriptions }) => {
+    const ballVelocity$ = hot('-a-b-c-|', steps)
+    const carVelocity$ = hot('----d----|', { d: { value: -3, dt: 1 } })
+    const [ballPosition$, carPosition$] = trackBoth([ballVelocity$, carVelocity$])
+
+    expectObservable(zip(ballPosition$, carPosition$)).toBe('h---p----|', {
+      h: [10, 10], p: [12, 7]
+    })
+    expectObservable(combineLatest([ballPosition$, carPosition$])).toBe('ha-bcd---|', {
+      h: [10, 10], a: [12, 10], b: [16, 10], c: [16, 7], d: [15, 7]
+    })
+    // The two consumers share each held position, including its upstream integral.
+    expectSubscriptions(ballVelocity$.subscriptions).toBe('^------!')
+    expectSubscriptions(carVelocity$.subscriptions).toBe('^--------!')
+  })
 })
