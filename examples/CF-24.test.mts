@@ -142,3 +142,39 @@ test('10 · Every prefix matches concatenation across 100 generated page chains'
     equal(completed, true)
   }), { numRuns: 100, seed: 24 })
 })
+
+// Level 2. Compare with check 2. The inputs and page delays stay fixed.
+test('11 · Identical list and count histories can hide six requests instead of three', () => {
+  clock().run(({ cold, expectObservable, expectSubscriptions }) => {
+    const { first, middle, last, loadPage } = fixture(cold)
+    const searches$ = of('/first')
+    const list = createResults(searches$, EMPTY, loadPage)
+    const badge = createResults(searches$, EMPTY, loadPage)
+
+    expectObservable(list.items$).toBe(history, lists)
+    expectObservable(badge.count$).toBe(history, counts)
+    expectSubscriptions(first.subscriptions).toBe(['^ 9ms !', '^ 9ms !'])
+    expectSubscriptions(middle.subscriptions).toBe(['10ms ^ 9ms !', '10ms ^ 9ms !'])
+    expectSubscriptions(last.subscriptions).toBe(['20ms ^ 9ms !', '20ms ^ 9ms !'])
+  })
+})
+
+test('12 · A badge joining at 12 ms reads the replay now or waits for its own first page', () => {
+  clock().run(({ cold, expectObservable, expectSubscriptions }) => {
+    const shared = fixture(cold)
+    const separate = fixture(cold)
+    const searches$ = of('/first')
+    const both = createResults(searches$, EMPTY, shared.loadPage)
+    const list = createResults(searches$, EMPTY, separate.loadPage)
+    const badge = createResults(searches$, EMPTY, separate.loadPage)
+
+    expectObservable(both.items$).toBe(history, lists)
+    expectObservable(list.items$).toBe(history, lists)
+    expectObservable(both.count$, '12ms ^').toBe('12ms a 7ms b 9ms (c|)', counts)
+    expectObservable(badge.count$, '12ms ^').toBe('22ms a 9ms b 9ms (c|)', counts)
+    expectSubscriptions(shared.first.subscriptions).toBe('^ 9ms !')
+    expectSubscriptions(separate.first.subscriptions).toBe(['^ 9ms !', '12ms ^ 9ms !'])
+    expectSubscriptions(shared.last.subscriptions).toBe('20ms ^ 9ms !')
+    expectSubscriptions(separate.last.subscriptions).toBe(['20ms ^ 9ms !', '32ms ^ 9ms !'])
+  })
+})

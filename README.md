@@ -51,7 +51,7 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-23 · Reactive Computation](docs/CF-23.md) connects [LINQ and Rx.NET](docs/CF-23.md#the-linq-and-rxnet-heritage) with [Behaviors and event occurrences](docs/CF-23.md#behaviors-and-event-occurrences). Delete the `x` from `Rx`. [Why might the search still run?](docs/CF-23.md#which-edits-count-as-activity) Change the order of two operators and [check the result](examples/CF-23.test.mjs).
 
-[CF-24 · The Topology of Reactive Computation](docs/CF-24.md) follows a search through [Line, Branch, Loop, Split and Join](docs/CF-24.md#five-structures). Let [`expand` follow a page link](docs/CF-24.md#pagination-with-expand) while `scan` accumulates the results. Close the list at 15 ms. [Will the count still reach five?](docs/CF-24.md#who-owns-page-two)
+[CF-24 · The Topology of Reactive Computation](docs/CF-24.md) introduces a [two-level teaching model](docs/CF-24.md#two-level-teaching-model). Follow one search through **Line, Branch and Loop**. Add **Split and Join** to see [how identical displays can hide three or six requests](docs/CF-24.md#can-identical-displays-hide-different-work). [Follow the page links with `expand`](docs/CF-24.md#pagination-with-expand) and decide [who keeps page two alive](docs/CF-24.md#who-owns-page-two).
 
 ## Mission
 
@@ -185,7 +185,7 @@ After `npm ci`, run the thirteen [CF-23 checks](examples/CF-23.test.mjs) to comp
 node --test examples/CF-23.test.mjs
 ```
 
-After `npm ci`, run the ten [CF-24 checks](examples/CF-24.test.mts), including 100 generated page chains. Replay the [pagination example](examples/CF-24.mts) with two views on one virtual clock.
+After `npm ci`, run the twelve [CF-24 checks](examples/CF-24.test.mts), including 100 generated page chains. Replay the [pagination example](examples/CF-24.mts) with two views on one virtual clock.
 
 ```bash
 npm run test:cf24
