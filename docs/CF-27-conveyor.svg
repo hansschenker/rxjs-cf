@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+  <title id="title">Apple conveyor — Four apples, three updates</title>
+  <desc id="desc">Follow each column down. At 100, 200, 300 and 400 milliseconds the scale sends an Apple with an id and a weight in grams. A weighs 150 grams, B 90, C 180 and D 140. map(weightOf) sends each weight. filter(atLeast(140)) passes 150, 180 and 140. B stops at the filter because 90 is below 140. scan(add, 0) delivers 150 grams at 100 milliseconds, nothing at 200, 330 at 300 and 470 at 400. The scale and all three operators complete at 450 milliseconds.</desc>
+  <defs>
+    <!-- The fruit colours distinguish apples. Weight alone determines admission. -->
+    <radialGradient id="red" cx=".32" cy=".28" r=".77">
+      <stop stop-color="#ffb455"/>
+      <stop offset=".28" stop-color="#f9633d"/>
+      <stop offset=".65" stop-color="#d92437"/>
+      <stop offset=".91" stop-color="#a41430"/>
+      <stop offset="1" stop-color="#830f2d"/>
+    </radialGradient>
+    <radialGradient id="green" cx=".3" cy=".28" r=".8">
+      <stop stop-color="#f4fa8b"/>
+      <stop offset=".28" stop-color="#c4dc42"/>
+      <stop offset=".65" stop-color="#89b42a"/>
+      <stop offset=".91" stop-color="#548522"/>
+      <stop offset="1" stop-color="#386817"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" x2="1" y1=".8" y2=".2">
+      <stop stop-color="#145847"/>
+      <stop offset="1" stop-color="#72b836"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2=".65" y1="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="apple">
+      <ellipse cx="1" cy="43" rx="35" ry="4" fill="#112740" opacity=".16"/>
+      <path d="M0 -31C-18 -40 -38 -38 -45 -19C-54 4 -37 38 -22 43C-12 46 -7 40 0 40C10 40 15 46 23 42C38 35 53 5 46 -18C40 -39 17 -41 0 -31Z" stroke-width="1.5"/>
+      <g stroke="none">
+        <path d="M-39 3C-47 -22 -27 -37 -10 -26C-30 -25 -29 -9 -39 3Z" fill="url(#shine)"/>
+        <path d="M-16 -31Q-1 -17 17 -32Q-1 -26 -16 -31" fill="#381a12" opacity=".4"/>
+        <path d="M-1 -27Q-3 -49 -12 -54L-7 -58Q3 -49 3 -27Z" fill="#67482c"/>
+        <path d="M-1 -42Q5 -64 36 -58Q25 -33 -1 -42Z" fill="url(#leaf)"/>
+        <path d="M1 -43Q10 -50 29 -56" fill="none" stroke="#b7dc63" stroke-width="1.6"/>
+        <g fill="#ffe094" opacity=".68">
+          <circle cx="-22" cy="-10" r="1.1"/><circle cx="20" cy="-20" r="1.1"/>
+          <circle cx="-6" cy="11" r="1.2"/><circle cx="-24" cy="24" r="1.3"/>
+          <circle cx="34" cy="3" r="1.3"/><circle cx="16" cy="30" r="1"/>
+          <circle cx="24" cy="19" r=".9"/><circle cx="8" cy="-12" r=".9"/>
+          <circle cx="-34" cy="9" r="1"/><circle cx="-13" cy="32" r="1"/>
+        </g>
+      </g>
+    </g>
+    <g id="roller">
+      <circle r="9" fill="#fff" stroke="#435c73" stroke-width="3"/>
+      <circle r="3" fill="#435c73"/>
+    </g>
+    <g id="five-rollers">
+      <use href="#roller"/><use href="#roller" x="44"/><use href="#roller" x="88"/>
+      <use href="#roller" x="132"/><use href="#roller" x="176"/>
+    </g>
+    <path id="arrow" d="M0 0V36M-10 26L0 36L10 26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <g id="route" stroke="#007269">
+      <use href="#arrow" y="485"/><use href="#arrow" y="598"/><use href="#arrow" y="728"/>
+    </g>
+  </defs>
+
+  <rect width="1440" height="1060" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="66" font-size="25" font-weight="700" fill="#007269">CF-27  /  APPLE CONVEYOR</text>
+  <text x="1376" y="66" text-anchor="end" font-size="24" font-weight="700" fill="#435c73">RxJS 7.8.2</text>
+  <text x="62" y="137" font-size="54" font-weight="700" fill="#112740">Four apples, three updates</text>
+  <text x="64" y="186" font-size="30" fill="#435c73">Follow each apple down its column. Time advances from left to right.</text>
+
+  <rect x="64" y="222" width="1312" height="678" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <rect x="682" y="238" width="212" height="644" rx="14" fill="#fdf0f4"/>
+  <path d="M92 302H1348M92 459H428M92 616H428M92 745H428" stroke="#d7e2ea" stroke-width="2"/>
+  <g font-size="30" font-weight="700" fill="#112740">
+    <text x="96" y="280">Elapsed time</text>
+    <g text-anchor="middle">
+      <text x="564" y="280">100 ms</text>
+      <text x="788" y="280" fill="#b32759">200 ms</text>
+      <text x="1012" y="280">300 ms</text>
+      <text x="1236" y="280">400 ms</text>
+    </g>
+  </g>
+
+  <!-- Each column is the trace of one notification at a single instant. -->
+  <text x="96" y="375" fill="#112740" font-size="34" font-weight="700">Scale</text>
+  <text x="96" y="419" fill="#435c73" font-family="Consolas, Liberation Mono, monospace" font-size="27">Apple { id, grams }</text>
+  <use href="#apple" x="516" y="395" fill="url(#red)" stroke="#981c35"/>
+  <use href="#apple" x="740" y="395" fill="url(#green)" stroke="#507b23"/>
+  <use href="#apple" x="964" y="395" fill="url(#green)" stroke="#507b23"/>
+  <use href="#apple" x="1188" y="395" fill="url(#red)" stroke="#981c35"/>
+  <g text-anchor="middle" font-weight="700" fill="#112740">
+    <g font-size="37">
+      <text x="616" y="377">A</text>
+      <text x="840" y="377">B</text>
+      <text x="1064" y="377">C</text>
+      <text x="1288" y="377">D</text>
+    </g>
+    <g font-size="31">
+      <text x="616" y="418">150 g</text>
+      <text x="840" y="418">90 g</text>
+      <text x="1064" y="418">180 g</text>
+      <text x="1288" y="418">140 g</text>
+    </g>
+  </g>
+  <rect x="460" y="441" width="880" height="30" rx="15" fill="#d7e2ea" stroke="#112740" stroke-width="4"/>
+  <g transform="translate(482 456)">
+    <use href="#five-rollers"/><use href="#five-rollers" x="220"/>
+    <use href="#five-rollers" x="440"/><use href="#five-rollers" x="660"/>
+  </g>
+
+  <g font-size="28" font-family="Consolas, Liberation Mono, monospace" font-weight="700" fill="#112740">
+    <text x="96" y="550">map(weightOf)</text>
+    <text x="96" y="680">filter(atLeast(140))</text>
+    <text x="96" y="810">scan(add, 0)</text>
+  </g>
+  <g font-size="28" fill="#435c73">
+    <text x="96" y="588">Read the weight</text>
+    <text x="96" y="718">Keep at least 140 g</text>
+    <text x="96" y="848">Running total</text>
+  </g>
+  <use href="#route" x="564"/>
+  <use href="#route" x="1012"/>
+  <use href="#route" x="1236"/>
+  <g stroke="#b32759">
+    <use href="#arrow" x="788" y="485"/><use href="#arrow" x="788" y="598"/>
+  </g>
+  <g font-size="39" font-weight="700" text-anchor="middle" fill="#112740">
+    <text x="564" y="574">150 g</text>
+    <text x="788" y="574" fill="#b32759">90 g</text>
+    <text x="1012" y="574">180 g</text>
+    <text x="1236" y="574">140 g</text>
+    <text x="564" y="704">150 g</text>
+    <text x="1012" y="704">180 g</text>
+    <text x="1236" y="704">140 g</text>
+  </g>
+  <g fill="#b32759" font-weight="700" text-anchor="middle">
+    <text x="788" y="683" font-size="33">90 &lt; 140</text>
+    <text x="788" y="723" font-size="30">B stops here</text>
+    <path d="M741 754H835" stroke="#b32759" stroke-width="5" stroke-linecap="round"/>
+    <text x="788" y="830" font-size="30">No delivery</text>
+  </g>
+  <g fill="#e4f3f4">
+    <rect x="467" y="781" width="194" height="78" rx="12"/>
+    <rect x="915" y="781" width="194" height="78" rx="12"/>
+    <rect x="1139" y="781" width="194" height="78" rx="12"/>
+  </g>
+  <g font-size="44" font-weight="700" text-anchor="middle" fill="#007269">
+    <text x="564" y="835">150 g</text>
+    <text x="1012" y="835">330 g</text>
+    <text x="1236" y="835">470 g</text>
+  </g>
+
+  <rect x="64" y="932" width="1312" height="92" rx="16" fill="#112740"/>
+  <text x="100" y="989" font-size="30" font-weight="700" fill="#87ded4">450 ms</text>
+  <path d="M258 954V1002" stroke="#57728a" stroke-width="2"/>
+  <text x="298" y="989" font-size="30" fill="#fff" font-weight="700">The scale and all three operators complete. The total stays at 470 g.</text>
+</svg>
