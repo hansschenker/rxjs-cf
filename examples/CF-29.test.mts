@@ -1,7 +1,9 @@
-// CF-29 · npm run test:cf29. Only RxJS delivery times use the virtual clock.
+// CF-29 · npm run test:cf29. The conveyor is synchronous. The shared reader uses virtual time.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { take } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
+import { acceptWeight, createAppleConveyor, labelWeight } from './CF-29.conveyor.mjs'
 import {
   bind, orders, pure, readLabel, readWithGenerator, runHandoff, shareLabels,
   type Cont, type Continuation
@@ -133,4 +135,85 @@ test('share · A fault terminates both connected observers', () => {
     expectObservable(shared$).toBe('10ms #', {}, fault)
     expectSubscriptions(source$.subscriptions).toBe('^ 9ms !')
   })
+})
+
+const conveyor = (weights = [100, 150, 200], notation: 'pipe' | 'nested' = 'pipe') => {
+  const events: string[] = []
+  const labels$ = createAppleConveyor(weights, event => events.push(event), notation)
+  const display = {
+    next: (label: string) => events.push('display ' + label),
+    complete: () => events.push('complete')
+  }
+  return { labels$, display, events }
+}
+
+const composition = ['compose filter', 'compose map']
+const activation = ['subscribe map', 'subscribe filter', 'subscribe scale']
+const execution = [
+  'inspect 100',
+  'inspect 150', 'label 150', 'display 150 g',
+  'inspect 200', 'label 200', 'display 200 g',
+  'complete'
+]
+
+test('Conveyor · Composition applies both operators without inspecting a weight', () => {
+  const { events } = conveyor()
+  assert.deepEqual(events, composition)
+})
+
+test('Conveyor · Connect from the display back to the scale, then deliver forwards', () => {
+  const { labels$, display, events } = conveyor()
+  const link = labels$.subscribe(display)
+  assert.deepEqual(events, [...composition, ...activation, ...execution])
+  assert.equal(link.closed, true)
+})
+
+test('Conveyor · Nested operator calls and pipe produce the same complete trace', () => {
+  const nested = conveyor([100, 150, 200], 'nested')
+  nested.labels$.subscribe(nested.display)
+  assert.deepEqual(nested.events, [...composition, ...activation, ...execution])
+})
+
+test('Conveyor · Two private connections reuse the description and repeat the work', () => {
+  const { labels$, display, events } = conveyor()
+  labels$.subscribe(display)
+  labels$.subscribe(display)
+  assert.deepEqual(events, [...composition, ...activation, ...execution, ...activation, ...execution])
+})
+
+test('Conveyor · take(1) closes the line before the scale offers 200', () => {
+  const { labels$, display, events } = conveyor()
+  labels$.pipe(take(1)).subscribe(display)
+  assert.deepEqual(events, [
+    ...composition, ...activation,
+    'inspect 100', 'inspect 150', 'label 150', 'display 150 g', 'complete'
+  ])
+})
+
+test('Conveyor · An empty scale and a rejected reading both complete, only one inspects', () => {
+  for (const weights of [[], [149]]) {
+    const { labels$, display, events } = conveyor(weights)
+    labels$.subscribe(display)
+    const inspections = weights.length ? ['inspect 149'] : []
+    assert.deepEqual(events, [...composition, ...activation, ...inspections, 'complete'])
+  }
+})
+
+test('Conveyor · A value-only Cont model agrees on labels and omits completion', () => {
+  const select = (grams: number): Cont<void, string> =>
+    k => { if (acceptWeight(grams)) k(labelWeight(grams)) }
+
+  for (const weights of [[100, 150, 200], [], [149], [150], [151, 100, 200], [150, 150]]) {
+    const scale: Cont<void, number> = k => weights.forEach(grams => k(grams))
+    const values: string[] = []
+    bind(scale, select)(label => values.push(label))
+
+    const { labels$ } = conveyor(weights)
+    const notifications: string[] = []
+    labels$.subscribe({
+      next: label => notifications.push(label),
+      complete: () => notifications.push('complete')
+    })
+    assert.deepEqual(notifications, [...values, 'complete'])
+  }
 })

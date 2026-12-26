@@ -1,5 +1,7 @@
 // CF-29 · npm run demo:cf29
+import { take } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
+import { createAppleConveyor } from './CF-29.conveyor.mjs'
 import {
   bind, orders, pure, readLabel, readWithGenerator, runHandoff, shareLabels
 } from './CF-29.mjs'
@@ -28,3 +30,15 @@ for (const order of orders) {
     console.log('RxJS reader connections', tickets$.subscriptions.length)
   })
 }
+
+console.log('\nApple Conveyor · composition')
+const labels$ = createAppleConveyor([100, 150, 200], console.log)
+const display = {
+  next: (label: string) => console.log('display ' + label),
+  complete: () => console.log('complete')
+}
+console.log('\nConnect the display · activation and synchronous execution')
+labels$.subscribe(display)
+
+console.log('\nConnect again with take(1) · does the scale reach 200?')
+labels$.pipe(take(1)).subscribe(display)

@@ -63,6 +63,8 @@ What can still happen after an input completes? Compare [nine frugal operators](
 
 [CF-29 · Continuations and Reactive Computation](docs/CF-29.md) asks who receives ticket A when Desk and Hall are both waiting. [Reverse their requests](docs/CF-29.md#the-two-consumer-experiment), replace an explicit continuation with a generator and compare one channel with one shared RxJS execution. [What does the Continuation Monad compose?](docs/CF-29.md#the-continuation-monad)
 
+On the [Apple Conveyor](docs/CF-29.md#the-apple-conveyor-experiment), why does `map` connect first when `filter` sees each weight first? Compare [`pipe()` with continuation composition](docs/CF-29.md#where-is-the-continuation-in-pipe) and follow [composition, activation and execution](docs/CF-29.md#three-phases-of-reactive-computation) along the same line.
+
 ## Mission
 
 Consolidate the conceptual foundations required by the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-cse). Conceptual completeness means reviewed acceptance within a declared scope, not a universal proof, completed operator inventory or completed runtime implementation.
@@ -240,7 +242,7 @@ npm run demo:cf28
 npm run test:cf28
 ```
 
-After `npm ci --ignore-scripts`, compare [the two consumers](docs/CF-29-handoff.svg) in [CF-29](examples/CF-29.demo.mts). The [typed implementation](examples/CF-29.mts) uses js-csp 1.0.1 and RxJS 7.8.2. The [15 checks](examples/CF-29.test.mts) cover the continuation laws with examples, both request orders, cancellation and failure.
+After `npm ci --ignore-scripts`, run the [CF-29 demo](examples/CF-29.demo.mts) to compare [the two consumers](docs/CF-29-handoff.svg) and follow [the Apple Conveyor](docs/CF-29-conveyor.svg). The [channel example](examples/CF-29.mts) uses js-csp 1.0.1. The [conveyor](examples/CF-29.conveyor.mts) records operator application, connection and delivery in RxJS 7.8.2. The [22 checks](examples/CF-29.test.mts) include the continuation laws, both request orders, the three phases, early termination, cancellation and failure.
 
 ```bash
 npm run demo:cf29
