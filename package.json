@@ -18,7 +18,9 @@
     "test:cf27": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-27.test.mts examples/CF-27.demo.mts && node --test dist-native/CF-27.test.mjs",
     "demo:cf27": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-27.demo.mts && node dist-native/CF-27.demo.mjs",
     "test:cf28": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-28.test.mts examples/CF-28.demo.mts && node --test dist-native/CF-28.test.mjs",
-    "demo:cf28": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-28.demo.mts && node dist-native/CF-28.demo.mjs"
+    "demo:cf28": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-28.demo.mts && node dist-native/CF-28.demo.mjs",
+    "test:cf29": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-29.test.mts examples/CF-29.demo.mts && node --test dist-native/CF-29.test.mjs",
+    "demo:cf29": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-29.demo.mts && node dist-native/CF-29.demo.mjs"
   },
   "dependencies": {
     "rxjs": "7.8.2"
@@ -26,6 +28,7 @@
   "devDependencies": {
     "@types/node": "24.19.5",
     "fast-check": "4.3.0",
+    "js-csp": "1.0.1",
     "typescript": "5.8.3"
   },
   "engines": {

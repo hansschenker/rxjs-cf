@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif" fill="#112740">
+  <title id="title">CF-29 · Who receives ticket A?</title>
+  <desc id="desc">Desk and Hall each make one take request on an unbuffered js-csp 1.0.1 channel. Desk requests first, so putting A satisfies Desk. Hall waits until the channel closes and receives CLOSED. Reversing the requests gives Hall the ticket. With RxJS 7.8.2 and share(), both observers are connected to the same source before A arrives. Each receives next(A) followed by complete(). A continuation is the code that runs after the handoff.</desc>
+  <defs>
+    <g id="ticket">
+      <path d="M-51 -33H51Q58 -33 58 -26V-11A11 11 0 0 0 58 11V26Q58 33 51 33H-51Q-58 33 -58 26V11A11 11 0 0 0 -58 -11V-26Q-58 -33 -51 -33Z" fill="#007269"/>
+      <path d="M-35 -28V28M35 -28V28" stroke="#8cd9cc" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <text text-anchor="middle" y="14" fill="#fff" font-size="41" font-weight="700">A</text>
+    </g>
+    <g id="card">
+      <rect width="640" height="626" rx="22" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+      <rect x="16" y="294" width="608" height="112" rx="14" fill="#e6f5f3"/>
+      <path d="M26 141H614M26 204H614M26 505H614" stroke="#d7e2ea" stroke-width="2"/>
+      <text x="30" y="183" font-size="25" fill="#435c73" font-weight="700">Step</text>
+      <g text-anchor="middle" font-size="29" font-weight="700">
+        <text x="306" y="183">Desk</text>
+        <text x="524" y="183">Hall</text>
+      </g>
+    </g>
+    <g id="complete">
+      <path d="M-78 -8L-69 1L-53 -17" fill="none" stroke="#007269" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="22" text-anchor="middle" font-size="27" font-weight="700">Complete</text>
+    </g>
+  </defs>
+
+  <rect width="1440" height="1040" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="64" font-size="25" font-weight="700" fill="#007269">CF-29  /  TICKET HANDOFF</text>
+  <text x="62" y="133" font-size="54" font-weight="700">Who receives ticket A?</text>
+  <text x="64" y="182" font-size="31" fill="#435c73">Desk and Hall are both waiting when a single ticket arrives.</text>
+
+  <g transform="translate(64 220)">
+    <use href="#card"/>
+    <text x="30" y="51" font-size="25" font-weight="700" fill="#007269">js-csp 1.0.1</text>
+    <text x="30" y="104" font-size="36" font-weight="700">One unbuffered channel</text>
+    <text x="30" y="259" font-size="27" font-weight="700">Before A</text>
+    <g font-size="27" text-anchor="middle">
+      <text x="306" y="259">First take</text>
+      <text x="524" y="259">Second take</text>
+    </g>
+    <g font-size="28" font-weight="700" font-family="Consolas, Liberation Mono, monospace">
+      <text x="30" y="359">put(A)</text>
+      <text x="30" y="465">close()</text>
+    </g>
+    <use href="#ticket" x="306" y="350"/>
+    <g font-size="27" text-anchor="middle">
+      <text x="524" y="359" fill="#435c73">Still waiting</text>
+      <text x="306" y="465" fill="#435c73">No new take</text>
+      <rect x="449" y="427" width="150" height="55" rx="11" fill="#fdf0f4"/>
+      <text x="524" y="465" fill="#aa1646" font-family="Consolas, Liberation Mono, monospace" font-weight="700">CLOSED</text>
+    </g>
+    <text x="30" y="551" font-size="29" font-weight="700">Only Desk receives A.</text>
+    <text x="30" y="593" font-size="26" fill="#435c73">If Hall requests first, Hall gets the ticket.</text>
+  </g>
+
+  <g transform="translate(736 220)">
+    <use href="#card"/>
+    <text x="30" y="51" font-size="25" font-weight="700" fill="#007269">RxJS 7.8.2  /  share()</text>
+    <text x="30" y="104" font-size="36" font-weight="700">One shared source</text>
+    <text x="30" y="259" font-size="27" font-weight="700">Before A</text>
+    <g font-size="27" text-anchor="middle">
+      <text x="306" y="259">Connected</text>
+      <text x="524" y="259">Connected</text>
+    </g>
+    <g font-size="28" font-weight="700" font-family="Consolas, Liberation Mono, monospace">
+      <text x="30" y="359">next(A)</text>
+      <text x="30" y="465">complete()</text>
+    </g>
+    <use href="#ticket" x="306" y="350"/>
+    <use href="#ticket" x="524" y="350"/>
+    <use href="#complete" x="306" y="465"/>
+    <use href="#complete" x="524" y="465"/>
+    <text x="30" y="551" font-size="29" font-weight="700">Both observers receive A.</text>
+    <text x="30" y="593" font-size="26" fill="#435c73">Both stay connected through completion.</text>
+  </g>
+
+  <rect x="64" y="878" width="1312" height="126" rx="19" fill="#112740"/>
+  <text x="99" y="930" fill="#fff" font-size="31" font-weight="700">A <tspan fill="#80ded2">continuation</tspan> is the code that runs after the handoff.</text>
+  <text x="99" y="973" fill="#edf4fa" font-size="27">In the channel example, Desk can print A and Hall can stop when it receives CLOSED.</text>
+</svg>
