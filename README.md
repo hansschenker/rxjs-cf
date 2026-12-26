@@ -5,7 +5,7 @@
 **Target:** RxJS 7.8.2 · **Established:** 2026-12-12  
 **Original scope complete.** All six foundations were accepted within their declared scopes. The [final review](docs/CF-06-evidence.md#final-review-and-acceptance) closed CF-01 through CF-06 on 21 December 2026. [CF-07](docs/CF-07.md) is the first accepted extension.
 
-## CF-01 to CF-24 at a glance
+## CF-01 to CF-25 at a glance
 
 [The most important insights into the inner workings of RxJS](docs/CF-01-21-INSIGHTS.md) summarizes **21 foundations** and draws **17 insights** across the series. The [seventeenth insight](docs/CF-01-21-INSIGHTS.md#insight-17--which-position-does-the-display-remember) asks how a display can receive A when the mouse is at B.
 
@@ -52,6 +52,8 @@ What can still happen after an input completes? Compare [nine frugal operators](
 [CF-23 · Reactive Computation](docs/CF-23.md) connects [LINQ and Rx.NET](docs/CF-23.md#the-linq-and-rxnet-heritage) with [Behaviors and event occurrences](docs/CF-23.md#behaviors-and-event-occurrences). Delete the `x` from `Rx`. [Why might the search still run?](docs/CF-23.md#which-edits-count-as-activity) Change the order of two operators and [check the result](examples/CF-23.test.mjs).
 
 [CF-24 · The Topology of Reactive Computation](docs/CF-24.md) introduces a [two-level teaching model](docs/CF-24.md#two-level-teaching-model). Follow one search through **Line, Branch and Loop**. Add **Split and Join** to see [how identical displays can hide three or six requests](docs/CF-24.md#can-identical-displays-hide-different-work). [Follow the page links with `expand`](docs/CF-24.md#pagination-with-expand) and decide [who keeps page two alive](docs/CF-24.md#who-owns-page-two).
+
+[CF-25 · Time, Motion and State in Reactive Computation](docs/CF-25.md) asks what survives a change of plan. [Redirect a train](docs/CF-25.md#1--redirect), [release the accelerator between frames](docs/CF-25.md#2--coast) and [watch five position reports turn into two gauge readings](docs/CF-25.md#3--monitor). [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-cf/raw/refs/heads/main/examples/CF-25.html) to change the inputs and step through each event.
 
 ## Mission
 
@@ -113,6 +115,8 @@ A request arrives at 30 ms. At 35 ms the viewer says “Stop.” Can the request
 - **CF-23 — [Reactive Computation](docs/CF-23.md)** — What should we compute, when should we act and which events drive each step? Compare value computation with temporal coordination in a search box. Proposed, independent review pending.
 
 - **CF-24 — [The Topology of Reactive Computation](docs/CF-24.md)** — Trace five structures in one workflow. Follow a page through a feedback Loop, replace an active Branch and see which views share the work. Proposed, independent review pending.
+
+- **CF-25 — [Time, Motion and State in Reactive Computation](docs/CF-25.md)** — Compare a new destination with a new acceleration. Decide what a Branch can cancel, which state must survive and how two views share a source. Proposed, independent review pending.
 
 Run the [nine CF-12 and CF-13 examples](examples/CF-12-13.test.mjs) with `node --test examples/CF-12-13.test.mjs` after `npm ci`. These RxJS 7.8.2 checks are separate from the original six-milestone suite.
 
@@ -192,6 +196,13 @@ npm run test:cf24
 node dist-native/CF-24.mjs
 ```
 
+Open the [CF-25 Motion Lab](examples/CF-25.html) locally in a browser. It works offline. After `npm ci`, run [16 checks](examples/CF-25.test.mts), including 100 generated release times and observation schedules. Then replay the [three experiments](examples/CF-25.demo.mts) with the same [RxJS 7.8.2 workflows](examples/CF-25.mts).
+
+```bash
+npm run test:cf25
+npm run demo:cf25
+```
+
 ## CF-01 artifacts
 
 - [Conceptual specification](docs/CF-01.md)
@@ -247,7 +258,7 @@ node dist-native/CF-24.mjs
 
 ## Verification
 
-With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. Run the CF-01 through CF-07 suites with `npm test`, the CF-12 through CF-19 and CF-22 through CF-23 examples with `node --test examples/*.test.mjs` and the CF-20, CF-21 and CF-24 TypeScript experiments with `npm run test:cf20`, `npm run test:cf21` and `npm run test:cf24`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
+With Node 22+ and TypeScript 5.8.3 installed, `npm run test:model` needs no RxJS dependency. For native verification, run `npm ci`, then `npm run test:native`. Run the CF-01 through CF-07 suites with `npm test`, the CF-12 through CF-19 and CF-22 through CF-23 examples with `node --test examples/*.test.mjs` and the CF-20, CF-21, CF-24 and CF-25 TypeScript experiments with `npm run test:cf20`, `npm run test:cf21`, `npm run test:cf24` and `npm run test:cf25`. Dependencies are pinned in package.json and package-lock.json; the CI workflow runs the original six suites and CF-07. The [CF-06 acceptance run](https://github.com/hansschenker/rxjs-cf/actions/runs/50765991623) passed 153 tests. Adding the [20 CF-07 tests](docs/CF-07-evidence.md) brings the combined suite to 173. See each evidence report for the verified revision and scope. The original CF-01 run is [here](https://github.com/hansschenker/rxjs-cf/actions/runs/48948471237); the [CF-01/CF-02 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48949410116) passed all 54 named tests; the [CF-01–CF-03 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48950567461) passed all 82 named tests; the [CF-01–CF-04 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48952539335) passed all 106 named tests; the [CF-01–CF-05 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48954772046) passed all 130 named tests; the [CF-01–CF-06 combined run](https://github.com/hansschenker/rxjs-cf/actions/runs/48958802433) passed all 152 named tests.
 
 ## Related repositories
 
