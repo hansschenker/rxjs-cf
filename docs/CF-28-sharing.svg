@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif" fill="#112740">
+  <title id="title">CF-28 · Why does Hall receive A in one run and B in the other?</title>
+  <desc id="desc">An on-demand reader feeds both displays through share() with no replay. Hall joins at 15 milliseconds and takes one ticket. When Desk takes before delaying, the reader runs from 0 to 10 milliseconds. Hall starts a fresh connection from 15 to 25 and gets A at 25. When Desk delays before taking, the reader runs from 0 to 30 milliseconds. Hall joins that connection and gets B at 20. In both runs Desk gets A and completes at 30 milliseconds.</desc>
+  <defs>
+    <g id="ticket-a">
+      <circle r="25" fill="#007269" stroke="#fff" stroke-width="4"/>
+      <text y="10" text-anchor="middle" font-size="29" font-weight="700" fill="#fff">A</text>
+    </g>
+    <g id="ticket-b">
+      <circle r="25" fill="#bb174d" stroke="#fff" stroke-width="4"/>
+      <text y="10" text-anchor="middle" font-size="29" font-weight="700" fill="#fff">B</text>
+    </g>
+    <!-- All rows use the same clock. Every 5 ms spans exactly 164 units. -->
+    <g id="panel">
+      <rect x="64" width="1312" height="365" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+      <path d="M92 74H1348" stroke="#d7e2ea" stroke-width="2"/>
+      <g font-size="27" font-weight="700">
+        <text x="100" y="119" font-size="25" fill="#435c73">Time (ms)</text>
+        <text x="100" y="181">Reader</text>
+        <text x="100" y="255">Hall</text>
+        <text x="100" y="329">Desk</text>
+      </g>
+      <g text-anchor="middle" font-size="26" font-weight="700" fill="#435c73">
+        <text x="308" y="119">0</text>
+        <text x="472" y="119">5</text>
+        <text x="636" y="119">10</text>
+        <text x="800" y="119">15</text>
+        <text x="964" y="119">20</text>
+        <text x="1128" y="119">25</text>
+        <text x="1292" y="119">30</text>
+      </g>
+      <path d="M308 133V344 M472 133V344 M636 133V344 M800 133V344 M964 133V344 M1128 133V344 M1292 133V344" stroke="#dbe5ed" stroke-width="2" fill="none"/>
+      <path d="M800 133V246" stroke="#586f86" stroke-width="3" stroke-dasharray="6 6"/>
+      <text x="775" y="255" text-anchor="end" font-size="26" fill="#435c73">Hall joins</text>
+      <circle cx="800" cy="246" r="9" fill="#fff" stroke="#112740" stroke-width="4"/>
+      <path d="M308 320H1292" fill="none" stroke="#007269" stroke-width="5"/>
+      <circle cx="308" cy="320" r="9" fill="#fff" stroke="#007269" stroke-width="4"/>
+      <rect x="594" y="295" width="412" height="48" rx="24" fill="#e3f3f2"/>
+      <text x="800" y="329" font-size="26" font-weight="700" text-anchor="middle" fill="#005e57">A and completion at 30 ms</text>
+      <use href="#ticket-a" x="1292" y="320"/>
+      <path d="M1327 300V340" stroke="#112740" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1100" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="64" font-size="25" font-weight="700" fill="#007269">CF-28  /  EXPERIMENT 3</text>
+  <text x="1376" y="64" text-anchor="end" font-size="24" font-weight="700" fill="#435c73">RxJS 7.8.2</text>
+  <text x="62" y="133" font-size="53" font-weight="700">Which ticket does Hall receive?</text>
+  <text x="64" y="179" font-size="30" fill="#435c73">Each new reader connection schedules A after 10 ms and B after 20 ms.</text>
+
+  <g transform="translate(0 212)">
+    <use href="#panel"/>
+    <text x="99" y="49" font-size="33" font-weight="700">Desk takes first, then delays</text>
+    <text x="1338" y="48" font-family="Consolas, Liberation Mono, monospace" text-anchor="end" font-size="28" font-weight="700" fill="#435c73">take(1), delay(20)</text>
+    <path d="M308 172H636 M800 172H1128" stroke="#112740" stroke-width="44"/>
+    <g text-anchor="middle" font-size="25" font-weight="700" fill="#fff">
+      <text x="460" y="181">First connection</text>
+      <text x="952" y="181">Fresh connection</text>
+    </g>
+    <path d="M1128 172V246 M810 246H1128" fill="none" stroke="#007269" stroke-width="5"/>
+    <use href="#ticket-a" x="636" y="172"/>
+    <use href="#ticket-a" x="1128" y="172"/>
+    <use href="#ticket-a" x="1128" y="246"/>
+    <text x="1167" y="255" font-size="27" font-weight="700" fill="#005e57">at 25 ms</text>
+  </g>
+
+  <g transform="translate(0 600)">
+    <use href="#panel"/>
+    <text x="99" y="49" font-size="33" font-weight="700">Desk delays, then takes first</text>
+    <text x="1338" y="48" font-family="Consolas, Liberation Mono, monospace" text-anchor="end" font-size="28" font-weight="700" fill="#435c73">delay(20), take(1)</text>
+    <path d="M308 172H1292" stroke="#112740" stroke-width="44"/>
+    <text x="472" y="181" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">One connection</text>
+    <path d="M964 172V246 M810 246H964" fill="none" stroke="#bb174d" stroke-width="5"/>
+    <use href="#ticket-a" x="636" y="172"/>
+    <use href="#ticket-b" x="964" y="172"/>
+    <use href="#ticket-b" x="964" y="246"/>
+    <text x="1003" y="255" font-size="27" font-weight="700" fill="#a01243">at 20 ms</text>
+  </g>
+
+  <rect x="64" y="990" width="1312" height="84" rx="18" fill="#112740"/>
+  <text x="720" y="1043" text-anchor="middle" font-size="29" fill="#fff"><tspan font-family="Consolas, Liberation Mono, monospace" font-weight="700" fill="#80ded2">share()</tspan> has no replay. Hall takes the next ticket and disconnects.</text>
+</svg>
