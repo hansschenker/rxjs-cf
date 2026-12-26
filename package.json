@@ -12,7 +12,9 @@
     "test:cf21": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-21.test.mts examples/CF-21.quickcheck.test.mts && node --test dist-native/CF-21.test.mjs dist-native/CF-21.quickcheck.test.mjs",
     "test:cf24": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-24.test.mts && node --test dist-native/CF-24.test.mjs",
     "test:cf25": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-25.test.mts examples/CF-25.demo.mts && node --test dist-native/CF-25.test.mjs",
-    "demo:cf25": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-25.demo.mts && node dist-native/CF-25.demo.mjs"
+    "demo:cf25": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-25.demo.mts && node dist-native/CF-25.demo.mjs",
+    "test:cf26": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-26.test.mts examples/CF-26.demo.mts && node --test dist-native/CF-26.test.mjs",
+    "demo:cf26": "tsc --strict --module NodeNext --target ES2022 --outDir dist-native examples/CF-26.demo.mts && node dist-native/CF-26.demo.mjs"
   },
   "dependencies": {
     "rxjs": "7.8.2"
